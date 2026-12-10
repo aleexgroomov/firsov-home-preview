@@ -1,2 +1,2 @@
 # firsov-home-preview
-Preview of the new homepage: navigation and first three sections.
+Responsive Firsov Studio homepage preview for design review. The contact form validates locally.
