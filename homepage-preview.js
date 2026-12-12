@@ -1,4 +1,3 @@
-/* Local three-block preview. All content and asset URLs come from the PHP template. */
 (() => {
     'use strict';
 
@@ -55,18 +54,24 @@
         });
 
         menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeDialog(menu)));
-        if (document.body.classList.contains('firsov-studio-live')) return;
+        if (document.body.classList.contains('firsov-studio-live')) {
+            const referer = contact.querySelector('input[name="referer"]');
+            const campaign = contact.querySelector('input[name="utm_source"]');
+            if (referer) referer.value = document.referrer || 'прямой заход';
+            if (campaign) campaign.value = new URLSearchParams(location.search).get('utm_source') || 'не указан';
+            return;
+        }
         contact.querySelector('form')?.addEventListener('submit', event => {
             event.preventDefault();
             event.stopImmediatePropagation();
-            root.querySelector('.fhp-form-status').textContent = 'В локальном просмотре отправка отключена.';
+            root.querySelector('.fhp-form-status').textContent = 'Демонстрация формы. Данные не отправляются.';
         }, true);
     }
 
     function setupSubmenus() {
         menu.querySelectorAll('.menu-item-has-children').forEach((item, index) => {
             const submenu = item.querySelector(':scope > .sub-menu');
-            const link = item.querySelector(':scope > a');
+            const link = item.querySelector(':scope > a, :scope > .fhp-submenu-label');
             if (!submenu || !link) return;
             submenu.id = `fhp-submenu-${index}`;
             submenu.hidden = true;
@@ -76,12 +81,19 @@
             button.setAttribute('aria-controls', submenu.id);
             button.setAttribute('aria-expanded', 'false');
             button.setAttribute('aria-label', `Подразделы: ${link.textContent.trim()}`);
-            button.textContent = '+';
-            link.after(button);
+            const group = link.matches('.fhp-submenu-label, [href="#"]');
+            if (group) {
+                button.className = 'fhp-submenu-group';
+                link.replaceWith(button);
+            } else {
+                link.after(button);
+            }
+            const label = group ? link.textContent.trim() + ' ' : '';
+            button.textContent = label + '+';
             button.addEventListener('click', () => {
                 submenu.hidden = !submenu.hidden;
                 button.setAttribute('aria-expanded', String(!submenu.hidden));
-                button.textContent = submenu.hidden ? '+' : '−';
+                button.textContent = label + (submenu.hidden ? '+' : '−');
             });
         });
     }
@@ -89,6 +101,13 @@
     function setupStickyHeader() {
         const sticky = root.querySelector('#fhp-sticky');
         const controls = root.querySelector('.fhp-hero-controls');
+        if (!sticky) return;
+        if (!controls) {
+            sticky.classList.add('fhp-visible');
+            sticky.inert = false;
+            sticky.setAttribute('aria-hidden', 'false');
+            return;
+        }
         const observer = new IntersectionObserver(([entry]) => {
             const visible = !entry.isIntersecting;
             sticky.classList.toggle('fhp-visible', visible);
@@ -98,58 +117,8 @@
         observer.observe(controls);
     }
 
-    function setupPrinciples() {
-        const section = root.querySelector('.fhp-principles');
-        const slides = JSON.parse(root.querySelector('#fhp-principle-data').textContent);
-        const title = root.querySelector('#fhp-principle-title');
-        const copy = root.querySelector('#fhp-principle-text');
-        const images = [...section.querySelectorAll('.fhp-image-track img')];
-        const buttons = [...section.querySelectorAll('[data-slide]')];
-        let index = 0;
-        let start = null;
-
-        function showSlide(nextIndex) {
-            index = (nextIndex + slides.length) % slides.length;
-            const current = slides[index];
-            const next = slides[(index + 1) % slides.length];
-            title.textContent = current.title;
-            copy.textContent = current.text;
-            copy.classList.toggle('fhp-indent', index === 0);
-            [current, next].forEach((slide, position) => {
-                images[position].src = slide.image;
-                images[position].alt = slide.alt;
-            });
-            buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
-            root.querySelector('#fhp-slide-index').textContent = `${index + 1} из ${slides.length}`;
-            section.dataset.index = String(index);
-        }
-
-        buttons.forEach((button, position) => button.addEventListener('click', () => showSlide(position)));
-        section.addEventListener('firsov:advance-principle', () => showSlide(index + 1));
-        section.addEventListener('keydown', event => {
-            const changes = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1};
-            if (!(event.key in changes)) return;
-            event.preventDefault();
-            showSlide(changes[event.key]);
-        });
-        section.addEventListener('pointerdown', event => {
-            if (event.isPrimary && event.pointerType !== 'mouse') {
-                start = {x: event.clientX, y: event.clientY, id: event.pointerId};
-            }
-        });
-        section.addEventListener('pointerup', event => {
-            if (!start || start.id !== event.pointerId) return;
-            const x = event.clientX - start.x;
-            const y = event.clientY - start.y;
-            if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.3) showSlide(index + (x < 0 ? 1 : -1));
-            start = null;
-        });
-        section.addEventListener('pointercancel', () => { start = null; });
-        showSlide(0);
-    }
-
-    setupDialogs();
-    setupSubmenus();
+    if (menu && contact) setupDialogs();
+    if (menu) setupSubmenus();
     setupStickyHeader();
-    setupPrinciples();
+
 })();

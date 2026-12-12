@@ -1,10 +1,8 @@
 (() => {
-    const feature = document.querySelector('.fc-feature');
-    if (!feature) return;
-
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function startRotation(section, controls, advance, liveRegion) {
+        if (!controls) return;
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'fc-autoplay-toggle';
@@ -77,43 +75,100 @@
         updateControl();
     }
 
-    const principles = document.querySelector('.fhp-principles');
-    startRotation(principles, principles.querySelector('.fhp-indicators'), () => {
-        principles.dispatchEvent(new Event('firsov:advance-principle'));
-    }, principles.querySelector('.fhp-principle-copy'));
-    const slides = Array.from(feature.querySelectorAll('.fc-slide'));
-    const counter = feature.querySelector('.fc-count');
-    let current = 0;
-    function move(direction) {
-        slides[current].hidden = true;
-        current = (current + direction + slides.length) % slides.length;
-        slides[current].hidden = false;
-        counter.textContent = String(current + 1).padStart(2, '0') + '/' + String(slides.length).padStart(2, '0');
-    }
-    feature.querySelectorAll('[data-move]').forEach(button => {
-        button.addEventListener('click', () => move(Number(button.dataset.move)));
-    });
-    feature.addEventListener('keydown', event => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        move(event.key === 'ArrowRight' ? 1 : -1);
-    });
-    let start;
-    feature.addEventListener('touchstart', event => {
-        const touch = event.touches[0];
-        start = event.touches.length === 1 ? [touch.clientX, touch.clientY] : null;
-    }, {passive:true});
-    feature.addEventListener('touchcancel', () => { start = null; });
-    feature.addEventListener('touchend', event => {
-        if (!start) return;
-        const touch = event.changedTouches[0];
-        const dx = touch.clientX - start[0];
-        const dy = touch.clientY - start[1];
-        start = null;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
-    }, {passive:true});
+    function setupPrinciples() {
+        const section = document.querySelector('.fhp-principles');
+        if (!section) return;
+        const slides = JSON.parse(document.querySelector('#fhp-principle-data').textContent);
+        const title = document.querySelector('#fhp-principle-title');
+        const copy = document.querySelector('#fhp-principle-text');
+        const images = [...section.querySelectorAll('.fhp-image-track img')];
+        const buttons = [...section.querySelectorAll('[data-slide]')];
+        let index = 0;
+        let start = null;
 
-    startRotation(feature, feature.querySelector('.fc-arrows'), () => move(1), counter);
+        function showSlide(nextIndex) {
+            index = (nextIndex + slides.length) % slides.length;
+            const current = slides[index];
+            const next = slides[(index + 1) % slides.length];
+            title.textContent = current.title;
+            copy.textContent = current.text;
+            copy.classList.toggle('fhp-indent', index === 0);
+            [current, next].forEach((slide, position) => {
+                images[position].src = slide.image;
+                images[position].alt = slide.alt;
+            });
+            buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+            document.querySelector('#fhp-slide-index').textContent = `${index + 1} из ${slides.length}`;
+            section.dataset.index = String(index);
+        }
+
+        buttons.forEach((button, position) => button.addEventListener('click', () => showSlide(position)));
+        startRotation(section, section.querySelector('.fhp-indicators'),
+            () => showSlide(index + 1), section.querySelector('.fhp-principle-copy'));
+        section.addEventListener('keydown', event => {
+            const changes = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1};
+            if (!(event.key in changes)) return;
+            event.preventDefault();
+            showSlide(changes[event.key]);
+        });
+        section.addEventListener('pointerdown', event => {
+            if (event.isPrimary && event.pointerType !== 'mouse') {
+                start = {x: event.clientX, y: event.clientY, id: event.pointerId};
+            }
+        });
+        section.addEventListener('pointerup', event => {
+            if (!start || start.id !== event.pointerId) return;
+            const x = event.clientX - start.x;
+            const y = event.clientY - start.y;
+            if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.3) showSlide(index + (x < 0 ? 1 : -1));
+            start = null;
+        });
+        section.addEventListener('pointercancel', () => { start = null; });
+        showSlide(0);
+    }
+
+    function setupProjects() {
+        const feature = document.querySelector('.fc-feature');
+        if (!feature) return;
+        const slides = Array.from(feature.querySelectorAll('.fc-slide'));
+        const counter = feature.querySelector('.fc-count');
+        let current = 0;
+        function move(direction) {
+            const focusedLink = slides[current].contains(document.activeElement);
+            slides[current].hidden = true;
+            current = (current + direction + slides.length) % slides.length;
+            slides[current].hidden = false;
+            if (focusedLink) slides[current].querySelector('a').focus({preventScroll: true});
+            counter.textContent = String(current + 1).padStart(2, '0') + '/' + String(slides.length).padStart(2, '0');
+        }
+        feature.querySelectorAll('[data-move]').forEach(button => {
+            button.addEventListener('click', () => move(Number(button.dataset.move)));
+        });
+        feature.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            move(event.key === 'ArrowRight' ? 1 : -1);
+        });
+        let start;
+        feature.addEventListener('touchstart', event => {
+            const touch = event.touches[0];
+            start = event.touches.length === 1 ? [touch.clientX, touch.clientY] : null;
+        }, {passive:true});
+        feature.addEventListener('touchcancel', () => { start = null; });
+        feature.addEventListener('touchend', event => {
+            if (!start) return;
+            const touch = event.changedTouches[0];
+            const dx = touch.clientX - start[0];
+            const dy = touch.clientY - start[1];
+            start = null;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+        }, {passive:true});
+
+        startRotation(feature, feature.querySelector('.fc-arrows'), () => move(1), counter);
+    }
+
+    setupPrinciples();
+    setupProjects();
 
     // Demonstrate native validation without sending or storing visitor data.
     if (!document.body.classList.contains('firsov-studio-live')) {
@@ -122,6 +177,9 @@
         if (submit) {
             const phone = form.querySelector('input[type=tel]');
             form.querySelectorAll('[aria-required=true]').forEach(field => { field.required = true; });
+            form.addEventListener('input', () => {
+                document.querySelector('.fhp-form-status').textContent = '';
+            });
             phone?.addEventListener('input', () => phone.setCustomValidity(''));
             submit.type = 'button';
             submit.disabled = false;
@@ -185,7 +243,7 @@
 
     const cards = document.querySelector('.fc-cards');
     const indicator = document.querySelector('.fc-progress i');
-    cards.addEventListener('scroll', () => {
+    if (cards && indicator) cards.addEventListener('scroll', () => {
         const extent = cards.scrollWidth - cards.clientWidth;
         indicator.style.transform = 'translateX(' + (extent ? 200 * cards.scrollLeft / extent : 0) + '%)';
     }, {passive:true});

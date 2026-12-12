@@ -1,4 +1,4 @@
-/* Scoped three-block preview. Inter is supplied by native theme-style. */
+/* Firsov Studio. Inter подключён основной темой. */
 body.firsov-home-preview {
     --paper:#e5e5db;
     --ink:#1f201d;
@@ -171,23 +171,10 @@ body.firsov-home-preview .fhp-hero-image {
 
 body.firsov-home-preview .fhp-wordmark {
     position:absolute;
-    top:40px;
-    left:var(--gutter);
-    right:var(--gutter);
-    font-size:13.05vw;
-    line-height:.9;
-    letter-spacing:-.085em;
-    font-weight:800;
-    white-space:nowrap;
-    display:flex;
-    align-items:start;
-    justify-content:space-between;
-}
-
-body.firsov-home-preview .fhp-wordmark sup {
-    font-size:30px;
-    letter-spacing:0;
-    margin-top:8px;
+    top:clamp(24px,2.5vw,48px);
+    left:2%;
+    width:96%;
+    height:auto;
 }
 
 body.firsov-home-preview .fhp-hero-controls {
@@ -207,13 +194,12 @@ body.firsov-home-preview .fhp-hero-controls .fhp-mobile-logo {
 
 body.firsov-home-preview .fhp-signature {
     position:absolute;
-    top:16.5vw;
+    top:15vw;
     left:50%;
-    transform:translateX(-50%) rotate(-12deg);
-    font-family:'Segoe Script',cursive;
-    font-size:54px;
-    font-weight:300;
-    letter-spacing:-.08em;
+    transform:translateX(-50%);
+    width:9.55%;
+    height:auto;
+    filter:brightness(0) invert(91%);
 }
 
 body.firsov-home-preview .fhp-hero-bottom {
@@ -415,14 +401,14 @@ body.firsov-home-preview .fhp-indicators {
     padding-bottom:0;
 }
 
-body.firsov-home-preview .fhp-indicators button {
+body.firsov-home-preview .fhp-indicators button[data-slide] {
     width:125px;
     height:24px;
     padding:0;
     position:relative;
 }
 
-body.firsov-home-preview .fhp-indicators button:before {
+body.firsov-home-preview .fhp-indicators button[data-slide]:before {
     content:'';
     position:absolute;
     left:0;
@@ -433,7 +419,7 @@ body.firsov-home-preview .fhp-indicators button:before {
     border-radius:100px;
 }
 
-body.firsov-home-preview .fhp-indicators button[aria-pressed=true]:before {
+body.firsov-home-preview .fhp-indicators button[data-slide][aria-pressed=true]:before {
     background:var(--ink);
 }
 
@@ -948,7 +934,7 @@ body.firsov-home-preview:has(dialog[open]) {
     body.firsov-home-preview .fhp-studio {
         display:flex;
         flex-direction:column;
-        padding:60px 25px 100px;
+        padding:60px 25px 46px;
     }
 
     body.firsov-home-preview .fhp-eyebrow {
@@ -1065,13 +1051,13 @@ body.firsov-home-preview:has(dialog[open]) {
         padding-bottom:0;
     }
 
-    body.firsov-home-preview .fhp-indicators button {
+    body.firsov-home-preview .fhp-indicators button[data-slide] {
         flex:1;
         height:24px;
         width:auto;
     }
 
-    body.firsov-home-preview .fhp-indicators button:before {
+    body.firsov-home-preview .fhp-indicators button[data-slide]:before {
         height:6px;
         top:10px;
     }
@@ -1237,9 +1223,6 @@ body.firsov-home-preview .fhp-native-form .popup__policy {
     text-underline-offset:3px;
 }
 
-body.firsov-home-preview .fhp-signature {
-    display:none;
-}
 
 body.firsov-home-preview .fhp-hero .fhp-hero-image {
     inset:auto auto 0 -12.5%;
@@ -1249,12 +1232,7 @@ body.firsov-home-preview .fhp-hero .fhp-hero-image {
     object-position:center bottom;
 }
 
-body.firsov-home-preview .fhp-wordmark>span {
-    display:block;
-    transform:scaleX(1.095);
-    transform-origin:left center;
-    -webkit-text-stroke:1px currentColor;
-}
+
 
 body.firsov-home-preview .fhp-mobile-label {
     display:none;
@@ -1317,12 +1295,12 @@ body.firsov-home-preview .fhp-image-track .fhp-tile img[src*="principle-1"] {
         gap:14px;
     }
 
-    body.firsov-home-preview .fhp-indicators button {
+    body.firsov-home-preview .fhp-indicators button[data-slide] {
         min-width:0;
         height:44px;
     }
 
-    body.firsov-home-preview .fhp-indicators button:before {
+    body.firsov-home-preview .fhp-indicators button[data-slide]:before {
         top:19px;
     }
 
@@ -1367,7 +1345,7 @@ body.firsov-home-preview .fhp-image-track .fhp-tile img[src*="principle-1"] {
 
 }
 
-/* Reset native layout rules only inside this preview. */
+
 body.firsov-home-preview {
     overflow-x: hidden;
     min-width: 0;
@@ -1434,4 +1412,79 @@ body.firsov-home-preview .fhp-native-form input[type=submit] {
     margin: 4px 0 0;
     border: 0;
     padding: 15px;
+}
+
+body.firsov-home-preview .fhp-menu .sub-menu li {
+    position:relative;
+    padding-right:0;
+}
+body.firsov-home-preview .fhp-submenu-group {
+    font-size:22px;
+    letter-spacing:-.05em;
+    text-align:left;
+    min-height:44px;
+}
+body.firsov-home-preview .fhp-menu .sub-menu a {
+    overflow-wrap:anywhere;
+}
+body.firsov-home-preview .fhp-menu .sub-menu .sub-menu li {
+    padding-right:0;
+}
+body.firsov-home-preview .fhp-native-form input.popup__button:is([type=button],[type=submit]) {
+    background:var(--paper);
+    color:var(--ink);
+    cursor:pointer;
+    padding:16px;
+}
+body.firsov-home-preview .fhp-native-form input.popup__button:disabled {
+    cursor:wait;
+    opacity:.65;
+}
+body.firsov-home-preview .popup__policy {
+    display:block;
+    font-size:16px;
+    line-height:1.35;
+    text-decoration:underline;
+}
+@media (hover:hover) {
+    body.firsov-home-preview :is(.fhp-pill,.fhp-dark,.fc-action,.fc-project-card,.fhp-project-card,.fc-arrows button,.fc-footer-icon):hover {
+        filter:contrast(.78);
+    }
+    body.firsov-home-preview :is(.fhp-menu,.fc-footer-contacts,.fc-footer-end) a:hover {
+        text-decoration:underline;
+        text-underline-offset:.2em;
+    }
+}
+body.firsov-home-preview :is(.fhp-pill,.fhp-dark,.fc-action,.fc-arrows button):active {
+    transform:translateY(1px);
+}
+
+body.firsov-home-preview .fhp-indicators .fc-autoplay-toggle {
+    flex:0 0 44px;
+    height:44px;
+}
+body.firsov-home-preview .fhp-menu .sub-menu a,
+body.firsov-home-preview .fhp-menu .fhp-submenu-group {
+    max-width:100%;
+    overflow-wrap:anywhere;
+}
+body.firsov-home-preview .fhp-navigation-contact a[href^="tel"] {
+    font-size:clamp(20px,2vw,32px);
+}
+body.firsov-home-preview .fhp-native-form input:focus-visible {
+    outline:2px solid currentColor;
+    outline-offset:3px;
+}
+
+body.firsov-home-preview .fhp-navigation .fhp-locations {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 20px;
+    margin-top:26px;
+}
+body.firsov-home-preview .fhp-navigation .fhp-locations a {
+    font-size:18px;
+    letter-spacing:-.04em;
+    text-decoration:underline;
+    text-underline-offset:.2em;
 }
