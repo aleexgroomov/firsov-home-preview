@@ -1,6 +1,86 @@
 (() => {
     const feature = document.querySelector('.fc-feature');
     if (!feature) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function startRotation(section, controls, advance, liveRegion) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'fc-autoplay-toggle';
+        controls.append(toggle);
+
+        let enabled = !reducedMotion.matches;
+        let visible = false;
+        let hovered = false;
+        let interacting = false;
+        let timer;
+
+        function schedule() {
+            clearTimeout(timer);
+            if (!enabled || !visible || document.hidden || hovered || interacting ||
+                section.contains(document.activeElement)) {
+                if (liveRegion) liveRegion.setAttribute('aria-live', 'polite');
+                return;
+            }
+            if (liveRegion) liveRegion.setAttribute('aria-live', 'off');
+            timer = setTimeout(() => {
+                advance();
+                schedule();
+            }, 6000);
+        }
+
+        function updateControl() {
+            toggle.dataset.playing = String(enabled);
+            const label = enabled ? 'Приостановить автопрокрутку' : 'Включить автопрокрутку';
+            toggle.setAttribute('aria-label', label);
+            toggle.title = label;
+            schedule();
+        }
+
+        toggle.addEventListener('click', () => {
+            enabled = !enabled;
+            updateControl();
+        });
+        section.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'mouse') hovered = true;
+            schedule();
+        });
+        section.addEventListener('pointerleave', () => {
+            hovered = false;
+            schedule();
+        });
+        section.addEventListener('pointerdown', () => {
+            interacting = true;
+            schedule();
+        });
+        function endInteraction() {
+            if (!interacting) return;
+            interacting = false;
+            schedule();
+        }
+        window.addEventListener('pointerup', endInteraction);
+        window.addEventListener('pointercancel', endInteraction);
+        section.addEventListener('focusin', schedule);
+        section.addEventListener('focusout', () => queueMicrotask(schedule));
+        document.addEventListener('visibilitychange', schedule);
+        reducedMotion.addEventListener('change', () => {
+            enabled = !reducedMotion.matches;
+            updateControl();
+        });
+
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+            schedule();
+        }, {threshold:0.3});
+        observer.observe(section);
+        updateControl();
+    }
+
+    const principles = document.querySelector('.fhp-principles');
+    startRotation(principles, principles.querySelector('.fhp-indicators'), () => {
+        principles.dispatchEvent(new Event('firsov:advance-principle'));
+    }, principles.querySelector('.fhp-principle-copy'));
     const slides = Array.from(feature.querySelectorAll('.fc-slide'));
     const counter = feature.querySelector('.fc-count');
     let current = 0;
@@ -32,6 +112,8 @@
         start = null;
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
     }, {passive:true});
+
+    startRotation(feature, feature.querySelector('.fc-arrows'), () => move(1), counter);
 
     // Demonstrate native validation without sending or storing visitor data.
     if (!document.body.classList.contains('firsov-studio-live')) {
@@ -65,6 +147,42 @@
     }
     setServiceDefaults();
     desktop.addEventListener('change', setServiceDefaults);
+    const gallery = document.querySelector('.fc-service-gallery');
+    const galleryPosition = document.querySelector('.fc-gallery-position');
+    if (gallery && galleryPosition) {
+        const photos = Array.from(gallery.children);
+        galleryPosition.max = String(photos.length - 1);
+
+        function photoOffsets() {
+            const limit = gallery.scrollWidth - gallery.clientWidth;
+            return photos.map(photo => Math.min(photo.offsetLeft - photos[0].offsetLeft, limit));
+        }
+
+        function showPhoto(index) {
+            const safeIndex = Math.max(0, Math.min(photos.length - 1, index));
+            galleryPosition.value = String(safeIndex);
+            gallery.scrollTo({left: photoOffsets()[safeIndex], behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+        }
+
+        galleryPosition.addEventListener('input', () => showPhoto(Number(galleryPosition.value)));
+        gallery.addEventListener('scroll', () => {
+            const nearest = photoOffsets().reduce((previous, offset, index, offsets) =>
+                Math.abs(offset - gallery.scrollLeft) < Math.abs(offsets[previous] - gallery.scrollLeft) ? index : previous, 0);
+            galleryPosition.value = String(nearest);
+            galleryPosition.setAttribute('aria-valuetext', 'Фото ' + (nearest + 1) + ' из ' + photos.length);
+        }, {passive:true});
+        gallery.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            showPhoto(Number(galleryPosition.value) + (event.key === 'ArrowRight' ? 1 : -1));
+        });
+        galleryPosition.setAttribute('aria-valuetext', 'Фото 1 из ' + photos.length);
+        const carousel = gallery.closest('.fc-service-carousel');
+        startRotation(carousel, carousel, () => {
+            showPhoto((Number(galleryPosition.value) + 1) % photos.length);
+        });
+    }
+
     const cards = document.querySelector('.fc-cards');
     const indicator = document.querySelector('.fc-progress i');
     cards.addEventListener('scroll', () => {

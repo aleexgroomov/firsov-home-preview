@@ -1,4 +1,4 @@
-/* Static export of the accepted three-block WP preview. Slide data stays in the HTML. */
+/* Local three-block preview. All content and asset URLs come from the PHP template. */
 (() => {
     'use strict';
 
@@ -55,10 +55,11 @@
         });
 
         menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeDialog(menu)));
+        if (document.body.classList.contains('firsov-studio-live')) return;
         contact.querySelector('form')?.addEventListener('submit', event => {
             event.preventDefault();
             event.stopImmediatePropagation();
-            root.querySelector('.fhp-form-status').textContent = 'Демонстрация формы. Данные не отправляются.';
+            root.querySelector('.fhp-form-status').textContent = 'В локальном просмотре отправка отключена.';
         }, true);
     }
 
@@ -124,6 +125,7 @@
         }
 
         buttons.forEach((button, position) => button.addEventListener('click', () => showSlide(position)));
+        section.addEventListener('firsov:advance-principle', () => showSlide(index + 1));
         section.addEventListener('keydown', event => {
             const changes = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1};
             if (!(event.key in changes)) return;
