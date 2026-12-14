@@ -3,76 +3,51 @@
 
     function startRotation(section, controls, advance, liveRegion) {
         if (!controls) return;
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'fc-autoplay-toggle';
-        controls.append(toggle);
-
-        let enabled = !reducedMotion.matches;
-        let visible = false;
-        let hovered = false;
-        let interacting = false;
-        let timer;
-
-        function schedule() {
+        let visible = false, pointerDown = false, first = true, timer;
+        const schedule = () => {
             clearTimeout(timer);
-            if (!enabled || !visible || document.hidden || hovered || interacting ||
-                section.contains(document.activeElement)) {
-                if (liveRegion) liveRegion.setAttribute('aria-live', 'polite');
-                return;
-            }
-            if (liveRegion) liveRegion.setAttribute('aria-live', 'off');
+            // A parked mouse must not block an entire section. Pause while reading
+            // from the keyboard, dragging a slide or using a dialog.
+            const paused = !visible || document.hidden || pointerDown ||
+                section.matches(':focus-within') || document.querySelector('dialog[open]');
+            if (liveRegion) liveRegion.setAttribute('aria-live', paused ? 'polite' : 'off');
+            if (paused) return;
             timer = setTimeout(() => {
+                first = false;
                 advance();
                 schedule();
-            }, 6000);
-        }
-
-        function updateControl() {
-            toggle.dataset.playing = String(enabled);
-            const label = enabled ? 'Приостановить автопрокрутку' : 'Включить автопрокрутку';
-            toggle.setAttribute('aria-label', label);
-            toggle.title = label;
-            schedule();
-        }
-
-        toggle.addEventListener('click', () => {
-            enabled = !enabled;
-            updateControl();
-        });
-        section.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse') hovered = true;
-            schedule();
-        });
-        section.addEventListener('pointerleave', () => {
-            hovered = false;
-            schedule();
-        });
+            }, first ? 1550 : 5900);
+        };
         section.addEventListener('pointerdown', () => {
-            interacting = true;
+            pointerDown = true;
+            first = false;
             schedule();
         });
-        function endInteraction() {
-            if (!interacting) return;
-            interacting = false;
+        const release = () => {
+            if (!pointerDown) return;
+            pointerDown = false;
             schedule();
-        }
-        window.addEventListener('pointerup', endInteraction);
-        window.addEventListener('pointercancel', endInteraction);
+        };
+        window.addEventListener('pointerup', release);
+        window.addEventListener('pointercancel', release);
         section.addEventListener('focusin', schedule);
         section.addEventListener('focusout', () => queueMicrotask(schedule));
         document.addEventListener('visibilitychange', schedule);
-        reducedMotion.addEventListener('change', () => {
-            enabled = !reducedMotion.matches;
-            updateControl();
+        document.querySelectorAll('dialog').forEach(dialog => {
+            new MutationObserver(schedule).observe(dialog, {attributes: true, attributeFilter: ['open']});
         });
-
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting && entry.intersectionRatio >= .16;
             schedule();
-        }, {threshold:0.3});
-        observer.observe(section);
-        updateControl();
+        }, {threshold: [0, .16]}).observe(section);
+    }
+
+    function reveal(node, photo = false) {
+        if (!node || !node.animate || reducedMotion.matches) return;
+        node.animate(photo
+            ? [{opacity: .38, scale: '1.025'}, {opacity: 1, scale: '1'}]
+            : [{opacity: .15, transform: 'translateY(10px)'}, {opacity: 1, transform: 'translateY(0)'}],
+            {duration: photo ? 850 : 540, easing: 'cubic-bezier(.22,.7,.2,1)'});
     }
 
     function setupPrinciples() {
@@ -85,6 +60,32 @@
         const buttons = [...section.querySelectorAll('[data-slide]')];
         let index = 0;
         let start = null;
+
+        // Reserve the tallest title and description so the rest of the page
+        // does not jump while the reader scrolls past the carousel.
+        function measureCopy() {
+            [title, copy].forEach(element => {
+                const probe = element.cloneNode(false);
+                probe.removeAttribute('id');
+                probe.setAttribute('aria-hidden', 'true');
+                probe.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + element.offsetWidth + 'px';
+                element.parentNode.append(probe);
+                const tallest = Math.max(...slides.map((slide, index) => {
+                    probe.textContent = element === title ? slide.title : slide.text;
+                    probe.classList.toggle('fhp-indent', element === copy && index === 0);
+                    return probe.offsetHeight;
+                }));
+                probe.remove();
+                element.style.minHeight = tallest + 'px';
+            });
+        }
+        let lastWidth = 0;
+        new ResizeObserver(([entry]) => {
+            if (entry.contentRect.width === lastWidth) return;
+            lastWidth = entry.contentRect.width;
+            measureCopy();
+        }).observe(title.parentElement);
+        document.fonts.ready.then(measureCopy);
 
         function showSlide(nextIndex) {
             index = (nextIndex + slides.length) % slides.length;
@@ -99,6 +100,11 @@
             });
             buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
             document.querySelector('#fhp-slide-index').textContent = `${index + 1} из ${slides.length}`;
+            if (section.dataset.index !== undefined) {
+                reveal(title);
+                reveal(copy);
+                images.forEach(img => reveal(img, true));
+            }
             section.dataset.index = String(index);
         }
 
@@ -138,6 +144,10 @@
             slides[current].hidden = true;
             current = (current + direction + slides.length) % slides.length;
             slides[current].hidden = false;
+            reveal(slides[current].querySelector('.fc-project-image img'), true);
+            reveal(slides[current].querySelector('.fc-slide-foot'));
+            const upcoming = slides[(current + 1) % slides.length].querySelector('.fc-project-image img');
+            if (upcoming) upcoming.loading = 'eager';
             if (focusedLink) slides[current].querySelector('a').focus({preventScroll: true});
             counter.textContent = String(current + 1).padStart(2, '0') + '/' + String(slides.length).padStart(2, '0');
         }
@@ -164,6 +174,12 @@
             if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
         }, {passive:true});
 
+        new IntersectionObserver(([entry], observer) => {
+            if (!entry.isIntersecting) return;
+            const img = slides[1]?.querySelector('.fc-project-image img');
+            if (img) img.loading = 'eager';
+            observer.disconnect();
+        }, {rootMargin: '500px 0px'}).observe(feature);
         startRotation(feature, feature.querySelector('.fc-arrows'), () => move(1), counter);
     }
 

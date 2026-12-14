@@ -123,26 +123,9 @@ body.firsov-home-preview .fc-media-card h3 {font-size:clamp(24px,2.2vw,43px);col
 .fc-social-icon {flex:none;display:block;}
 .fc-social-arrow {margin-left:auto;}
 .fc-social-label {overflow-wrap:anywhere;}
-body.firsov-home-preview .fc-autoplay-toggle {
-    display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;
-    border:0;border-radius:2px;background:transparent;color:inherit;
-}
-body.firsov-home-preview .fc-autoplay-toggle::before {
-    content:'';position:static;inset:auto;box-sizing:border-box;width:11px;height:13px;
-    border-inline:3px solid currentColor;border-radius:0;background:transparent;
-}
-body.firsov-home-preview .fc-autoplay-toggle[data-playing="false"]::before {
-    width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;
-    border-left-color:currentColor;
-}
 body.firsov-home-preview .fhp-indicators {align-items:center;}
-body.firsov-home-preview .fc-feature .fc-autoplay-toggle {
-    width:clamp(36px,2.1vw,42px);height:clamp(36px,2.1vw,42px);flex-basis:auto;
-}
-.fc-service-carousel {display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;column-gap:12px;}
-.fc-service-gallery {grid-column:1/-1;}
-.fc-service-carousel .fc-gallery-position {margin:0;min-width:0;}
-.fc-service-carousel .fc-gallery-position,.fc-service-carousel .fc-autoplay-toggle {margin-top:clamp(13px,1.35vw,27px);}
+.fc-service-carousel {display:grid;grid-template-columns:minmax(0,1fr);}
+.fc-service-carousel .fc-gallery-position {margin:clamp(13px,1.35vw,27px) 0 0;min-width:0;}
 
 .fc-footer {
     display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;
@@ -391,4 +374,32 @@ body.firsov-home-preview .fc-author h2 {margin-bottom:32px;}
     .fc-service-gallery img {object-fit:cover;}
     .fc-manifest {background-image:url('./manifest-mobile.webp');background-position:center;}
     body.firsov-home-preview .fc-media-card h3 {font-size:clamp(25px,6.82vw,30px);}
+}
+
+/* The full-width masthead meets the viewport without exposing content at its edges. */
+body.firsov-home-preview .fhp-sticky {
+    inset:var(--wp-admin--admin-bar--height,0px) 0 auto;
+    box-sizing:border-box;
+    padding-inline:var(--gutter);
+    background:#f4f3ef;
+    border-radius:0;
+    border-bottom:1px solid rgb(32 32 30 / 12%);
+    box-shadow:0 4px 16px rgb(32 32 30 / 5%);
+}
+body.firsov-home-preview .fhp-sticky .fhp-dark {height:46px; padding-block:0;}
+body.firsov-home-preview .fhp-hero:has(.fhp-hero-bottom) .fhp-hero-image {
+    filter:contrast(.94) saturate(.96);
+}
+body.firsov-home-preview .fhp-hero:has(.fhp-hero-bottom)::after {
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(28,25,20,.07),transparent 40%,transparent 58%,rgba(21,18,15,.32));
+}
+body.firsov-home-preview .fhp-hero:has(.fhp-hero-bottom) > :not(.fhp-hero-image) {z-index:1;}
+body.firsov-home-preview .fhp-hero .fhp-hero-bottom {bottom:clamp(26px,4.6svh,62px);}
+@media(max-width:760px) {
+    body.firsov-home-preview .fhp-hero .fhp-hero-bottom {top:31%;bottom:28px;}
+}
+body.firsov-home-preview .fhp-tile, .fc-slide {overflow:hidden;}
+@media(prefers-reduced-motion:reduce) {
+    body.firsov-home-preview .fhp-sticky {transition:none;}
 }
