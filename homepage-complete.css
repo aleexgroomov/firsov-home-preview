@@ -426,11 +426,9 @@ body.firsov-home-preview .fhp-tile, .fc-slide {overflow:hidden;}
 #fhp-contact h2 {font-size:clamp(34px,3.1vw,49px);letter-spacing:-.065em;line-height:1.02;font-weight:500;margin:0;outline:0;text-wrap:balance}
 #fhp-contact .fc-brief-intro {font-size:clamp(17px,1.25vw,20px);line-height:1.38;letter-spacing:-.026em;margin:20px 0 26px;max-width:38ch;color:#504f49}
 #fhp-contact .fc-brief-answers {display:grid;margin-top:26px}
-#fhp-contact .fc-brief-answers button:not(.fc-action) {text-align:left;display:flex;align-items:center;justify-content:space-between;min-height:51px;gap:12px;border-top:1px solid #c9c9bf;padding:12px 0;font-size:clamp(17px,1.23vw,20px);line-height:1.2;letter-spacing:-.035em;transition:padding .2s,background .2s}
+#fhp-contact .fc-brief-answers button:not(.fc-action) {text-align:left;display:flex;align-items:center;justify-content:space-between;min-height:51px;gap:12px;border-top:1px solid #c9c9bf;padding:12px 10px;font-size:clamp(17px,1.23vw,20px);line-height:1.2;letter-spacing:-.035em}
 #fhp-contact .fc-brief-answers button:not(.fc-action):last-child {border-bottom:1px solid #c9c9bf}
 #fhp-contact .fc-brief-answers button:not(.fc-action)::after {content:'';display:block;flex:0 0 auto;box-sizing:border-box;width:16px;height:16px;border:1px solid #77776f;border-radius:50%}
-#fhp-contact .fc-brief-answers button[aria-pressed=true]::after {background:radial-gradient(circle, var(--ink) 0 4px, transparent 4.5px);border-color:var(--ink)}
-#fhp-contact .fc-brief-answers button:not(.fc-action):is(:hover,:focus-visible,[aria-pressed=true]) {padding-inline:10px;background:#e3e3da;opacity:1}
 #fhp-contact .fc-brief-back {margin-top:18px;min-height:42px;padding:4px 0;font-size:16px;color:#53534e}
 #fhp-contact .popup__content p {display:block}
 #fhp-contact .popup__content br {display:none}
@@ -463,7 +461,52 @@ body.firsov-home-preview .fhp-tile, .fc-slide {overflow:hidden;}
     #fhp-contact .fc-brief-image {display:none}
     #fhp-contact .fc-brief-label {margin-right:36px}
 }
+/* Keep text positions fixed while the pointer moves between rows. */
+body.firsov-home-preview:not(:has(.sauna-studio)) :is(a,button,input.popup__button) {
+    transition:opacity .26s ease, filter .26s ease, color .26s ease, background-color .26s ease, border-color .26s ease, text-decoration-color .26s ease;
+}
+body.firsov-home-preview:not(:has(.sauna-studio)) :is(.fhp-pill,.fhp-dark,.fc-action,.fc-arrows button):active { transform:none }
+body.firsov-home-preview:not(:has(.sauna-studio)) :is(.fhp-pill,.fhp-dark,.fc-action,.fc-project-card,.fhp-project-card,.fc-arrows button,.fc-footer-icon):hover {
+    opacity:.94;filter:contrast(.92);
+}
+body.firsov-home-preview:not(:has(.sauna-studio)) :is(.fhp-menu a,.fc-footer nav a,.fc-footer-contacts a,.fc-footer-end a,.fc-author-article) {
+    text-decoration:underline transparent;text-underline-offset:.2em;
+}
+body.firsov-home-preview:not(:has(.sauna-studio)) :is(.fhp-menu a,.fc-footer nav a,.fc-footer-contacts a,.fc-footer-end a,.fc-author-article):hover {
+    text-decoration-color:currentColor;
+}
+#fhp-contact .fc-brief-answers button:not(.fc-action) {opacity:1;transition:background-color .26s ease,color .26s ease}
+#fhp-contact .fc-brief-answers button:not(.fc-action)::after {
+    background-color:transparent;box-shadow:inset 0 0 0 7px var(--surface);
+    transition:border-color .25s ease,background-color .25s ease,box-shadow .25s ease
+}
+#fhp-contact .fc-brief-answers button:not(.fc-action):is(:focus-visible,[aria-pressed=true]) {background-color:#e3e3da}
+#fhp-contact .fc-brief-answers button:not(.fc-action):is(:focus-visible,[aria-pressed=true])::after {
+    border-color:var(--ink);background-color:var(--ink);box-shadow:inset 0 0 0 3px #e3e3da;
+}
+@media(hover:hover) {
+    #fhp-contact .fc-brief-answers button:not(.fc-action):hover {background-color:#e3e3da}
+    #fhp-contact .fc-brief-answers button:not(.fc-action):hover::after {
+        border-color:var(--ink);background-color:var(--ink);box-shadow:inset 0 0 0 3px #e3e3da;
+    }
+    #fhp-contact .popup__button:hover {opacity:.88}
+}
+#fhp-contact .fhp-native-form input.popup__input {transition:border-color .22s ease,box-shadow .22s ease}
+#fhp-contact .fc-brief-back:focus-visible, #fhp-contact .fc-brief-answers button:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+#fhp-contact[aria-busy] {overflow:hidden}
+#fhp-contact[aria-busy] .fc-brief-body {pointer-events:none}
+#fhp-contact[data-leaving] .fc-brief {pointer-events:none}
+@media(max-width:760px) and (min-height:680px) {
+    #fhp-contact .fc-brief-body {min-height:clamp(373px,45dvh,400px)}
+}
 @media(prefers-reduced-motion:no-preference) {
-    #fhp-contact[open] {animation:fc-reveal .34s cubic-bezier(.2,.65,.3,1)}
-    @keyframes fc-reveal {from {opacity:0;transform:translateY(14px)}to {opacity:1;transform:none}}
+    #fhp-contact[open] {animation:fc-appear .3s cubic-bezier(.22,.65,.28,1)}
+    #fhp-contact[open]::backdrop {animation:fc-appear .28s ease}
+    #fhp-contact[data-leaving]::backdrop {animation:fc-disappear .19s ease both}
+    @keyframes fc-appear {from {opacity:0}to {opacity:1}}
+    @keyframes fc-disappear {from {opacity:1}to {opacity:0}}
+}
+@media(prefers-reduced-motion:reduce) {
+    #fhp-contact, #fhp-contact::backdrop, #fhp-contact *, #fhp-contact *::before, #fhp-contact *::after,
+    body.firsov-home-preview:not(:has(.sauna-studio)) :is(a,button,input.popup__button) {animation:none!important;transition:none!important}
 }

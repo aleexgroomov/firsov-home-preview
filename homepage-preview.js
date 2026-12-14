@@ -19,6 +19,8 @@
         returnFocus = button.closest('#fhp-navigation') ? menuOpener : button;
         if (menu.open) menu.close();
         if (contact.open) contact.close();
+        dialog.removeAttribute('data-leaving');
+        if (dialog === contact) contact.querySelector('#fhp-contact-title')?.setAttribute('autofocus','');
         dialog.showModal();
         updateMenuButtons(dialog === menu);
         if (dialog === contact) {
@@ -26,7 +28,20 @@
         }
     }
 
-    function closeDialog(dialog) {
+    async function closeDialog(dialog) {
+        if (!dialog.open || dialog.hasAttribute('data-leaving')) return;
+        if (dialog === contact) {
+            const opacity = getComputedStyle(dialog).opacity;
+            dialog.setAttribute('data-leaving','');
+            dialog.dispatchEvent(new Event('brief:close'));
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && dialog.animate) {
+                const effect = dialog.animate([{opacity}, {opacity:'0'}], {duration:190,easing:'ease-out',fill:'both'});
+                await effect.finished.catch(() => {});
+                effect.cancel();
+            }
+            if (!dialog.open || !dialog.hasAttribute('data-leaving')) return;
+            dialog.removeAttribute('data-leaving');
+        }
         dialog.close();
         updateMenuButtons(false);
         returnFocus?.focus({preventScroll: true});

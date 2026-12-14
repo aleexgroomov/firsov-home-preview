@@ -230,7 +230,73 @@
                 'определим состав чертежей и визуализаций';
             return [title, 'Для ' + space + areaText + ' ' + region + ' ' + task + '. ' + start];
         }
-        function show(next) {
+        const pane = dialog.querySelector('.fc-brief-body');
+        let swapping = false;
+        let run = 0;
+        const pending = new Set();
+        const ease = 'cubic-bezier(.22,.65,.28,1)';
+        const animate = (node, frames, duration, easing = ease) => {
+            const animation = node.animate(frames, {duration, easing});
+            pending.add(animation);
+            return animation.finished.catch(() => {}).finally(() => pending.delete(animation));
+        };
+        function reset() {
+            run++;
+            pending.forEach(effect => effect.cancel());
+            pending.clear();
+            swapping = false;
+            dialog.removeAttribute('aria-busy');
+        }
+        function change(next, selection) {
+            if (swapping || !dialog.open || dialog.hasAttribute('data-leaving')) return;
+            if (selection !== undefined) chosen[step] = selection;
+            if (reducedMotion.matches || !pane.animate) {
+                paint(next);
+                return;
+            }
+            // Keep the previous content intact while fading it out. Only the
+            // active run may update the screen if Escape closes the dialog.
+            const id = ++run;
+            swapping = true;
+            dialog.setAttribute('aria-busy','true');
+            const height = dialog.getBoundingClientRect().height;
+            animate(pane, [{opacity:1},{opacity:0}], 125, 'ease-in').then(() => {
+                if (id !== run || !dialog.open || dialog.hasAttribute('data-leaving')) return;
+                paint(next);
+                const target = dialog.getBoundingClientRect().height;
+                const entering = [animate(pane, [{opacity:0},{opacity:1}], 290)];
+                if (Math.abs(height - target) > .5) {
+                    entering.push(animate(dialog, [{height:height+'px'}, {height:target+'px'}], 290));
+                }
+                return Promise.all(entering);
+            }).finally(() => {
+                if (id === run) reset();
+            });
+        }
+        // An accidental second click must not choose the item appearing
+        // beneath the pointer. Keyboard navigation remains independent.
+        let lastPointer;
+        const isRepeat = event => lastPointer && event.timeStamp - lastPointer.time < 200 &&
+            Math.hypot(event.clientX - lastPointer.x, event.clientY - lastPointer.y) < 6;
+        pane.addEventListener('mousedown', event => {
+            if (isRepeat(event)) event.preventDefault();
+        }, true);
+        pane.addEventListener('click', event => {
+            if (!event.target.closest('.fc-brief-answers button,.fc-brief-back')) return;
+            if (swapping || (event.detail && isRepeat(event)) || dialog.hasAttribute('data-leaving')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                if (!swapping) title.focus({preventScroll:true});
+            } else if (event.detail) {
+                lastPointer = {time:event.timeStamp, x:event.clientX, y:event.clientY};
+            }
+        }, true);
+        reducedMotion.addEventListener('change', () => {
+            if (reducedMotion.matches) pending.forEach(effect => effect.finish());
+        });
+        dialog.addEventListener('brief:close', reset);
+        dialog.addEventListener('close', () => { if (!dialog.open) reset(); });
+        function paint(next) {
             step = next;
             dialog.scrollTop = 0;
             const question = step >= 0 && step < quiz.length;
@@ -252,8 +318,7 @@
                     option.textContent = choice;
                     option.setAttribute('aria-pressed', String(chosen[step] === index));
                     option.addEventListener('click', () => {
-                        chosen[step] = index;
-                        show(step+1);
+                        change(step+1, index);
                     });
                     answers.append(option);
                 });
@@ -264,7 +329,7 @@
                 discuss.className = 'fc-action';
                 discuss.type = 'button';
                 discuss.textContent = 'Обсудить проект';
-                discuss.addEventListener('click', () => show(quiz.length + 1));
+                discuss.addEventListener('click', () => change(quiz.length + 1));
                 answers.append(discuss);
             } else {
                 eyebrow.textContent = step < 0 ? 'Firsov Studio' : advise()[0];
@@ -273,13 +338,14 @@
             }
             if (dialog.open) {
                 title.focus({preventScroll:true});
-                reveal(title);
             }
         }
-        prev.addEventListener('click', () => show(step - 1));
+        prev.addEventListener('click', () => change(step - 1));
         dialog.addEventListener('brief:open', event => {
             chosen.length = 0;
-            show(event.detail ? 0 : -1);
+            reset();
+            lastPointer = null;
+            paint(event.detail ? 0 : -1);
         });
         if (!name || !phone || !action) return;
         form.noValidate = true;
