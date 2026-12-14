@@ -218,7 +218,7 @@
 </section>
 <section id="inquiry" class="fc-wrap fc-inquiry" aria-labelledby="inquiry-title">
     <div class="fc-inquiry-photo"><picture><source media="(max-width:760px)" srcset="./office-mobile.webp"><img src="./form-office.webp" loading="lazy" alt="Кабинет с подсвеченными стеллажами"></picture><img class="fc-inquiry-logo" src="./monogram.svg" alt="Firsov Studio"><img class="fc-inquiry-lettering" src="./interiors-signature.svg" alt=""></div>
-    <div class="fc-inquiry-copy"><p class="fc-label">Форма для связи</p><h2 id="inquiry-title">Расскажите о проекте и мы предложим формат работы</h2><div class="fc-inquiry-pills"><span>2 минуты</span></div><div class="fc-inquiry-details"><p>Оставьте имя и номер телефона. Мы свяжемся с вами, чтобы обсудить проект.</p><p>Обычно отвечаем<br>в течение дня</p></div><button class="fc-action fc-light fhp-discuss" type="button">Заполнить форму</button></div>
+    <div class="fc-inquiry-copy"><p class="fc-label">Форма для связи</p><h2 id="inquiry-title">Расскажите о проекте, и мы предложим формат работы</h2><div class="fc-inquiry-pills"><span>5 вопросов</span><span>2 минуты</span></div><div class="fc-inquiry-details"><p>Выберите объект и расскажите, что уже готово. Мы подскажем, с чего начать.</p><p>Рекомендация<br>сразу на экране</p></div><button class="fc-action fc-light fhp-discuss" type="button">Заполнить форму</button></div>
 </section>
 <section id="services" class="fc-wrap fc-services" aria-labelledby="services-title">
     <div class="fc-line"><h2 id="services-title">От первых эскизов до ключей</h2><p>Берём объект целиком: проектируем, готовим чертежи, ведём стройку и комплектацию и отвечаем за результат от первого эскиза до заселения.</p><span class="fc-label">Наши услуги</span></div>
@@ -453,12 +453,22 @@
 </dialog>
 <dialog id="fhp-contact" class="fhp-contact" aria-labelledby="fhp-contact-title">
     <button type="button" class="fhp-close-contact" aria-label="Закрыть форму">×</button>
-    <h2 id="fhp-contact-title">Обсудить проект</h2>
+    <div class="fc-brief">
+    <div class="fc-brief-image" aria-hidden="true">
+        <img src="./form-office.webp" alt="" loading="lazy">
+        <img src="./monogram.svg" alt="">
+    </div>
+    <div class="fc-brief-body">
+    <p class="fc-brief-label">Firsov Studio</p>
+    <div class="fc-brief-progress" aria-hidden="true" hidden></div>
+    <h2 id="fhp-contact-title" tabindex="-1">Обсудить проект</h2>
+    <p class="fc-brief-intro"></p>
+    <div class="fc-brief-answers" hidden></div>
     <div class="fhp-native-form">
 
 <div class="wpcf7 no-js" id="wpcf7-f366-o1" lang="ru-RU" dir="ltr" data-wpcf7-id="366">
 <div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
-<form method="dialog" class="wpcf7-form init" aria-label="Демонстрация формы">
+<form method="dialog" class="wpcf7-form init" aria-label="Обсудить проект">
 <div class="popup__container">
 	<header class="popup__header">
 		<p class="popup__title"><br />
@@ -470,7 +480,7 @@
 	<section class="popup__content">
 		<p><span class="wpcf7-form-control-wrap" data-name="tex394"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required popup__input" aria-required="true" aria-invalid="false" placeholder="Ваше имя" value="" type="text" name="tex394" /></span><br />
 <span class="wpcf7-form-control-wrap" data-name="tel"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel popup__input" autocomplete="tel" aria-required="true" aria-invalid="false" placeholder="Номер телефона" value="" type="tel" name="tel" /></span><br />
-<input class="wpcf7-form-control wpcf7-submit has-spinner popup__button popup__button--submit" type="submit" disabled value="Отправка отключена" />
+<input class="wpcf7-form-control wpcf7-submit has-spinner popup__button popup__button--submit" type="submit" disabled value="Проверить данные" />
 		</p>
 	</section>
 	<p>
@@ -483,7 +493,10 @@
 </form>
 </div>
     </div>
-    <p class="fhp-form-status" role="status">Демонстрация формы. Данные не отправляются.</p>
+    <p class="fhp-form-status" role="status"></p>
+    <button type="button" class="fc-brief-back" hidden>← Назад</button>
+    </div>
+    </div>
 </dialog></div>
 <script src="./homepage-preview.js"></script>
 <script src="./homepage-complete.js"></script>

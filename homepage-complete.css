@@ -403,3 +403,67 @@ body.firsov-home-preview .fhp-tile, .fc-slide {overflow:hidden;}
 @media(prefers-reduced-motion:reduce) {
     body.firsov-home-preview .fhp-sticky {transition:none;}
 }
+
+/* Brief and short enquiry share the site's typography and one contact form. */
+#fhp-contact.fhp-contact {
+    --surface: #efefe8;
+    width:min(934px, calc(100vw - 48px));max-width:none;
+    max-height:calc(100dvh - 36px);border-radius:4px;
+    background:var(--surface);color:var(--ink);padding:0;
+    box-shadow:0 30px 100px #120f0d33;overscroll-behavior:contain;
+}
+#fhp-contact::backdrop {background:#1f1d198c;backdrop-filter:blur(7px)}
+#fhp-contact [hidden] {display:none!important}
+#fhp-contact .fc-brief {display:grid;grid-template-columns:37% 1fr;min-height:564px}
+#fhp-contact .fc-brief-image {position:relative;background:#36362e}
+#fhp-contact .fc-brief-image img:first-child {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% center}
+#fhp-contact .fc-brief-image img:last-child {position:absolute;top:32px;left:34px;filter:invert(.94);width:55px}
+#fhp-contact .fc-brief-body {padding:50px clamp(32px,4.25vw,68px) 42px;align-self:center;min-width:0}
+#fhp-contact .fhp-close-contact {display:grid;place-items:center;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;font:300 30px/1 Arial;color:var(--ink);background:var(--surface)}
+#fhp-contact .fc-brief-label {font-size:14px;color:#66655f;line-height:1.3;letter-spacing:-.02em;margin:0 32px 22px 0}
+#fhp-contact .fc-brief-progress {height:2px;background:#d3d2c9;margin:-9px 0 22px}
+#fhp-contact .fc-brief-progress::before {content:'';display:block;height:100%;width:var(--done);background:var(--ink);transition:width .32s ease}
+#fhp-contact h2 {font-size:clamp(34px,3.1vw,49px);letter-spacing:-.065em;line-height:1.02;font-weight:500;margin:0;outline:0;text-wrap:balance}
+#fhp-contact .fc-brief-intro {font-size:clamp(17px,1.25vw,20px);line-height:1.38;letter-spacing:-.026em;margin:20px 0 26px;max-width:38ch;color:#504f49}
+#fhp-contact .fc-brief-answers {display:grid;margin-top:26px}
+#fhp-contact .fc-brief-answers button:not(.fc-action) {text-align:left;display:flex;align-items:center;justify-content:space-between;min-height:51px;gap:12px;border-top:1px solid #c9c9bf;padding:12px 0;font-size:clamp(17px,1.23vw,20px);line-height:1.2;letter-spacing:-.035em;transition:padding .2s,background .2s}
+#fhp-contact .fc-brief-answers button:not(.fc-action):last-child {border-bottom:1px solid #c9c9bf}
+#fhp-contact .fc-brief-answers button:not(.fc-action)::after {content:'';display:block;flex:0 0 auto;box-sizing:border-box;width:16px;height:16px;border:1px solid #77776f;border-radius:50%}
+#fhp-contact .fc-brief-answers button[aria-pressed=true]::after {background:radial-gradient(circle, var(--ink) 0 4px, transparent 4.5px);border-color:var(--ink)}
+#fhp-contact .fc-brief-answers button:not(.fc-action):is(:hover,:focus-visible,[aria-pressed=true]) {padding-inline:10px;background:#e3e3da;opacity:1}
+#fhp-contact .fc-brief-back {margin-top:18px;min-height:42px;padding:4px 0;font-size:16px;color:#53534e}
+#fhp-contact .popup__content p {display:block}
+#fhp-contact .popup__content br {display:none}
+#fhp-contact .wpcf7-form-control-wrap {display:block;margin-bottom:18px}
+#fhp-contact .fhp-native-form label {display:block;color:#57564f;font-size:14px;line-height:1.4;letter-spacing:-.015em}
+#fhp-contact .fhp-native-form input.popup__input {height:44px;min-height:44px;padding:3px 0 6px;margin:0;width:100%;border-bottom:1px solid #a5a499;font:400 18px/1.25 Inter,Arial,sans-serif;letter-spacing:-.025em;color:var(--ink);background:transparent}
+#fhp-contact .fhp-native-form input.popup__input::placeholder {color:#727169}
+#fhp-contact .fhp-native-form input.popup__input:focus {outline:none;border-color:#222;box-shadow:0 1px 0 #222}
+#fhp-contact input.popup__input[aria-invalid=true] {border-color:#89412e}
+#fhp-contact .fc-error:not(:empty) {display:block;font-size:14px;line-height:1.3;letter-spacing:-.01em;color:#893426;margin-top:5px}
+#fhp-contact .fhp-native-form input.popup__button {display:block;width:100%;height:54px;margin:24px 0 0;background:var(--ink);color:var(--surface);border:none;border-radius:2px;font:500 17px/1.1 Inter,Arial,sans-serif;letter-spacing:-.025em;cursor:pointer}
+#fhp-contact .popup__footer {display:block;margin:15px 0 0;padding:0}
+#fhp-contact a.popup__policy {font-size:13px;font-weight:400;color:#616157;line-height:1.4;letter-spacing:-.01em;text-underline-offset:3px;text-align:left}
+#fhp-contact .fhp-form-status {margin:0;font-size:15px;letter-spacing:-.015em;line-height:1.3}
+#fhp-contact .fhp-form-status:not(:empty) {margin-top:15px}
+@media(max-width:760px) {
+    #fhp-contact.fhp-contact {width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+    #fhp-contact .fc-brief {display:block;min-height:0}
+    #fhp-contact .fc-brief-image {height:clamp(86px,17svh,150px)}
+    #fhp-contact .fc-brief-image img:last-child {width:42px;top:20px;left:22px}
+    #fhp-contact .fhp-close-contact {top:10px;right:10px}
+    #fhp-contact .fc-brief-body {padding:26px clamp(18px,5.8vw,32px) 22px}
+    #fhp-contact h2 {font-size:clamp(30px,8vw,36px)}
+    #fhp-contact .fc-brief-intro {margin:15px 0 20px}
+    #fhp-contact .fc-brief-answers {margin-top:20px}
+    #fhp-contact .fc-brief-label {margin-bottom:16px}
+    #fhp-contact .fc-brief-back {margin-top:8px}
+}
+@media(max-height:640px) and (max-width:760px) {
+    #fhp-contact .fc-brief-image {display:none}
+    #fhp-contact .fc-brief-label {margin-right:36px}
+}
+@media(prefers-reduced-motion:no-preference) {
+    #fhp-contact[open] {animation:fc-reveal .34s cubic-bezier(.2,.65,.3,1)}
+    @keyframes fc-reveal {from {opacity:0;transform:translateY(14px)}to {opacity:1;transform:none}}
+}

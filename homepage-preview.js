@@ -21,7 +21,9 @@
         if (contact.open) contact.close();
         dialog.showModal();
         updateMenuButtons(dialog === menu);
-        if (dialog === contact) contact.querySelector('input[type=text]')?.focus();
+        if (dialog === contact) {
+            contact.dispatchEvent(new CustomEvent('brief:open', {detail: Boolean(button.closest('#inquiry'))}));
+        }
     }
 
     function closeDialog(dialog) {
@@ -61,11 +63,6 @@
             if (campaign) campaign.value = new URLSearchParams(location.search).get('utm_source') || 'не указан';
             return;
         }
-        contact.querySelector('form')?.addEventListener('submit', event => {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            root.querySelector('.fhp-form-status').textContent = 'Демонстрация формы. Данные не отправляются.';
-        }, true);
     }
 
     function setupSubmenus() {

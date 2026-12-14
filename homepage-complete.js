@@ -186,31 +186,167 @@
     setupPrinciples();
     setupProjects();
 
-    // Demonstrate native validation without sending or storing visitor data.
-    if (!document.body.classList.contains('firsov-studio-live')) {
-        const form = document.querySelector('#fhp-contact form');
-        const submit = form?.querySelector('input[type=submit]');
-        if (submit) {
-            const phone = form.querySelector('input[type=tel]');
-            form.querySelectorAll('[aria-required=true]').forEach(field => { field.required = true; });
-            form.addEventListener('input', () => {
-                document.querySelector('.fhp-form-status').textContent = '';
-            });
-            phone?.addEventListener('input', () => phone.setCustomValidity(''));
-            submit.type = 'button';
-            submit.disabled = false;
-            submit.value = 'Проверить форму';
-            submit.addEventListener('click', () => {
-                if (phone) {
-                    const digits = phone.value.replace(/[^0-9]/g, '');
-                    phone.setCustomValidity(digits.length < 7 || digits.length > 15 ? 'Проверьте номер телефона.' : '');
-                }
-                if (form.reportValidity()) {
-                    document.querySelector('.fhp-form-status').textContent = 'Поля заполнены верно. Это демонстрация, заявка не отправлена.';
-                }
+    function setupBrief(dialog) {
+        const form = dialog?.querySelector('form');
+        if (!form || !dialog.querySelector('.fc-brief')) return;
+        const live = document.body.classList.contains('firsov-studio-live');
+        const title = dialog.querySelector('#fhp-contact-title');
+        const eyebrow = dialog.querySelector('.fc-brief-label');
+        const intro = dialog.querySelector('.fc-brief-intro');
+        const answers = dialog.querySelector('.fc-brief-answers');
+        const progress = dialog.querySelector('.fc-brief-progress');
+        const prev = dialog.querySelector('.fc-brief-back');
+        const fields = dialog.querySelector('.fhp-native-form');
+        const status = dialog.querySelector('.fhp-form-status');
+        const name = form.querySelector('input[type=text]');
+        const phone = form.querySelector('input[type=tel]');
+        const action = form.querySelector('input[type=submit]');
+        const quiz = [
+            ['Какой у вас объект?', ['Квартира или апартаменты', 'Загородный дом или вилла', 'Коммерческое помещение', 'Отдельная комната или зона']],
+            ['Какова площадь?', ['До 80 м²', 'От 80 до 150 м²', 'От 150 до 300 м²', 'Более 300 м²', 'Пока не знаю']],
+            ['Где находится объект?', ['Москва и область', 'Дубай', 'Другой город России', 'Другая страна']],
+            ['На каком вы этапе?', ['Выбираю объект', 'Есть план помещения', 'Уже идёт ремонт', 'Отделка готова']],
+            ['Что хотите поручить студии?', ['Разработать дизайн-проект', 'Вести проект до завершения ремонта', 'Подобрать мебель и материалы', 'Пока хочу обсудить варианты']]
+        ];
+        let step = -1;
+        const chosen = [];
+        function advise() {
+            const [kind, area, city, stage, goal] = chosen;
+            const space = ['квартиры', 'дома', 'коммерческого пространства', 'отдельной зоны'][kind];
+            const region = ['в Москве и области', 'в Дубае', 'в вашем городе', 'за рубежом'][city];
+            const start = [
+                'На первой встрече сравним планировки объектов и отметим, какие из ваших пожеланий можно реализовать в каждом из них.',
+                'Возьмите на встречу план с размерами. По нему обсудим зонирование, расстановку мебели и освещение.',
+                'Подготовьте свежие фотографии и строительные чертежи. Сверим уже принятые решения с тем, что ещё можно изменить.',
+                'Начнём с фотографий отделки и замеров. Обсудим, какие материалы и предметы в интерьере стоит сохранить.'
+            ][stage];
+            const title = goal === 2 ? 'Комплектация интерьера' :
+                stage === 0 || goal === 3 ? 'Консультация с дизайнером' :
+                goal === 1 ? 'Проект с сопровождением' : 'Дизайн-проект интерьера';
+            const areaText = area === 4 ? '' : ' площадью ' + quiz[1][1][area].toLowerCase().replace(' м²', '\u00a0м²');
+            const task = goal === 2 ? 'обсудим мебель, свет и отделочные материалы' :
+                goal === 1 ? 'определим состав проекта и график выездов на объект' :
+                kind === 2 ? 'разберём пути гостей и работу команды' :
+                'определим состав чертежей и визуализаций';
+            return [title, 'Для ' + space + areaText + ' ' + region + ' ' + task + '. ' + start];
+        }
+        function show(next) {
+            step = next;
+            dialog.scrollTop = 0;
+            const question = step >= 0 && step < quiz.length;
+            const result = step === quiz.length;
+            fields.hidden = question || result;
+            prev.hidden = step < 1;
+            progress.hidden = !question;
+            answers.replaceChildren();
+            answers.hidden = !question && !result;
+            intro.hidden = question;
+            status.textContent = '';
+            if (question) {
+                eyebrow.textContent = 'Вопрос ' + (step+1) + ' из ' + quiz.length;
+                progress.style.setProperty('--done', (step + 1) * 100 / quiz.length + '%');
+                title.textContent = quiz[step][0];
+                quiz[step][1].forEach((choice, index) => {
+                    const option = document.createElement('button');
+                    option.type = 'button';
+                    option.textContent = choice;
+                    option.setAttribute('aria-pressed', String(chosen[step] === index));
+                    option.addEventListener('click', () => {
+                        chosen[step] = index;
+                        show(step+1);
+                    });
+                    answers.append(option);
+                });
+            } else if (result) {
+                eyebrow.textContent = 'Рекомендуемый формат';
+                [title.textContent, intro.textContent] = advise();
+                const discuss = document.createElement('button');
+                discuss.className = 'fc-action';
+                discuss.type = 'button';
+                discuss.textContent = 'Обсудить проект';
+                discuss.addEventListener('click', () => show(quiz.length + 1));
+                answers.append(discuss);
+            } else {
+                eyebrow.textContent = step < 0 ? 'Firsov Studio' : advise()[0];
+                title.textContent = 'Обсудить проект';
+                intro.textContent = 'Оставьте контакты, чтобы обсудить задачи, сроки и первые шаги.';
+            }
+            if (dialog.open) {
+                title.focus({preventScroll:true});
+                reveal(title);
+            }
+        }
+        prev.addEventListener('click', () => show(step - 1));
+        dialog.addEventListener('brief:open', event => {
+            chosen.length = 0;
+            show(event.detail ? 0 : -1);
+        });
+        if (!name || !phone || !action) return;
+        form.noValidate = true;
+        const rules = [
+            [name, 'Имя', 'Как вас зовут?', 'Укажите имя', value => /\p{L}/u.test(value)],
+            [phone, 'Телефон', '+7 или код вашей страны', 'Проверьте номер и код страны', value =>
+                /^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ''))]
+        ];
+        const validate = rules.map(([field, label, placeholder, message, test],i) => {
+            field.id ||= 'fc-contact-' + i;
+            field.required = true;
+            field.placeholder = placeholder;
+            field.autocomplete = i === 0 ? 'name' : 'tel';
+            const head = document.createElement('label');
+            head.htmlFor = field.id;
+            head.textContent = label;
+            const error = document.createElement('span');
+            error.className = 'fc-error';
+            error.id = field.id + '-error';
+            field.setAttribute('aria-describedby', error.id);
+            field.before(head);
+            field.after(error);
+            const reset = () => {
+                field.removeAttribute('aria-invalid');
+                field.setCustomValidity('');
+                status.textContent = '';
+                error.textContent = '';
+            };
+            field.addEventListener('input', reset);
+            dialog.addEventListener('brief:open', reset);
+            return () => {
+                const valid = test(field.value.trim());
+                field.setCustomValidity(valid ? '' : message);
+                field.setAttribute('aria-invalid', String(!valid));
+                error.textContent = valid ? '' : message;
+                return valid;
+            };
+        });
+        if (!live) {
+            action.type = 'button';
+            action.value = 'Проверить данные';
+            action.disabled = false;
+            const policy = form.querySelector('.popup__policy');
+            if (policy) policy.textContent = 'Политика конфиденциальности';
+        }
+        function check(event) {
+            const valid = validate.map(test => test()).every(Boolean);
+            if (live && valid) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (!valid) {
+                status.textContent = '';
+                form.querySelector('input[aria-invalid=true]')?.focus();
+            } else {
+                status.textContent = 'Имя и телефон указаны верно. Заявка не отправлена.';
+            }
+        }
+        form.addEventListener('submit', check, true);
+        if (!live) {
+            action.addEventListener('click', check, true);
+            form.addEventListener('keydown', event => {
+                if (event.key === 'Enter' && event.target.matches('input')) check(event);
             });
         }
     }
+    setupBrief(document.querySelector('#fhp-contact'));
+
 
     // Only initialize when entering a layout. User toggles survive ordinary resizes.
     const desktop = window.matchMedia('(min-width:761px)');
