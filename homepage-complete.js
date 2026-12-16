@@ -50,10 +50,73 @@
             {duration: photo ? 850 : 540, easing: 'cubic-bezier(.22,.7,.2,1)'});
     }
 
+    // Bind short Russian words to the following word, including carousel updates.
+    const bindWords = value => value.replace(/(^|[\s«(])((?:в|во|к|ко|а|но|о|об|и|у|с|со|из|за|на|не|ни|по|от|до|для|без|под|над|при|или|мы|вы|как|то|что|это|же|ли|я)) +(?=\S)/giu,'$1$2\u00a0');
+    const typeset = value => bindWords(bindWords(value))
+        .replace(/(\d\+?) +(?=(?:м²|минут|вопрос|лет|₽|000))/g,'$1\u00a0');
+    // Show the original editorial placeholders only when comparing the artboard.
+    if (new URLSearchParams(location.search).get('figma') === '1') {
+        const headings = [
+            ['Что мы проверяем','на объекте до передачи','ключей владельцу'],
+            ['Какие вопросы мы','задаём владельцу','до первого эскиза'],
+            ['Дом на Рублёвке 2400 м²:','как устроена работа','над крупным объектом']
+        ];
+        document.querySelectorAll('.fc-media-card').forEach((card,index) => {
+            const title = card.querySelector('h3');
+            const source = card.querySelector('.fc-media-location');
+            card.classList.add('is-sample');
+            const realTitle = title.textContent;
+            const target = card.href;
+            card.href = '#media-title';
+            card.setAttribute('aria-haspopup','dialog');
+            card.querySelector('.fc-reading').textContent = '10 минут';
+            title.replaceChildren();
+            headings[index].forEach((line,i) => {
+                if (i) {
+                    const br = document.createElement('br');
+                    br.className='fc-desk-break';
+                    title.append(br, ' ');
+                }
+                title.append(line);
+            });
+            const logo = new Image();
+            logo.src='./figma-salon.png';
+            logo.alt='SALON';
+            source.replaceChildren(logo);
+            card.addEventListener('click',event=>{
+                event.preventDefault();
+                const dialog=document.createElement('dialog');
+                dialog.className='media-sample';
+                dialog.setAttribute('aria-label','Образец оформления публикации');
+                const info=document.createElement('p');
+                info.textContent='В макете показан пример публикации. В блоге студии можно прочитать статью «'+realTitle+'».';
+                const read=document.createElement('a');
+                read.href=target;
+                read.textContent='Открыть статью студии';
+                const close=document.createElement('button');
+                close.textContent='Закрыть';
+                close.onclick=()=>dialog.close();
+                dialog.append(info,read,close);
+                document.body.append(dialog);
+                dialog.addEventListener('close',()=>{dialog.remove();card.focus({preventScroll:true})},{once:true});
+                dialog.showModal();
+            });
+        });
+    }
+    const main = document.getElementById('fhp-main');
+    if (main) {
+        const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (!node.parentElement.closest('script,style,svg,textarea')) node.nodeValue = typeset(node.nodeValue);
+        }
+    }
+
     function setupPrinciples() {
         const section = document.querySelector('.fhp-principles');
         if (!section) return;
         const slides = JSON.parse(document.querySelector('#fhp-principle-data').textContent);
+        for (const slide of slides) { slide.text=typeset(slide.text); slide.title=typeset(slide.title); }
         const title = document.querySelector('#fhp-principle-title');
         const copy = document.querySelector('#fhp-principle-text');
         const images = [...section.querySelectorAll('.fhp-image-track img')];
@@ -414,50 +477,16 @@
     setupBrief(document.querySelector('#fhp-contact'));
 
 
-    // Only initialize when entering a layout. User toggles survive ordinary resizes.
-    const desktop = window.matchMedia('(min-width:761px)');
-    function setServiceDefaults() {
-        document.querySelectorAll('.fc-service').forEach((section, index) => {
-            section.open = desktop.matches || index === 0;
-        });
-    }
-    setServiceDefaults();
-    desktop.addEventListener('change', setServiceDefaults);
-    const gallery = document.querySelector('.fc-service-gallery');
-    const galleryPosition = document.querySelector('.fc-gallery-position');
-    if (gallery && galleryPosition) {
-        const photos = Array.from(gallery.children);
-        galleryPosition.max = String(photos.length - 1);
-
-        function photoOffsets() {
-            const limit = gallery.scrollWidth - gallery.clientWidth;
-            return photos.map(photo => Math.min(photo.offsetLeft - photos[0].offsetLeft, limit));
-        }
-
-        function showPhoto(index) {
-            const safeIndex = Math.max(0, Math.min(photos.length - 1, index));
-            galleryPosition.value = String(safeIndex);
-            gallery.scrollTo({left: photoOffsets()[safeIndex], behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-        }
-
-        galleryPosition.addEventListener('input', () => showPhoto(Number(galleryPosition.value)));
-        gallery.addEventListener('scroll', () => {
-            const nearest = photoOffsets().reduce((previous, offset, index, offsets) =>
-                Math.abs(offset - gallery.scrollLeft) < Math.abs(offsets[previous] - gallery.scrollLeft) ? index : previous, 0);
-            galleryPosition.value = String(nearest);
-            galleryPosition.setAttribute('aria-valuetext', 'Фото ' + (nearest + 1) + ' из ' + photos.length);
-        }, {passive:true});
-        gallery.addEventListener('keydown', event => {
-            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-            event.preventDefault();
-            showPhoto(Number(galleryPosition.value) + (event.key === 'ArrowRight' ? 1 : -1));
-        });
-        galleryPosition.setAttribute('aria-valuetext', 'Фото 1 из ' + photos.length);
-        const carousel = gallery.closest('.fc-service-carousel');
-        startRotation(carousel, carousel, () => {
-            showPhoto((Number(galleryPosition.value) + 1) % photos.length);
-        });
-    }
+    // Keep the same choice on resize. Native details[name] also works without JS.
+    const services = [...document.querySelectorAll('.fc-service')];
+    let chosen;
+    services.forEach(current => current.querySelector('summary').addEventListener('click', () => { chosen = current; }));
+    services.forEach(current => current.addEventListener('toggle', () => {
+        if (!current.open) return;
+        services.forEach(other => { if (other !== current) other.open = false; });
+        const top = current.getBoundingClientRect().top;
+        if (chosen === current && (top < 65 || top > innerHeight * .55)) current.scrollIntoView({block:'start',behavior:'instant'});
+    }));
 
     const cards = document.querySelector('.fc-cards');
     const indicator = document.querySelector('.fc-progress i');
