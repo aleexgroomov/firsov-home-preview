@@ -981,6 +981,78 @@ body.firsov-home-preview .fc-manifest .fc-statement {
  .fc-services .fc-service summary h3{font-size:clamp(21px,6.58vw,24px)}
  .fc-media .fc-cards .fc-media-copy h3{font-size:clamp(21px,6.8vw,25px)}
 }
+/* December review. Keep the four lines of the two captions within the title guides. */
+@media(min-width:1100px){
+ body.firsov-home-preview .fhp-hero .fhp-hero-bottom :is(.fhp-hero-copy,.fhp-hero-tagline){
+    line-height:1.415vw;
+    margin-top:.12vw;
+ }
+ body.firsov-home-preview .fhp-hero .fhp-hero-bottom .fhp-project-card{
+    align-self:center;
+    margin-top:.11vw;
+    min-height:5.48vw;
+ }
+}
+.fc-footer .fc-directory {
+ grid-area:directory;
+ margin-top:clamp(34px,3.55vw,72px);
+ border-block:1px solid rgb(29 29 29 / 23%);
+}
+.fc-footer .fc-directory summary {
+ cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+ padding-block:clamp(18px,1.35vw,28px);list-style:none;
+ line-height:1.12;letter-spacing:-.05em;font-weight:500;
+ font-size:clamp(21px,1.56vw,32px);color:var(--ink);
+}
+.fc-footer .fc-directory summary::-webkit-details-marker {display:none}
+.fc-directory summary::after {
+ content:"";width:1em;height:1em;
+ background:linear-gradient(currentColor,currentColor) center / 100% 1.6px no-repeat,
+            linear-gradient(currentColor,currentColor) center / 1.6px 100% no-repeat;
+ transition:background-size .28s ease;
+}
+.fc-directory[open] summary::after {background-size:100% 1.6px,1.6px 0}
+.fc-directory summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.fc-directory nav {
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px clamp(6px,.65vw,12px);
+ padding-block:clamp(12px,1.2vw,30px) clamp(28px,2.45vw,55px)
+}
+body.firsov-home-preview .fc-footer .fc-directory h3{
+ font:inherit;letter-spacing:inherit;margin:0 0 1.05em;color:#606157;
+}
+.fc-footer .fc-directory a {
+ display:block;width:fit-content;padding:.32em 0;letter-spacing:-.035em;
+ line-height:1.25;color:inherit;text-underline-offset:.18em;
+}
+@media(min-width:1001px){
+ .fc-footer{grid-template-areas:'brand sections contacts address socials messages'
+  'directory directory directory directory directory directory'
+  'company company signature signature cta cta'
+  'wordmark wordmark wordmark wordmark wordmark wordmark'
+  'documents documents documents documents documents documents'}
+ .fc-footer :is(.fc-footer-company,.fc-footer-signature,.fc-footer-cta){margin-top:clamp(29px,3vw,60px)}
+ .fc-footer .fc-directory nav {font-size:clamp(15px,.98vw,19px)}
+ .fc-footer .fc-directory nav>div:not(:last-child){padding-right:clamp(12px,1vw,20px)}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .fc-footer{grid-template-areas:'brand sections contacts' 'address socials messages' 'directory directory directory' 'company signature cta' 'wordmark wordmark wordmark' 'documents documents documents'}
+ .fc-footer .fc-directory{margin-top:0}
+ .fc-directory nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .fc-footer {grid-template-areas:'brand signature' 'sections messages' 'contacts contacts' 'address address'
+    'socials socials' 'directory directory' 'cta cta' 'documents documents' 'wordmark wordmark' 'company company'}
+ .fc-directory nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;font-size:clamp(16px,4.1vw,19px)}
+ .fc-footer .fc-directory a{padding:.44em 0}
+ .fc-footer .fc-directory summary{font-size:clamp(22px,6.1vw,28px)}
+ body.firsov-home-preview .fc-footer .fc-directory h3{margin-bottom:.55em}
+ body.firsov-home-preview .fc-footer .fc-footer-cta{margin-top:32px}
+}
+@media(max-width:409px){.fc-directory nav{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+ .fc-directory[open] nav{animation:fc-directory-in .33s ease-out both}
+ @keyframes fc-directory-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+}
 
 .fc-media-card.is-sample .fc-media-location img{position:static;display:block;width:8.6vw;height:auto;object-fit:contain}
 .fc-media-card.is-sample .fc-media-tags{align-items:flex-start}
