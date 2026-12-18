@@ -1,0 +1,738 @@
+(() => {
+    'use strict';
+
+    const root = document.querySelector('[data-firsov-home-preview]');
+    if (!root) return;
+
+    const menu = root.querySelector('#fhp-navigation');
+    const contact = root.querySelector('#fhp-contact');
+    const toggles = [...root.querySelectorAll('.fhp-menu-toggle')];
+    let returnFocus = null;
+    let menuOpener = null;
+
+    function updateMenuButtons(isOpen) {
+        toggles.forEach(button => button.setAttribute('aria-expanded', String(isOpen)));
+    }
+
+    function openDialog(dialog, button) {
+        if (dialog === menu) menuOpener = button;
+        returnFocus = button.closest('#fhp-navigation') ? menuOpener : button;
+        if (menu.open) menu.close();
+        if (contact.open) contact.close();
+        dialog.removeAttribute('data-leaving');
+        if (dialog === contact) contact.querySelector('#fhp-contact-title')?.setAttribute('autofocus', '');
+        dialog.showModal();
+        updateMenuButtons(dialog === menu);
+        if (dialog === contact) {
+            contact.dispatchEvent(new CustomEvent('brief:open', {
+                detail: Boolean(button.closest('#inquiry'))
+            }));
+        }
+    }
+
+    async function closeDialog(dialog) {
+        if (!dialog.open || dialog.hasAttribute('data-leaving')) return;
+        if (dialog === contact) {
+            const opacity = getComputedStyle(dialog).opacity;
+            dialog.setAttribute('data-leaving', '');
+            dialog.dispatchEvent(new Event('brief:close'));
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && dialog.animate) {
+                const effect = dialog.animate([{
+                    opacity
+                }, {
+                    opacity: '0'
+                }], {
+                    duration: 190,
+                    easing: 'ease-out',
+                    fill: 'both'
+                });
+                await effect.finished.catch(() => {});
+                effect.cancel();
+            }
+            if (!dialog.open || !dialog.hasAttribute('data-leaving')) return;
+            dialog.removeAttribute('data-leaving');
+        }
+        dialog.close();
+        updateMenuButtons(false);
+        returnFocus?.focus({
+            preventScroll: true
+        });
+    }
+
+    function setupDialogs() {
+        toggles.forEach(button => button.addEventListener('click', () => openDialog(menu, button)));
+        root.querySelectorAll('.fhp-discuss').forEach(button => {
+            button.addEventListener('click', () => openDialog(contact, button));
+        });
+        root.querySelector('.fhp-close-menu').addEventListener('click', () => closeDialog(menu));
+        root.querySelector('.fhp-close-contact').addEventListener('click', () => closeDialog(contact));
+
+        [menu, contact].forEach(dialog => {
+            dialog.addEventListener('cancel', event => {
+                event.preventDefault();
+                closeDialog(dialog);
+            });
+            dialog.addEventListener('close', () => updateMenuButtons(false));
+            dialog.addEventListener('click', event => {
+                if (event.target !== dialog) return;
+                const box = dialog.getBoundingClientRect();
+                if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+                    closeDialog(dialog);
+                }
+            });
+        });
+
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeDialog(menu)));
+        if (document.body.classList.contains('firsov-studio-live')) {
+            const referer = contact.querySelector('input[name="referer"]');
+            const campaign = contact.querySelector('input[name="utm_source"]');
+            if (referer) referer.value = document.referrer || 'прямой заход';
+            if (campaign) campaign.value = new URLSearchParams(location.search).get('utm_source') || 'не указан';
+            return;
+        }
+    }
+
+    function setupSubmenus() {
+        menu.querySelectorAll('.menu-item-has-children').forEach((item, index) => {
+            const submenu = item.querySelector(':scope > .sub-menu');
+            const link = item.querySelector(':scope > a, :scope > .fhp-submenu-label');
+            if (!submenu || !link) return;
+            submenu.id = `fhp-submenu-${index}`;
+            submenu.hidden = true;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'fhp-submenu-toggle';
+            button.setAttribute('aria-controls', submenu.id);
+            button.setAttribute('aria-expanded', 'false');
+            button.setAttribute('aria-label', `Подразделы: ${link.textContent.trim()}`);
+            const group = link.matches('.fhp-submenu-label, [href="#"]');
+            if (group) {
+                button.className = 'fhp-submenu-group';
+                link.replaceWith(button);
+            } else {
+                link.after(button);
+            }
+            const label = group ? link.textContent.trim() + ' ' : '';
+            button.textContent = label + '+';
+            button.addEventListener('click', () => {
+                submenu.hidden = !submenu.hidden;
+                button.setAttribute('aria-expanded', String(!submenu.hidden));
+                button.textContent = label + (submenu.hidden ? '+' : '−');
+            });
+        });
+    }
+
+    function setupStickyHeader() {
+        const sticky = root.querySelector('#fhp-sticky');
+        const controls = root.querySelector('.fhp-hero-controls');
+        if (!sticky) return;
+        if (!controls) {
+            sticky.classList.add('fhp-visible');
+            sticky.inert = false;
+            sticky.setAttribute('aria-hidden', 'false');
+            return;
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+            const visible = !entry.isIntersecting;
+            sticky.classList.toggle('fhp-visible', visible);
+            sticky.inert = !visible;
+            sticky.setAttribute('aria-hidden', String(!visible));
+        }, {
+            rootMargin: '-30px 0px 0px',
+            threshold: 0
+        });
+        observer.observe(controls);
+    }
+
+    if (menu && contact) setupDialogs();
+    if (menu) setupSubmenus();
+    setupStickyHeader();
+
+})();
+
+
+(() => {
+    const dialog = document.querySelector('#fhp-contact');
+    const form = dialog.querySelector('form');
+    const status = dialog.querySelector('.fhp-form-status');
+    const name = form.querySelector('input[type=text]');
+    const phone = form.querySelector('input[type=tel]');
+    const action = form.querySelector('input[type=submit]');
+    dialog.querySelector('.fc-brief-intro').textContent = 'Можно проверить заполнение полей. Данные не отправляются.';
+    dialog.addEventListener('brief:open', () => {
+        dialog.scrollTop = 0;
+        dialog.querySelector('h2').focus({
+            preventScroll: true
+        });
+    });
+    form.noValidate = true;
+    const rules = [
+        [name, 'Имя', 'Как вас зовут?', 'Укажите имя', value => /\p{L}/u.test(value)],
+        [phone, 'Телефон', '+7 или код вашей страны', 'Проверьте номер и код страны', value =>
+            /^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ''))
+        ]
+    ];
+    const validate = rules.map(([field, label, placeholder, message, test], i) => {
+        field.id ||= 'fc-contact-' + i;
+        field.required = true;
+        field.placeholder = placeholder;
+        field.autocomplete = i === 0 ? 'name' : 'tel';
+        const head = document.createElement('label');
+        head.htmlFor = field.id;
+        head.textContent = label;
+        const error = document.createElement('span');
+        error.className = 'fc-error';
+        error.id = field.id + '-error';
+        field.setAttribute('aria-describedby', error.id);
+        field.before(head);
+        field.after(error);
+        const reset = () => {
+            field.removeAttribute('aria-invalid');
+            field.setCustomValidity('');
+            status.textContent = '';
+            error.textContent = '';
+        };
+        field.addEventListener('input', reset);
+        dialog.addEventListener('brief:open', reset);
+        return () => {
+            const valid = test(field.value.trim());
+            field.setCustomValidity(valid ? '' : message);
+            field.setAttribute('aria-invalid', String(!valid));
+            error.textContent = valid ? '' : message;
+            return valid;
+        };
+    });
+    {
+        action.type = 'button';
+        action.value = 'Проверить данные';
+        action.disabled = false;
+        const policy = form.querySelector('.popup__policy');
+        if (policy) policy.textContent = 'Политика конфиденциальности';
+    }
+
+    function check(event) {
+        const valid = validate.map(test => test()).every(Boolean);
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!valid) {
+            status.textContent = '';
+            form.querySelector('input[aria-invalid=true]')?.focus();
+        } else {
+            status.textContent = 'Имя и телефон указаны верно. Заявка не отправлена.';
+        }
+    }
+    form.addEventListener('submit', check, true);
+    {
+        action.addEventListener('click', check, true);
+        form.addEventListener('keydown', event => {
+            if (event.key === 'Enter' && event.target.matches('input')) check(event);
+        });
+    }
+})();
+
+const detail = document.querySelector('#detail');
+document.querySelectorAll('[data-zoom]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    const image = link.querySelector('img');
+    detail.querySelector('img').src = image.src;
+    detail.querySelector('img').alt = image.alt;
+    detail.showModal();
+}));
+detail.addEventListener('click', () => detail.close());
+;
+(() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)'),
+        root = document.querySelector('.sa-content');
+
+    function show(el, photo = false, delay = 0) {
+        if (!el || reduce.matches || !el.animate) return;
+        el.getAnimations().forEach(a => a.cancel());
+        const easing = 'cubic-bezier(.17,.72,.24,1)';
+        el.animate([{
+            opacity: 0,
+            transform: 'translateY(22px)'
+        }, {
+            opacity: 1,
+            transform: 'none'
+        }], {
+            duration: 760,
+            easing,
+            delay,
+            fill: 'backwards'
+        });
+        const im = photo && el.querySelector('img');
+        if (im) im.animate([{
+            transform: 'scale(1.055)'
+        }, {
+            transform: 'scale(1)'
+        }], {
+            duration: 1350,
+            delay,
+            easing
+        });
+    }
+    const tabs = [...root.querySelectorAll('[role=tab]')],
+        panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+    panels.forEach((p, i) => {
+        p.hidden = i !== 0;
+        p.setAttribute("aria-hidden", String(i !== 0))
+    });
+
+    function select(i, focus) {
+        i = (i + 7) % 7;
+        if (!panels[i].hidden) return;
+        tabs.forEach((t, j) => {
+            t.tabIndex = i === j ? 0 : -1;
+            t.setAttribute('aria-selected', String(i === j));
+            panels[j].hidden = i !== j;
+            panels[j].setAttribute("aria-hidden", String(i !== j))
+        });
+        const t = tabs[i],
+            bar = t.parentElement;
+        if (focus) t.focus({
+            preventScroll: true
+        });
+        bar.scrollTo({
+            left: t.offsetLeft - tabs[0].offsetLeft - Math.floor((bar.clientWidth / t.clientWidth - 1) * .5) * (tabs[1].offsetLeft - tabs[0].offsetLeft),
+            behavior: reduce.matches ? 'instant' : 'smooth'
+        });
+        show(panels[i].firstElementChild, true);
+        show(panels[i].lastElementChild, false, 55);
+    }
+    tabs.forEach((t, i) => {
+        t.onclick = () => select(i, false);
+        t.onkeydown = e => {
+            let v = ({
+                ArrowRight: i + 1,
+                ArrowLeft: i - 1,
+                Home: 0,
+                End: 6
+            })[e.key];
+            if (v !== undefined) {
+                e.preventDefault();
+                select(v, true)
+            }
+        };
+        let point;
+        panels[i].addEventListener('touchstart', e => point = e.touches[0], {
+            passive: true
+        });
+        panels[i].addEventListener('touchend', e => {
+            if (!point) return;
+            let dx = e.changedTouches[0].clientX - point.clientX,
+                dy = e.changedTouches[0].clientY - point.clientY;
+            if (Math.abs(dx) > Math.max(52, 1.6 * Math.abs(dy))) select(i - Math.sign(dx), false);
+            point = null
+        }, {
+            passive: true
+        })
+    });
+    root.querySelectorAll('details:not(#questions details)').forEach(el => el.addEventListener('toggle', () => {
+        if (el.open) show(el.querySelector('p'))
+    }));
+    root.querySelectorAll('#path .turn button').forEach((el, i) => el.onclick = () => select(tabs.findIndex(v => v.tabIndex === 0) + (i ? 1 : -1), false));
+    function swipe(el, move) {
+        let start;
+        el.addEventListener('touchstart', e => start = e.touches.length === 1 ? e.touches[0] : null, {
+            passive: true
+        });
+        el.addEventListener('touchend', e => {
+            if (!start) return;
+            const dx = e.changedTouches[0].clientX - start.clientX,
+                dy = e.changedTouches[0].clientY - start.clientY;
+            if (Math.abs(dx) > Math.max(52, 1.6 * Math.abs(dy))) move(-Math.sign(dx));
+            start = null;
+        }, {
+            passive: true
+        });
+    }
+
+    function keys(surface, cb) {
+        surface.addEventListener('keydown', e => {
+            if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+            e.preventDefault();
+            cb(e.key === 'ArrowRight' ? 1 : -1, true);
+        });
+    }
+    const deck = root.querySelector('.ed-works'),
+        slides = [...deck.querySelectorAll('a')],
+        pick = [...deck.querySelectorAll('.project-nav>button')],
+        counter = deck.querySelector('.project-nav>span');
+    const peek = deck.querySelector('.project-peek');
+    let current = 0;
+
+    function previewSlide(index) {
+        const next = slides[(index + slides.length) % slides.length];
+        const image = peek.querySelector('img');
+        const caption = peek.querySelector('b');
+        const title = next.querySelector('h3').textContent;
+        if (image.getAttribute('src') === next.querySelector('img').getAttribute('src')) return;
+        image.src = next.querySelector('img').src;
+        caption.textContent = title;
+        peek.setAttribute('aria-label', 'Перейти к проекту. ' + title);
+        if (!reduce.matches) {
+            image.getAnimations().forEach(a => a.cancel());
+            image.animate([{
+                opacity: .55,
+                transform: 'scale(1.05)'
+            }, {
+                opacity: 1,
+                transform: 'none'
+            }], {
+                duration: 420,
+                easing: 'ease-out'
+            });
+        }
+    }
+    peek.onclick = () => choose(current + 1);
+    pick.forEach((button, index) => {
+        const preview = () => previewSlide(index === current ? current + 1 : index);
+        button.addEventListener('pointerenter', preview);
+        button.addEventListener('focus', preview);
+        button.addEventListener('pointerleave', () => previewSlide(current + 1));
+        button.addEventListener('blur', () => previewSlide(current + 1));
+    });
+
+    function choose(i, focus) {
+        current = (i + slides.length) % slides.length;
+        slides.forEach((v, j) => {
+            const active = current === j;
+            v.classList.toggle('current', active);
+            v.inert = !active;
+            pick[j].setAttribute('aria-pressed', String(active));
+        });
+        if (focus) pick[current].focus({
+            preventScroll: true
+        });
+        counter.textContent = '0' + (current + 1) + ' из 0' + slides.length;
+        counter.setAttribute('aria-label', counter.textContent + ' — ' + slides[current].querySelector('h3').textContent);
+        show(slides[current].querySelector('h3'));
+        previewSlide(current + 1);
+    }
+    const step = (delta, focus) => choose(current + delta, focus);
+    pick.forEach((el, i) => el.onclick = () => choose(i));
+    deck.querySelectorAll('.turn button').forEach((el, i) => el.onclick = () => step(i ? 1 : -1));
+    swipe(deck, step);
+    keys(deck, step);
+    if (reduce.matches || !window.IntersectionObserver) return;
+    const io = new IntersectionObserver(entries => entries.forEach(({
+        target: t,
+        isIntersecting,
+        boundingClientRect: r
+    }) => {
+        if (!isIntersecting) return;
+        io.unobserve(t);
+        if (r.top < 0 || reduce.matches || !t.animate) return;
+        const ease = 'cubic-bezier(.17,.72,.24,1)';
+        if (t.matches('.island-scale')) {
+            t.querySelector('[data-dimension]').animate([
+                {strokeDasharray: '312', strokeDashoffset: '312'},
+                {strokeDasharray: '312', strokeDashoffset: '0'}
+            ], {duration: 670, easing: ease});
+        } else if (t.matches('h2')) {
+            t.animate([{
+                opacity: 0,
+                clipPath: 'inset(0 0 96% 0)',
+                transform: 'translateY(25px)'
+            }, {
+                opacity: 1,
+                clipPath: 'inset(0 0 -12% 0)',
+                transform: 'none'
+            }], {
+                duration: 760,
+                easing: ease
+            });
+        } else if (t.matches('.sa-pair figure,.ed-works,.studio-portrait,.plate figure')) {
+            t.animate([{
+                clipPath: 'inset(0 5% 7% 0)',
+                opacity: .35
+            }, {
+                clipPath: 'inset(0 -50% -35% 0)',
+                opacity: 1
+            }], {
+                duration: 1120,
+                easing: ease
+            });
+        } else {
+            const group = t.parentElement.matches('.sa-cards,.ed-press');
+            show(t, false, group && innerWidth > 760 ? [...t.parentElement.children].indexOf(t) % 4 * 85 : 0);
+        }
+    }), {
+        rootMargin: '0px 0px -3% 0px'
+    });
+    root.querySelectorAll('h2,.island-scale,.sa-cards article,.sa-pair figure,.sa-pair .samples,.ed-works,.studio-portrait,.plate figure,.studio-facts,.ed-press a,.sa-faq>div+div,#path [role=tablist],.sa-end p').forEach(e => io.observe(e));
+    show(document.querySelector('.sauna-bottom'), false, 80);
+})();
+;
+// Prices are calculated in the browser. The example remains readable without JS.
+(() => {
+    const field = document.getElementById('flat-area');
+    if (!field) return;
+    const hint = document.getElementById('area-hint');
+    const outputs = [...document.querySelectorAll('#tarify output')];
+    const slider = document.querySelector('#tarify .area-slider');
+    const format = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2});
+    const example = document.getElementById('full-example');
+    const basis = outputs.map(el => {
+        const label = document.createElement('span');
+        label.className = 'amount-basis';
+        el.before(label);
+        return label;
+    });
+    const render = () => {
+        const raw = field.value.trim().replace(',', '.');
+        const area = Number(raw);
+        let error = '';
+        if (!raw) error = 'Укажите площадь квартиры.';
+        else if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) error = 'Введите число, например 80,5.';
+        else if (area <= 0) error = 'Площадь должна быть больше нуля.';
+        else if (area > 999999) error = 'Проверьте площадь в м².';
+        field.setAttribute('aria-invalid', String(Boolean(error)));
+        if (!error && slider) {
+            slider.max = Math.max(300,Math.ceil(area));
+            slider.value = area;
+            slider.setAttribute('aria-valuetext',format.format(area)+' м²');
+        }
+        hint.textContent = error || 'Можно указать доли метра, например 80,5.';
+        const surface = format.format(area) + ' м²';
+        outputs.forEach((el,index) => {
+            basis[index].textContent = error ? '' : 'За ' + surface;
+            const price = Math.round(area * 100) * Number(el.dataset.rate) / 100;
+            el.textContent = error ? '—' : 'от\u00a0' + format.format(price) + '\u00a0₽';
+        });
+        if (example) {
+            const fullRate = Number(outputs[1].dataset.rate);
+            const total = Math.round(area * 100) * fullRate / 100;
+            example.textContent = error ? 'укажите площадь квартиры для расчёта' :
+                surface + ' × ' + format.format(fullRate) + ' ₽/м² = ' + format.format(total) + ' ₽';
+        }
+    };
+    field.addEventListener('input', render);
+    slider?.addEventListener('input', () => {
+        field.value = slider.value.replace('.', ',');
+        render();
+    });
+    field.closest('.area').hidden = false;
+    render();
+})();
+
+(() => {
+    const pair = document.querySelector('#island');
+    if (!pair) return;
+    const modes = [...pair.querySelectorAll('.modes button')];
+    const pictures = [...pair.querySelectorAll('.island-view figure')];
+    const caption = pair.querySelector('.frame-caption');
+    const select = i => {
+        if (caption) {
+            caption.textContent = i === 1 ? 'Остров · 1 800 × 800 мм · Свес 400 мм' : 'Victory Park Residences · Кухонный остров';
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                for (const element of [pictures[i], caption]) {
+                    element.getAnimations().forEach(effect => effect.cancel());
+                    element.animate([{opacity:.55}, {opacity:1}], {duration:380,easing:'ease-out'});
+                }
+            }
+        }
+        modes.forEach((mode,n) => {
+            mode.setAttribute('aria-pressed',String(n === i));
+            pictures[n].hidden = i !== n;
+        });
+    };
+    modes.forEach((mode,i) => {
+        mode.addEventListener('click', () => select(i));
+        mode.addEventListener('keydown', event => {
+            if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+            event.preventDefault();
+            const j = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1-i;
+            select(j);
+            modes[j].focus({preventScroll:true});
+        });
+    });
+    select(1);
+    pair.querySelector('.modes').hidden = false;
+})();
+
+(() => {
+    const guide = document.querySelector('.section-guide');
+    if (!guide) return;
+    guide.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && guide.open) {
+            guide.open = false;
+            guide.querySelector('summary').focus({preventScroll: true});
+        }
+    });
+    guide.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        guide.open = false;
+    }));
+})();
+
+;
+(() => {
+    const root = document.querySelector('.sa-content');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const hover = matchMedia('(hover: hover) and (pointer: fine)');
+    const narrow = matchMedia('(max-width: 760px)');
+    const all = (parent, selector) => [...parent.querySelectorAll(selector)];
+
+    function preview(node, run) {
+        let timer;
+        const stop = () => clearTimeout(timer);
+        node.addEventListener('pointerenter', event => {
+            if (hover.matches && event.pointerType === 'mouse') timer = setTimeout(run, 135);
+        });
+        node.addEventListener('pointerleave', stop);
+        node.addEventListener('pointerdown', stop);
+    }
+
+    function swipe(node, change) {
+        let start;
+        node.addEventListener('touchstart', event => {
+            start = event.touches.length === 1 ? event.touches[0] : null;
+        }, {passive: true});
+        node.addEventListener('touchend', event => {
+            if (!start) return;
+            const x = event.changedTouches[0].clientX - start.clientX;
+            const y = event.changedTouches[0].clientY - start.clientY;
+            if (Math.abs(x) > Math.max(42, Math.abs(y) * 1.65)) change(-Math.sign(x));
+            start = null;
+        }, {passive: true});
+        node.addEventListener('touchcancel', () => start = null);
+    }
+
+    function choice(block, selector, render, surface, onHover = false) {
+        const buttons = all(block, selector);
+        let index = -1;
+        const select = next => {
+            next = (next + buttons.length) % buttons.length;
+            if (index === next) return;
+            index = next;
+            buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+            render(index, buttons[index]);
+        };
+        buttons.forEach((button, i) => {
+            button.addEventListener('click', () => select(i));
+            if (onHover) preview(button, () => select(i));
+            button.addEventListener('keydown', event => {
+                const keys = {ArrowLeft: i-1, ArrowRight: i+1, ArrowUp: i-1, ArrowDown: i+1,
+                              Home: 0, End: buttons.length-1};
+                if (!(event.key in keys)) return;
+                event.preventDefault();
+                select(keys[event.key]);
+                buttons[index].focus({preventScroll: true});
+            });
+        });
+        block.classList.add('interactive');
+        select(Math.max(0, buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
+        const move = delta => select(index + delta);
+        if (surface) swipe(surface, move);
+        return {move, select};
+    }
+
+    const tour = root.querySelector('.tour');
+    const story = root.querySelector('.opening:has(.scene-nav)');
+    if (story) {
+        const scenes = all(story, '.opening-scenes article');
+        const finish = story.classList.contains('finish-opening');
+        choice(story, '.scene-nav button', index => {
+            story.style.setProperty('--scene', index);
+            scenes.forEach((card, i) => {
+                card.classList.toggle('current', i === index);
+                if (finish) card.inert = i !== index;
+            });
+        }, story.querySelector('.opening-scenes'));
+    }
+    if (tour) {
+        const frames = all(tour, '.tour-view figure');
+        const captions = all(tour, '.tour-index > div');
+        choice(tour, '.tour-index button', index => {
+            frames.forEach((frame, i) => {
+                frame.classList.toggle('current', i === index);
+                frame.inert = i !== index;
+                captions[i].classList.toggle('current', i === index);
+            });
+        }, tour.querySelector('.tour-view'));
+    }
+
+    const rooms = all(root, '.room-strip li');
+    if (rooms.length && 'IntersectionObserver' in window) {
+        const track = rooms[0].parentNode;
+        const shown = new IntersectionObserver(entries => {
+            for (const {target, intersectionRatio} of entries) {
+                target.classList.toggle('in-view', intersectionRatio >= .48);
+            }
+        }, {root: track, threshold: [.48]});
+        track.classList.add('tracked');
+        rooms.forEach(tile => shown.observe(tile));
+    }
+    rooms.forEach(tile => {
+        const activate = () => {
+            if (!narrow.matches) rooms.forEach(other => other.classList.toggle('current', other === tile));
+        };
+        preview(tile, activate);
+        tile.addEventListener('focusin', () => {
+            activate();
+            if (narrow.matches && tile.querySelector(':focus-visible')) {
+                tile.scrollIntoView({block: 'nearest', inline: 'start', behavior:'instant'});
+            }
+        });
+    });
+
+    const steam = root.querySelector('.steam');
+    if (steam) {
+        const panels = all(steam, '.triptych article');
+        const {select} = choice(steam, '.steam-select button', index => {
+            panels.forEach((panel, i) => panel.classList.toggle('current', i === index));
+        }, steam.querySelector('.triptych'));
+        panels.forEach((panel, i) => {
+            preview(panel, () => select(i));
+            panel.addEventListener('focusin', () => select(i));
+            panel.addEventListener('click', e => {
+                if (!e.target.closest('[data-zoom]')) select(i);
+            });
+        });
+    }
+
+    const materials = root.querySelector('#materials');
+    if (materials) {
+        const notes = all(materials, '.notes p');
+        choice(materials, '.samples button', i => {
+            materials.dataset.look = i;
+            notes.forEach((note, j) => note.hidden = i !== j);
+        }, materials.querySelector('figure'), true);
+    }
+
+    const team = root.querySelector('#people');
+    if (team) {
+        const photos = all(team, '.portrait figure');
+        const label = team.querySelector('.portrait-caption p');
+        const {move} = choice(team, '.roster button', (index, button) => {
+            photos.forEach((photo, i) => photo.classList.toggle('current', i === index));
+            label.replaceChildren(button.querySelector('span').cloneNode(true));
+        }, team.querySelector('.portrait'));
+        all(team, '.turn button').forEach((button, i) => {
+            button.addEventListener('click', () => move(i ? 1 : -1));
+        });
+    }
+
+    const prices = root.querySelector('.pricing:has(.rate-switch)');
+    if (prices) {
+        const stats = all(prices, '.rate-cover > div');
+        const tables = all(prices, '.price-panel');
+        choice(prices, '.rate-switch button', index => {
+            prices.style.setProperty('--index', index);
+            tables.forEach((page, i) => {
+                page.hidden = stats[i].hidden = i !== index;
+            });
+        });
+    }
+
+    if (!reduced.matches && 'IntersectionObserver' in window) {
+        const entry = new IntersectionObserver(records => records.forEach(({target, isIntersecting}) => {
+            if (isIntersecting) {
+                target.classList.add('entered');
+                entry.unobserve(target);
+            }
+        }), {rootMargin:'0px 0px -3% 0px'});
+        all(root, '.tour-view, .triptych, .panorama, .doorway, .portrait, .texture-set, .rate-cover, .room-strip ul, .opening-scenes').forEach(el => entry.observe(el));
+    }
+})();

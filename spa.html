@@ -5,341 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; frame-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; frame-src 'none'; base-uri 'none'">
 <title>Firsov Studio · Дизайн бань, саун и хаммамов</title>
-<link rel="icon" type="image/svg+xml" href="./monogram.svg"><link rel="stylesheet" href="./form-layout.css">
+<link rel="icon" type="image/svg+xml" href="./monogram.svg">
+<link rel="stylesheet" href="./form-layout.css">
 <link rel="stylesheet" href="./theme.css">
 <link rel="stylesheet" href="./intake20.css">
 <link rel="stylesheet" href="./homepage-preview.css">
 <link rel="stylesheet" href="./homepage-complete.css?v=1712r8">
-<style>/* Firsov Studio — spa */
-#fhp-main.sauna-studio{
- --ink:#1f201d;--tone:#e6e5dc;--muted:#565650;--pad:2.45vw;--gap:clamp(12px,1.05vw,28px);--space:clamp(68px,6.9vw,148px);--type:clamp(16px,1.02vw,21px);--title:clamp(38px,3vw,74px);--ease:cubic-bezier(.2,.72,.24,1);
- color:var(--ink);background:var(--tone);font:500 var(--type)/1.32 Inter,Arial,sans-serif;letter-spacing:-.036em;
- & :is(h1,h2,h3,p,small,figure,article){padding:0;margin:0;max-width:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none}
- & :is(a,button){text-decoration:none;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
- & button{border:0;background:transparent;padding:0}
- & :is(a,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}
- & .sa-content img{display:block;width:100%;height:100%;object-fit:cover}
- & section{scroll-margin-top:68px}
- & .fhp-hero{height:100svh;min-height:max(510px,37vw);color:var(--tone);isolation:isolate}
- & .fhp-hero-image{object-fit:cover;inset:0;width:100%;height:100%;object-position:50% 65%;transform:none;filter:none;z-index:-2}
- & .fhp-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(26,21,14,.43),rgba(25,21,17,.06) 43%,rgba(24,22,18,.06) 55%,rgba(22,18,14,.72) 100%)}
- & .fhp-wordmark{height:auto;object-fit:contain;width:calc(100% - 4.2vw)}
- & .fhp-monogram img{object-fit:contain}
- & .fhp-hero-controls .fhp-mobile-logo img{width:63px;height:auto;display:block}
- & .fhp-pill{color:var(--ink);background:var(--tone);font:500 clamp(14px,1vw,22px)/1 Inter,Arial;letter-spacing:-.045em;padding:0 1.15em}
- & .sauna-bottom{position:absolute;bottom:clamp(30px,7.8svh,110px);left:var(--pad);right:var(--pad);display:grid;grid-template-columns:5fr 4fr 3fr;gap:var(--gap);align-items:center;color:var(--tone)}
- & :is(.sauna-bottom h1,h2){font:600 var(--title)/.99 Inter,Arial;letter-spacing:-.071em;text-wrap:balance}
- & .sauna-bottom h1{font-size:3vw;grid-column:auto;white-space:nowrap;margin:0;padding:0}
- & .sauna-bottom p{max-width:31ch;text-wrap:pretty;font-size:clamp(16px,.96vw,18px);line-height:1.24;letter-spacing:-.036em}
- & :is(.sa-action,.ed-link,.sa-link,.view-project){display:flex;align-items:center;justify-content:space-between;gap:1.6em;font-weight:500;line-height:1.1;letter-spacing:-.042em;border-radius:2px;padding:1em 1.15em;min-height:48px;width:max-content;max-width:100%;background:var(--ink);color:var(--tone);transition:background .38s,color .38s}
- & :is(.sa-action,.ed-link,.sa-link,.view-project):after{content:"→";font:400 1.14em/1 Inter;transition:transform .4s var(--ease)}
- & :is(.sa-action,.view-project){color:var(--ink);background:var(--tone);min-width:15.5vw;justify-self:end}
- & :is(.sa-action,.ed-link,.sa-link,.ed-works a):hover{&:is(.sa-action,.ed-link,.sa-link),& .view-project{background:#56534a;color:#fff} &:after,& .view-project:after{transform:translateX(.27em)}}
- & h3{font-weight:550;font-size:clamp(23px,1.57vw,38px);letter-spacing:-.053em;line-height:1.05}
- & .sa-wrap{margin-inline:var(--pad)}
- & .sa-content>section+section{margin-top:var(--space)}
- & .sa-content>.sa-choice+.sa-pair{margin-top:calc(var(--space)*.48)}
- & :is(.ed-head,.sa-intro){display:grid;grid-template-columns:5fr 4fr 3fr;gap:var(--gap);align-items:start;margin-bottom:clamp(32px,3vw,68px)}
- & :is(.ed-head,.sa-intro)>p{max-width:36ch;line-height:1.29;margin-top:.18em}
- & :is(.ed-head,.sa-intro)>:last-child:not(p,h2){justify-self:end}
- & .sa-choice{padding-block:clamp(36px,6svh,86px)}
- & .sa-intro{margin-bottom:min(3vw,5svh)}
- & .sa-intro p{grid-column:2/4;max-width:43ch}
- & .sa-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
- & .sa-photo{position:relative;overflow:hidden}
- & .sa-photo a{display:block;position:absolute;inset:0;cursor:zoom-in;overflow:hidden}
- & .sa-photo a:after{content:"+";display:grid;place-items:center;position:absolute;right:15px;bottom:15px;color:var(--ink);background:var(--tone);border-radius:50%;width:34px;height:34px;font:400 24px/1 Inter;letter-spacing:0;transition:.42s var(--ease)}
- & .sa-photo a:hover:after{transform:scale(1.13);background:white}
- & .sa-photo a:focus-visible{outline-offset:-5px;color:white}
- & .sa-cards figure{height:clamp(175px,min(43svh,27vw),590px)}
- & .sa-cards article:first-child img{object-position:center 73%}
- & .sa-cards article:last-child img{object-position:center 64%}
- & .sa-cards article:nth-child(2) img{object-position:center 60%}
- & :is(.sa-photo,.ed-people) img{transition:transform 1.05s var(--ease)}
- & :is(.sa-photo,.ed-people figure):hover img{transform:scale(1.045)}
- & .sa-cards h3{margin:clamp(14px,1.15vw,24px) 0 .45em}
- & .sa-cards p{text-wrap:pretty;font-size:clamp(15px,.93vw,19px);max-width:39ch;color:var(--muted);letter-spacing:-.028em;line-height:1.36}
- & .sa-pair{display:grid;grid-template-columns:5fr 7fr;gap:var(--gap);align-items:center}
- & .sa-pair>div{display:grid;gap:1em;justify-items:start;max-width:min(32vw,39ch)}
- & .sa-pair h2{margin-bottom:.32em;line-height:1.02}
- & .sa-pair .sa-photo{height:clamp(430px,38vw,820px)}
- & .sa-link{margin-top:1.5em}
- & #pool h2{max-width:10ch}
- & #materials{grid-template-columns:7fr 5fr}
- & #materials>div{margin-left:7.7vw;align-content:center}
- & .samples{display:flex;gap:clamp(10px,1.3vw,32px);margin:.55em 0}
- & .samples button{display:grid;gap:.65em;justify-items:center;font-size:clamp(14px,.87vw,19px);letter-spacing:-.028em}
- & .samples span{width:clamp(58px,4.75vw,115px);aspect-ratio:1;border-radius:50%;background-size:680%;background-position:21% 44%;outline:1px solid transparent;outline-offset:4px;transition:transform .5s var(--ease),outline-color .4s}
- & .samples button:nth-child(2) span{background-position:22% 30%}
- & .samples button:nth-child(3) span{background-position:92% 53%}
- & .samples button[aria-pressed=true] span{outline-color:var(--ink)}
- & .samples button:hover span{transform:scale(.94)}
- & .notes{display:grid;max-width:34ch}
- & .notes p{grid-area:1/1}
- & .notes [hidden],& [role=tabpanel][hidden]{display:grid!important;visibility:hidden;pointer-events:none}
- & #materials img{transition:transform 1.3s var(--ease);transform-origin:50% 50%}
- & #materials[data-look="1"] img{transform:scale(1.55) translate(16%,8%)}
- & #materials[data-look="2"] img{transform:scale(1.65) translate(-18%,-1%)}
- & #works{position:relative}
- & #works .ed-head{align-items:center}
- & #works .ed-head p{margin:0}
- & .ed-works{position:relative;height:clamp(515px,min(84svh,54vw),1050px);margin:0 calc(-1*var(--pad));isolation:isolate;color:var(--tone)}
- & .ed-works>a{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .85s,visibility 0s .86s;overflow:hidden}
- & .ed-works>a.current{opacity:1;visibility:visible;transition:opacity .85s;z-index:1}
- & .ed-works>a:focus-visible{outline-offset:-5px}
- & .ed-works figure{position:absolute;inset:0}
- & .ed-works figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1e1b1552,transparent 30%,transparent 56%,#171411a6)}
- & .ed-works img{object-position:center 54%;transition:transform 1.6s var(--ease)}
- & .ed-works>a:not(.current) img{transform:scale(1.045)}
- & .ed-works>a>div{position:absolute;bottom:var(--pad);left:var(--pad);right:var(--pad);display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center}
- & .ed-works h3{text-align:center;font-size:clamp(36px,4.4vw,108px);letter-spacing:-.075em;line-height:1.05}
- & .project-nav{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);z-index:2;display:flex;gap:8px;align-items:center;pointer-events:none}
- & .project-nav>button{pointer-events:auto;width:clamp(60px,5vw,110px);aspect-ratio:1.45;opacity:.76;transition:opacity .4s;outline-offset:1px}
- & .project-nav>button:is([aria-pressed=true],:hover){outline:2px solid var(--tone);opacity:1}
- & .project-nav>span{order:1;margin-left:auto;margin-right:1em;font-variant-numeric:tabular-nums}
- & .turn{display:flex;gap:6px;order:2;pointer-events:auto}
- & .turn button{width:clamp(44px,2.8vw,60px);aspect-ratio:1;background:var(--tone);font:400 24px/1 Inter;color:var(--ink);display:grid;place-items:center;transition:color .35s,background .35s;border-radius:2px}
- & .turn button:hover{background:#fff}
- & #path h2{max-width:14ch}
- & [role=tablist]{display:flex;overflow:auto;gap:8px;scrollbar-width:none;padding-bottom:var(--gap)}
- & [role=tab]{flex:1 0 auto;display:grid;justify-items:start;gap:6px;font-size:clamp(15px,1vw,22px);line-height:1.2;letter-spacing:-.035em;color:var(--muted);padding:1em;min-width:112px;background:#dcdcd2;transition:background .42s,color .42s}
- & [role=tab]:focus-visible{outline-offset:-3px}
- & [role=tab] span{font-size:.77em}
- & [role=tab][aria-selected=true]{background:var(--ink);color:var(--tone)}
- & [role=tab]:hover:not([aria-selected=true]){background:#d1d1c6}
- & [role=tablist]+div{display:grid}
- & [role=tabpanel]{display:grid;grid-area:1/1;grid-template-columns:7fr 5fr;background:#f3f2ed;align-items:stretch}
- & [role=tabpanel] figure{position:relative;min-height:clamp(370px,33vw,790px)}
- & [role=tabpanel] img{position:absolute;inset:0}
- & :is(#panel2,#panel3,#panel4,#panel6) figure{background:white}
- & :is(#panel2,#panel3,#panel4,#panel6) img{object-fit:contain}
- & [role=tabpanel]>div{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:1em;padding:clamp(32px,5vw,130px)}
- & [role=tabpanel] small{font-size:.83em;color:var(--muted)}
- & [role=tabpanel] h3{font-size:clamp(30px,2.48vw,60px);letter-spacing:-.064em;line-height:1.05}
- & .ed-result{margin-top:1em;display:flex;gap:.55em;align-items:baseline;color:var(--muted);font-size:.92em}
- & .ed-result:before{content:"✓"}
- & #about{position:relative;isolation:isolate;color:var(--tone);background:#554c40;padding-block:var(--space) clamp(36px,4vw,82px);overflow:hidden}
- & #about:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(36,30,19,.12),rgba(36,30,19,.36) 53%,rgba(36,30,19,.04)),url(./manifest-frame.webp) center/cover}
- & #about>.sa-wrap{display:flex;flex-direction:column-reverse;gap:6.7vw}
- & #about h2{font-size:10.7vw;letter-spacing:-.08em;line-height:1;text-align:left;white-space:nowrap;margin-left:-.04em}
- & .ed-about{display:grid;grid-template-columns:5fr 4fr 3fr;gap:var(--gap);align-items:start}
- & .founder{position:relative;width:clamp(176px,18.4vw,460px)}
- & .founder figure{position:relative;aspect-ratio:1/1}
- & .founder img:first-child{object-position:center top}
- & .founder img.autograph{position:absolute;width:74%;height:auto;right:-42%;bottom:-27%;filter:brightness(0) invert(1);object-fit:contain}
- & .founder h3{margin-top:.65em;font-size:clamp(20px,1.42vw,34px)}
- & .founder p{font-size:.9em;margin-top:.32em}
- & .ed-about>div+div{display:grid;grid-template-columns:1fr;gap:1.15em}
- & .ed-about p:first-child{font-size:clamp(23px,1.8vw,40px);line-height:1.06;letter-spacing:-.052em}
- & .ed-facts{display:flex;gap:3vw;margin-block:.6em}
- & .ed-facts span{display:grid;gap:.45em;font-size:.86em}
- & .ed-facts b{font-size:clamp(44px,3.8vw,90px);line-height:1;font-weight:550;letter-spacing:-.07em}
- & .ed-about a{background:var(--tone);color:var(--ink)}
- & #people .turn button{background:#d6d5ca}
- & #people .turn button:hover{background:#c9c8bd}
- & .ed-people{--columns:4;display:flex;gap:var(--gap);overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
- & .ed-people article{flex:0 0 calc((100% + var(--gap))/var(--columns) - var(--gap));scroll-snap-align:start}
- & .ed-people article:nth-child(even){padding-top:4.7vw}
- & .ed-people figure{overflow:hidden;aspect-ratio: .847}
- & .ed-people img{object-position:center 25%}
- & :is(.ed-people,.ed-press) h3{margin:.75em 0 .28em;font-size:clamp(20px,1.36vw,36px)}
- & :is(.ed-people p,.ed-press span){font-size:clamp(14px,.95vw,20px);color:var(--muted);letter-spacing:-.027em}
- & #editions{background:#f2f1eb;padding-block:calc(var(--space)*.72)}
- & .ed-press{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
- & .ed-press figure{aspect-ratio:4/3;transition:opacity .4s}
- & .ed-press a:hover figure{opacity:.83}
- & .ed-press img{object-fit:contain}
- & .ed-press h3:after{content:"→";float:right;transition:transform .4s}
- & .ed-press a:hover h3:after{transform:translateX(-4px)}
- & #editions .ed-link{margin-top:2.2em;margin-left:auto;padding:0;min-height:0;font-size:.9em;background:none;color:var(--ink);gap:.5em}
- & .sa-faq{display:grid;grid-template-columns:5fr 7fr;gap:var(--gap)}
- & .sa-faq h2{margin-bottom:.4em}
- & .sa-faq p{max-width:48ch;color:var(--muted)}
- & .sa-faq>div:first-child p{max-width:29ch}
- & .sa-faq details{border-top:1px solid #23231e33}
- & .sa-faq details:last-child{border-bottom:1px solid #23231e33}
- & .sa-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:clamp(19px,1.45vw,32px);letter-spacing:-.05em;line-height:1.14;padding:1.05em 0;cursor:pointer;list-style:none}
- & summary::-webkit-details-marker{display:none}
- & .sa-faq summary:after{content:"+";font-size:1.32em;font-weight:400;line-height:.96;transition:transform .45s var(--ease)}
- & .sa-faq details[open] summary:after{transform:rotate(45deg)}
- & .sa-faq details p{padding:0 1em 2em 0;line-height:1.42}
- & .sa-end{margin-inline:var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
- & .sa-end>img{height:clamp(480px,39vw,980px);object-position:center 64%}
- & .sa-end .sa-wrap{display:flex;align-items:center;padding:5vw;margin:0;background:#403d36;color:var(--tone)}
- & .sa-end h2{max-width:11ch}
- & .sa-end p{max-width:31ch;margin:1.7em 0 2.45em}
- & .sa-end button{justify-self:start}
-}
-#detail::backdrop{background:rgba(25,24,21,.78);backdrop-filter:blur(7px)}
-#detail img{object-fit:contain}
-#detail button{cursor:pointer;line-height:1}
-body:has(#detail[open]){overflow:hidden}
-@media(min-width:761px) and (max-width:1120px){
- #fhp-main.sauna-studio{
-  & .sauna-bottom{grid-template-columns:4fr 3fr auto}
-  & .sauna-bottom p{font-size:15px}
-  & .sauna-bottom button{font-size:15px;gap:12px}
-  & .ed-people{--columns:3}
-  & .ed-press{grid-template-columns:repeat(2,1fr);row-gap:30px}
-  & .sa-pair>div{max-width:100%;margin-right:1em}
-  & .sa-pair{grid-template-columns:1fr 1fr}
-  & #materials{grid-template-columns:1fr 1fr}
-  & #materials>div{margin-left:3vw}
-  & .ed-about{grid-template-columns:4fr 5fr 1fr}
-  & .ed-works>a>div{grid-template-columns:1fr 1.7fr 1fr;gap:10px}
-  & .view-project{font-size:14px;gap:8px}
-  & .sa-cards p{font-size:15px}
-  & .sa-faq h2{max-width:9ch}
- }
-}
-@media(max-width:760px){
- #fhp-main.sauna-studio{
- --pad:clamp(16px,5.75vw,25px);--space:74px;--gap:12px;--title:clamp(33px,8.8vw,49px);
- & .fhp-hero{min-height:560px}
- & .fhp-hero-image{object-position:58% center}
- & .fhp-hero:before{background:linear-gradient(#1b160d55,transparent 30%,#100c071a 46%,#16110bd6)}
- & .fhp-pill{font-size:15px;padding-inline:1.15em}
- & .sauna-bottom{bottom:clamp(30px,6svh,64px);grid-template-columns:1fr;gap:17px}
- & .sauna-bottom h1{font-size:min(9vw,54px);line-height:1.01}
- & .sauna-bottom p{font-size:16px;max-width:34ch}
- & .sauna-bottom button{justify-self:start;margin-top:8px}
- & :is(.sa-action,.ed-link,.sa-link,.view-project){min-height:46px;font-size:16px;gap:2em}
- & :is(.ed-head,.sa-intro,.sa-pair,#materials,.sa-faq){grid-template-columns:1fr;gap:16px}
- & :is(.ed-head,.sa-intro){margin-bottom:26px}
- & .sa-intro p{grid-column:auto}
- & .sa-choice{padding-block:52px 0}
- & .sa-cards{grid-template-columns:1fr;gap:32px}
- & .sa-cards figure{height:auto;aspect-ratio:1.37}
- & .sa-cards p{max-width:100%}
- & .sa-cards h3{margin:14px 0 7px;font-size:24px}
- & .sa-content>.sa-choice+.sa-pair{margin-top:var(--space)}
- & .sa-pair>div{max-width:none;gap:14px}
- & .sa-pair h2{margin-bottom:.14em}
- & .sa-pair .sa-photo{height:auto;aspect-ratio:1.24}
- & #pool .sa-photo{grid-row:1}
- & .sa-pair{gap:26px}
- & .sa-link{margin-top:6px;gap:1.1em}
- & #materials>div{margin:0;grid-template-columns:1fr auto;align-items:start}
- & #materials h2{font-size:min(7vw,41px)}
- & .samples{margin:3px 0 0;gap:11px}
- & .samples span{width:clamp(32px,10vw,61px);outline-offset:2px}
- & .samples button{font-size:12px;gap:7px}
- & .notes{grid-column:1/-1;max-width:none}
- & #works .ed-head{grid-template-columns:1fr auto;row-gap:10px;align-items:start}
- & #works .ed-head p{grid-area:2/1/3/3}
- & #works .ed-head a{font-size:14px;padding:.7em;min-height:36px;gap:.5em}
- & #works .ed-head h2{max-width:6ch;line-height:.98}
- & .ed-works{height:clamp(465px,73svh,760px)}
- & .ed-works figure:after{background:linear-gradient(#1c160b59,transparent 27%,transparent 34%,#18130bbe)}
- & .project-nav{gap:5px;align-items:center}
- & .project-nav>span{display:none}
- & .project-nav>button{width:min(13vw,74px);aspect-ratio:1.2}
- & .project-nav .turn{margin-left:auto}
- & .ed-works>a>div{grid-template-columns:1fr;gap:11px;bottom:28px}
- & .ed-works h3{text-align:left;font-size:clamp(33px,8.3vw,54px);letter-spacing:-.057em}
- & .view-project{justify-self:start;margin-top:8px}
- & [role=tab]{padding:.9em}
- & [role=tabpanel]{grid-template-columns:1fr;grid-template-rows:auto 1fr}
- & [role=tabpanel] figure{min-height:0;aspect-ratio:1.45}
- & [role=tabpanel]>div{padding:24px 20px;justify-content:start;gap:13px}
- & .ed-result{margin-top:4px}
- & #about{padding:44px 0 26px}
- & #about:before{background:linear-gradient(#28231770,#211e19a8),url(./manifest-mobile.webp) center/cover}
- & #about>.sa-wrap{gap:34px}
- & #about h2{font-size:11.2vw}
- & .ed-about{grid-template-columns:1fr;gap:38px}
- & .founder{width:50%}
- & .founder h3{white-space:nowrap}
- & .founder p{max-width:13ch}
- & .founder img.autograph{right:-55%;bottom:-17%}
- & .ed-about>div+div{gap:16px}
- & .ed-facts{gap:12vw}
- & #people .ed-head{grid-template-columns:1fr auto;align-items:center}
- & #people .ed-head p{grid-row:2;grid-column:1/-1}
- & .ed-people{--columns:1.32;margin-right:calc(-1*var(--pad));padding-right:var(--pad)}
- & .ed-people article:nth-child(even){padding-top:8vw}
- & .ed-press{grid-template-columns:repeat(2,1fr);row-gap:25px}
- & .ed-press h3{font-size:clamp(16px,4.2vw,23px)}
- & .ed-press h3:after{display:none}
- & .ed-press span{font-size:13px;line-height:1.18;display:block}
- & #editions .ed-link{font-size:15px;margin-left:0;gap:1em}
- & .sa-faq{gap:28px}
- & .sa-end{grid-template-columns:1fr;gap:0}
- & .sa-end>img{height:65vw}
- & .sa-end .sa-wrap{padding:38px 6vw}
- & .sa-end p{margin:1.25em 0 1.65em}
- }
-}
-@media(max-width:375px){
- #fhp-main.sauna-studio{
-  & #works .ed-head a{font-size:13px}
-  & #people h2{font-size:29px}
-  & #materials>div{grid-template-columns:1fr}
-  & #materials h2{font-size:var(--title)}
-  & .sa-link{gap:.7em;font-size:15px}
- }
-}
-@media(prefers-reduced-motion:reduce){
- #fhp-main.sauna-studio *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-}
-
-html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
-#fhp-main.sauna-studio #path .turn{display:none}
-@media(max-width:1120px){
- #fhp-main.sauna-studio #path{
-  & .ed-head{grid-template-columns:1fr auto;align-items:center;gap:14px}
-  & .ed-head>p{grid-area:2/1/3/3}
-  & h2{max-width:14ch;grid-column:1;grid-row:1}
-  & .turn{display:flex;grid-area:1/2}
-  & .turn button{background:#d6d5ca}
-  & [role=tab]{flex:0 0 calc((100% - 32px)/5)}
- }
-}
-@media(max-width:760px){
- #fhp-main.sauna-studio #path [role=tab]{flex-basis:calc((100% - 16px)/3)}
- #fhp-main.sauna-studio .founder h3{width:max-content}
-}
-@media(max-width:510px){
- #fhp-main.sauna-studio #path{
-  & .ed-head{grid-template-columns:1fr auto}
-  & h2{grid-column:1/-1}
-  & .turn{grid-area:2/2}
-  & .ed-head>p{grid-area:2/1;font-size:15px}
-  & [role=tab]{flex-basis:calc((100% - 8px)/2)}
- }
-}
-@media(max-width:760px){
- #fhp-main.sauna-studio .ed-people article{scroll-snap-stop:always}
- #fhp-main.sauna-studio .sauna-bottom{left:25px;right:25px}
- #fhp-main.sauna-studio .sauna-bottom h1{font-size:min(8.7vw,54px)}
-}
-@media(min-width:761px) and (max-width:920px){
- #fhp-main.sauna-studio .sauna-bottom h1{font-size:3.28vw}
- #fhp-main.sauna-studio .sauna-bottom p{font-size:14px}
-}
-#fhp-main.sauna-studio :is(.sa-intro>p,.sa-cards p,.ed-head p,.ed-people p){text-wrap:pretty}
-#fhp-main.sauna-studio .ed-works>a.current{z-index:1}
-#fhp-main.sauna-studio .ed-works>a:not(.current){transition:opacity .76s .14s,visibility 0s .92s}
-
-
-</style></head>
-<body class="wp-theme-firsov-main firsov-home-preview">
+<link rel="stylesheet" href="spa-media/3053c36d8ed3a077.css">
+<meta name="description" content="Проектируем спа в частных домах Москвы и Подмосковья. Продумываем планировку, подбираем дерево, камень и освещение.">
+<link rel="canonical" href="https://firsov.design/dizajn-ban-saun-i-hammamov/">
+</head>
+<body class="wp-theme-firsov-main firsov-home-preview" data-service="spa">
 
 <div data-firsov-home-preview>
 <a class="fhp-skip-link" href="#fhp-main">К содержанию</a>
 <header class="fhp-sticky" id="fhp-sticky" inert aria-hidden="true">
-<a class="fhp-monogram" href="#fhp-home" aria-label="Firsov Studio, в начало"><img src="./monogram.svg" alt="" width="58" height="32">
+<a class="fhp-monogram" href="#fhp-home" aria-label="Firsov Studio, в начало страницы"><img src="./monogram.svg" alt="" width="58" height="32">
 </a>
 <a class="fhp-phone" href="tel:+79256529800">+7 925 652 98 00</a>
 <div class="fhp-socials">
-<a href="https://t.me/firsovalexey" target="_blank" rel="noopener" aria-label="Telegram">
+<a href="https://t.me/firsovalexey" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
 <svg viewbox="0 0 24 24">
 <path d="m4 11 15-6-3 15-5-5-3 3v-6l8-5-10 6z"></path>
 </svg>
 </a>
-<a href="https://api.whatsapp.com/send/?phone=79686695661" target="_blank" rel="noopener" aria-label="WhatsApp">
+<a href="https://api.whatsapp.com/send/?phone=79686695661" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
 <svg class="fc-social-icon" width="24" height="24" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 0 0-9.17 15.62L1.4 22.6l5.62-1.47A10.5 10.5 0 1 0 12 1.5Zm0 1.85a8.65 8.65 0 1 1-4.43 16.08l-.33-.2-3.23.85.86-3.15-.21-.34A8.65 8.65 0 0 1 12 3.35Zm-3.6 3.8c-.32 0-.62.15-.85.4-.43.47-1.07 1.15-1.07 2.49 0 1.37.98 2.69 1.12 2.88.14.2 1.93 3.02 4.82 4.15 2.37.92 2.92.72 3.48.57.67-.18 1.88-.91 2.15-1.8.15-.49.18-.95.12-1.12-.07-.16-.26-.25-.55-.4l-2.17-1.04c-.27-.12-.51-.16-.71.12l-1 1.23c-.18.23-.39.25-.68.11-.32-.15-1.26-.47-2.28-1.39-.85-.76-1.42-1.65-1.58-1.94-.16-.28 0-.45.15-.6l.69-.83c.15-.21.18-.41.08-.66l-.93-2.25c-.12-.29-.32-.39-.57-.39Z"></path></svg>
 </a>
 </div>
@@ -362,7 +54,7 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 
             <a class="fhp-en fhp-pill" href="https://dubai-firsov-design.com/en/sauna-hammam-design/" lang="en">EN</a>
 
-            <a class="fhp-monogram fhp-mobile-logo" href="https://aleexgroomov.github.io/firsov-home-preview/" aria-label="Firsov Studio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI0IDU5IDU4IDMyIj48cGF0aCBmaWxsPSIjMWMxYzFjIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02My43MzkgNjkuMTQyIEM2My41NzYgNjcuODk1IDYzLjA2MSA2Ni45MzMgNjIuMTkzIDY2LjI1NSBDNjEuMzUzIDY1LjU3NyA2MC4xODggNjUuMjM5IDU4LjY5NyA2NS4yMzkgQzU3LjQ1MCA2NS4yMzkgNTYuNDQ3IDY1LjUxMCA1NS42ODggNjYuMDUyIEM1NC45MjkgNjYuNTY3IDU0LjU0OSA2Ny4yMzEgNTQuNTQ5IDY4LjA0NCBDNTQuNTQ5IDY4Ljc0OSA1NC44MzQgNjkuMjkxIDU1LjQwMyA2OS42NzEgQzU1Ljk3MiA3MC4wNTAgNTYuODQwIDcwLjM3NSA1OC4wMDUgNzAuNjQ2IEw2Mi42MDAgNzEuNzg1IEM2NC42MzMgNzIuMzAwIDY2LjI3MyA3Mi44MjkgNjcuNTIwIDczLjM3MSBDNjguNzk0IDczLjkxMyA2OS44NjUgNzQuNzk0IDcwLjczMiA3Ni4wMTQgQzcxLjYyNyA3Ny4yMzQgNzIuMDc0IDc4LjkwMSA3Mi4wNzQgODEuMDE1IEM3Mi4wNzQgODQuMDI0IDcwLjg5NSA4Ni4yNzQgNjguNTM3IDg3Ljc2NSBDNjYuMTc4IDg5LjI1NiA2My4xNjkgOTAuMDAxIDU5LjUxMCA5MC4wMDEgQzU3LjA5NyA5MC4wMDEgNTQuOTE1IDg5LjYzNSA1Mi45NjMgODguOTAzIEM1MS4wMTIgODguMTQ0IDQ5LjQyNiA4Ny4wNDYgNDguMjA2IDg1LjYxMCBDNDcuMDEzIDg0LjE0NiA0Ni4zMDkgODIuMzg0IDQ2LjA5MiA4MC4zMjQgTDUzLjczNiA3OS41NTEgQzUzLjg3MiA4MS4xNTAgNTQuNDY4IDgyLjM0MyA1NS41MjUgODMuMTI5IEM1Ni41ODIgODMuOTE1IDU3LjkzOCA4NC4zMDggNTkuNTkxIDg0LjMwOCBDNjAuOTQ3IDg0LjMwOCA2Mi4wNTggODQuMDUxIDYyLjkyNSA4My41MzYgQzYzLjc5MyA4Mi45OTQgNjQuMjI2IDgyLjI0OCA2NC4yMjYgODEuMzAwIEM2NC4yMjYgODAuNDA1IDYzLjkwMSA3OS43NTQgNjMuMjUxIDc5LjM0OCBDNjIuNjAwIDc4LjkxNCA2MS40ODkgNzguNDk0IDU5LjkxNiA3OC4wODcgTDU1Ljc2OSA3Ni45OTAgQzUzLjkyNiA3Ni41MDIgNTIuNDA4IDc2LjAwMCA1MS4yMTUgNzUuNDg1IEM1MC4wMjIgNzQuOTQzIDQ5LjAwNiA3NC4xMTYgNDguMTY1IDczLjAwNSBDNDcuMzUyIDcxLjg5MyA0Ni45NDYgNzAuNDAzIDQ2Ljk0NiA2OC41MzIgQzQ2Ljk0NiA2NS42ODYgNDguMDU3IDYzLjUwNCA1MC4yODAgNjEuOTg2IEM1Mi41MzAgNjAuNDQxIDU1LjQ0NCA1OS42NjggNTkuMDIyIDU5LjY2OCBDNjIuMzI5IDU5LjY2OCA2NS4wNTMgNjAuNDU0IDY3LjE5NSA2Mi4wMjYgQzY5LjM2MyA2My41NzIgNzAuNjc4IDY1Ljc4MSA3MS4xMzkgNjguNjU0IEw2My43MzkgNjkuMTQyIFogTTMyLjcyNiA3Mi41MTkgTDQ2LjM4OCA3Mi41MTkgTDQ2LjM4OCA3OC4yMTIgTDMyLjcyNiA3OC4yMTIgTDMyLjcyNiA4OS4zNTMgTDI1LjAwMCA4OS4zNTMgTDI1LjAwMCA2MC4zMjEgTDQ3LjE2MCA2MC4zMjEgTDQ3LjE2MCA2Ni4yMTcgTDMyLjcyNiA2Ni4yMTcgTDMyLjcyNiA3Mi41MTkgWiBNNzYuNTA4IDY1LjI3NCBMNzUuOTI4IDY1LjI3NCBMNzUuOTI4IDY2LjUyMCBMNzQuOTM2IDY2LjUyMCBMNzQuOTM2IDYyLjgyOCBMNzYuODQ4IDYyLjgyOCBDNzcuMjk0IDYyLjgyOCA3Ny42NDAgNjIuOTM1IDc3Ljg4OCA2My4xNDkgQzc4LjEzNSA2My4zNjMgNzguMjU4IDYzLjY2MiA3OC4yNTggNjQuMDQ4IEM3OC4yNTggNjQuMzIxIDc4LjE5NiA2NC41NTIgNzguMDcwIDY0Ljc0MSBDNzcuOTQ1IDY0LjkzMSA3Ny43NjYgNjUuMDcwIDc3LjUzMiA2NS4xNjAgTDc4LjM2MyA2Ni41MjAgTDc3LjIxNCA2Ni41MjAgTDc2LjUwOCA2NS4yNzQgWiBNNzYuNjc1IDY0LjUyNCBDNzYuODYzIDY0LjUyNCA3Ny4wMDUgNjQuNDgzIDc3LjA5OSA2NC40MDAgQzc3LjE5NiA2NC4zMTcgNzcuMjQ1IDY0LjIwMCA3Ny4yNDUgNjQuMDQ4IEM3Ny4yNDUgNjMuOTAwIDc3LjE5NiA2My43ODUgNzcuMDk5IDYzLjcwMiBDNzcuMDA1IDYzLjYxOSA3Ni44NjMgNjMuNTc4IDc2LjY3NSA2My41NzggTDc1LjkyOCA2My41NzggTDc1LjkyOCA2NC41MjQgTDc2LjY3NSA2NC41MjQgWiBNNzkuODgwIDY0LjY3NyBDNzkuODgwIDYyLjgyMSA3OC4zNzUgNjEuMzE2IDc2LjUxOCA2MS4zMTYgQzc0LjY2MiA2MS4zMTYgNzMuMTU3IDYyLjgyMSA3My4xNTcgNjQuNjc3IEM3My4xNTcgNjYuNTM0IDc0LjY2MiA2OC4wMzkgNzYuNTE4IDY4LjAzOSBMNzYuNTE4IDY5LjE1OSBDNzQuMDQzIDY5LjE1OSA3Mi4wMzYgNjcuMTUzIDcyLjAzNiA2NC42NzcgQzcyLjAzNiA2Mi4yMDIgNzQuMDQzIDYwLjE5NSA3Ni41MTggNjAuMTk1IEM3OC45OTQgNjAuMTk1IDgxLjAwMCA2Mi4yMDIgODEuMDAwIDY0LjY3NyBDODEuMDAwIDY3LjE1MyA3OC45OTQgNjkuMTU5IDc2LjUxOCA2OS4xNTkgTDc2LjUxOCA2OC4wMzkgQzc4LjM3NSA2OC4wMzkgNzkuODgwIDY2LjUzNCA3OS44ODAgNjQuNjc3IFoiIC8+PC9zdmc+" width="58" height="32" alt=""></a>
+            <a class="fhp-monogram fhp-mobile-logo" href="https://aleexgroomov.github.io/firsov-home-preview/" aria-label="Firsov Studio"><img src="spa-media/c114ebe6dcc5e3b4.svg" width="58" height="32" alt=""></a>
 
             <button type="button" class="fhp-menu-toggle fhp-pill" aria-controls="fhp-navigation" aria-expanded="false">Меню <span class="fhp-hamburger" aria-hidden="true"></span></button>
 
@@ -370,22 +62,270 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 
         <div class="sauna-bottom">
 
-            <h1 id="fhp-hero-title">Дизайн бань, саун и<br>хаммамов в Москве</h1><p>Проектируем спа для частных домов в Москве и Подмосковье. Подбираем отделку и освещение.</p><button class="fhp-discuss sa-action" type="button">Обсудить проект</button>
+            <h1 id="fhp-hero-title">Дизайн бань и саун <br>в Москве</h1>
+<p>Проектируем спа для частных домов в Москве и Подмосковье. Подбираем отделку и освещение.</p>
+<button class="fhp-discuss sa-action" type="button">Обсудить проект</button>
 
         </div>
 
     </section>
 
-    <div class="sa-content"><section class="sa-wrap sa-choice" id="steam"><div class="sa-intro"><h2>Виды парных</h2><p>Кто-то любит париться с веником, кому-то ближе сухой жар или мягкий пар. От этого зависят и планировка, и отделка.</p></div><div class="sa-cards"><article><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Деревянная лежанка у окна с видом на берёзы"><img loading="lazy" width="1122" height="1402" src="spa-media/0975079dd33541.webp" alt="Деревянная лежанка у окна с видом на берёзы"></a></figure><div><h3>Русская баня</h3><p>Широкая лежанка у окна. Рядом оставляем место, чтобы было удобно парить с веником.</p></div></article><article><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Изогнутый деревянный лежак и зелёный камень"><img loading="lazy" width="1280" height="832" src="spa-media/1b2c04dfbde441.webp" alt="Изогнутый деревянный лежак и зелёный камень"></a></figure><div><h3>Сауна</h3><p>На верхней скамье жарче. На нижней можно отдохнуть и немного остыть.</p></div></article><article><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Каменная чаша и сводчатый потолок хаммама"><img loading="lazy" width="1122" height="1402" src="spa-media/7b3f4172527a08.webp" alt="Каменная чаша и сводчатый потолок хаммама"></a></figure><div><h3>Хаммам</h3><p>Тёплая спинка плавно переходит в сиденье. До чаши с водой легко дотянуться рукой.</p></div></article></div></section><section class="sa-pair sa-wrap" id="pool"><div><h2>Из парной к бассейну</h2><p>На пути из парной к бассейну удобно расположить душ. Выйдя из него, можно сразу спуститься в воду, не обходя шезлонги.</p><p>Кресла ставим у окна с видом на бассейн, а вход в душевую прячем за простенком. Так с дивана видны вода и камин.</p><a class="sa-link" href="https://firsov.design/dizajn-domov/bassejn-spa/">Интерьеры бассейнов и спа</a></div><figure class="sa-photo fd7-case-lead"><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Шезлонги у крытого бассейна"><img loading="lazy" width="1280" height="939" src="spa-media/a8acbbfacf0f32.webp" alt="Шезлонги у крытого бассейна"></a></figure></section><section class="sa-pair sa-alt sa-wrap" id="materials" data-look="0"><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Подсветка за деревянными рейками"><img loading="lazy" width="1280" height="885" src="spa-media/df4cb67f6c708a.webp" alt="Подсветка за деревянными рейками"></a></figure><div><h2>Свет, дерево<br>и камень</h2>
+    <div class="sa-content">
+<section class="sa-wrap steam" id="steam"><div class="sa-intro">
+<h2>Виды парных</h2>
+<p>Кто-то любит париться с веником, а кому-то приятнее прилечь на тёплый камень. От этого выбора зависят и форма лежанки, и отделка, и размер самой парной.</p>
+</div>
+<div role="group" class="steam-select" aria-label="Выберите парную">
+<button type="button" aria-pressed="true">Русская баня</button><button type="button" aria-pressed="false">Сауна</button><button type="button" aria-pressed="false">Хаммам</button>
+</div>
+<div class="triptych">
+<article class="current"><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Деревянная лежанка у окна с видом на берёзы"><img loading="lazy" width="1122" height="1402" src="spa-media/0975079dd33541.webp" alt="Деревянная лежанка у окна с видом на берёзы"></a></figure><div>
+<h3>Русская баня</h3>
+<p>Для парения с веником нужна широкая лежанка. Оставляем рядом место, чтобы свободно подойти к ней с двух сторон.</p>
+</div></article><article><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Изогнутый деревянный лежак и зелёный камень"><img loading="lazy" width="1280" height="832" src="spa-media/1b2c04dfbde441.webp" alt="Изогнутый деревянный лежак и зелёный камень"></a></figure><div>
+<h3>Сауна</h3>
+<p>Для тех, кто любит сухой жар. Скамьи на разной высоте позволяют выбрать место потеплее или спуститься на ступень ниже.</p>
+</div></article><article><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Каменная чаша и сводчатый потолок хаммама"><img loading="lazy" width="1122" height="1402" src="spa-media/7b3f4172527a08.webp" alt="Каменная чаша и сводчатый потолок хаммама"></a></figure><div>
+<h3>Хаммам</h3>
+<p>Влажный пар и тёплый камень. Плавный изгиб спинки продолжается в сиденье, а мягкий свет подчёркивает рельеф стен.</p>
+</div></article>
+</div></section><section class="panorama" id="pool"><figure class="sa-photo fd7-case-lead"><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Шезлонги у крытого бассейна"><img loading="lazy" width="1280" height="939" src="spa-media/a8acbbfacf0f32.webp" alt="Шезлонги у крытого бассейна"></a><div class="panorama-title">
+<h2>Из парной к бассейну</h2>
+</div></figure><div class="panorama-caption sa-wrap">
+<p>В загородном доме с крытым бассейном между парной и водой удобно расположить душевую. Тогда после бани можно ополоснуться и сразу спуститься в бассейн, а на обратном пути взять сухое полотенце.</p>
+<p><a href="https://firsov.design/dizajn-domov/bassejn-spa/" class="text-link">Дизайн бассейнов и спа</a></p>
+<p>На плане отмечаем, с какой стороны удобнее входить в воду. Напротив ступеней оставляем свободное место, а шезлонги ставим вдоль окон. Так к бассейну можно пройти, не задевая тех, кто отдыхает.</p>
+<p>Для долгих разговоров после бани у камина можно поставить кресла и небольшой стол. Отсюда открывается вид на бассейн, а вход в душевую скрыт за перегородкой.</p>
+</div></section><section class="sa-wrap textures" id="materials" data-look="0"><figure class="sa-photo "><a data-type="image" href="#detail" data-zoom aria-label="Увеличить фото. Подсветка за деревянными рейками"><img loading="lazy" width="1280" height="885" src="spa-media/df4cb67f6c708a.webp" alt="Подсветка за деревянными рейками"></a></figure><div>
+<h2>Свет, дерево и камень</h2>
+<div class="texture-set">
 <div class="samples" role="group" aria-label="Рассмотреть детали сауны">
-<button type="button" aria-pressed="true"><span style="background-image:url(spa-media/df4cb67f6c708a.webp)"></span>Свет</button><button type="button" aria-pressed="false"><span style="background-image:url(spa-media/df4cb67f6c708a.webp)"></span>Дерево</button><button type="button" aria-pressed="false"><span style="background-image:url(spa-media/df4cb67f6c708a.webp)"></span>Камень</button>
-</div><div class="notes" aria-live="polite">
+<button type="button" aria-pressed="true"><span style='background-image:url("spa-media/df4cb67f6c708a.webp")'></span>Свет</button><button type="button" aria-pressed="false"><span style='background-image:url("spa-media/df4cb67f6c708a.webp")'></span>Дерево</button><button type="button" aria-pressed="false"><span style='background-image:url("spa-media/df4cb67f6c708a.webp")'></span>Камень</button>
+</div>
+<div class="notes" aria-live="polite">
 <p>Светильник скрыт за краем спинки. Свет скользит по рейкам, а с верхней скамьи даже лёжа не видно ламп.</p>
-<p hidden>Рейки идут от потолка вниз по стене. На стыке со спинкой оставляем узкий зазор для подсветки.</p>
-<p hidden>Рядом со скамьёй — зелёный камень с крупными прожилками. Раскладку плит подбираем так, чтобы рисунок продолжался от стыка к стыку.</p>
-</div></div></section><section id="works" class="ed"><div class="sa-wrap"><div class="ed-head"><h2>Наши проекты</h2><p>Квартиры и пентхаусы в Москве</p><a class="ed-link" href="https://firsov.design/projects/">Все проекты</a></div><div class="ed-works" aria-label="Интерьеры Firsov Studio" role="group"><a href="https://firsov.design/projects/redside_penthouse/" class="current"><figure><img loading="lazy" src="spa-media/a9f7265516.webp" alt="Дизайн-проект квартиры в Москве: Redside Penthouse" width="1600" height="1200"></figure><div><span>Москва · 250 м² · 2022</span><h3>Redside Penthouse</h3><span class="view-project">Смотреть проект</span></div></a><a href="https://firsov.design/projects/victory-park-interer-kvartiry/" class="" inert=""><figure><img loading="lazy" src="spa-media/b297692b6a.webp" alt="Светлая встроенная кухня со стеклянной витриной и зелёной акцентной поверхностью" width="1152" height="1440"></figure><div><span>Москва</span><h3>ЖК Victory Park</h3><span class="view-project">Смотреть проект</span></div></a><a href="https://firsov.design/projects/oko3/" class="" inert=""><figure><img loading="lazy" src="spa-media/451a1d6892.webp" alt="Дизайн квартиры в Москва-сити: Башня Око" width="1600" height="1087"></figure><div><span>Москва-Сити · 185 м² · 2022</span><h3>Башня ОКО</h3><span class="view-project">Смотреть проект</span></div></a><a href="https://firsov.design/projects/design-interior-level-nagatinskaya/" class="" inert=""><figure><img loading="lazy" src="spa-media/f0b91be8bf.webp" alt="Интерьер квартиры 60 м² в ЖК Level Нагатинская" width="1600" height="1101"></figure><div><span>Москва · 60 м² · 2025</span><h3>Level Нагатинская</h3><span class="view-project">Смотреть проект</span></div></a><div class="project-nav"><span aria-live="polite">01 из 04</span><button type="button" aria-label="Показать Redside Penthouse" aria-pressed="true"><img alt="" loading="lazy" src="spa-media/a9f7265516.webp" width="1600" height="1200"></button><button type="button" aria-label="Показать ЖК Victory Park" aria-pressed="false"><img alt="" loading="lazy" src="spa-media/b297692b6a.webp" width="1152" height="1440"></button><button type="button" aria-label="Показать Башня ОКО" aria-pressed="false"><img alt="" loading="lazy" src="spa-media/451a1d6892.webp" width="1600" height="1087"></button><button type="button" aria-label="Показать Level Нагатинская" aria-pressed="false"><img alt="" loading="lazy" src="spa-media/f0b91be8bf.webp" width="1600" height="1101"></button><div class="turn"><button type="button" aria-label="Предыдущий проект">←</button><button type="button" aria-label="Следующий проект">→</button></div></div></div></div></section><section id="path" class="ed"><div class="sa-wrap"><div class="ed-head"><h2>Ваш путь к готовому интерьеру</h2><p>На каждом этапе вы знаете, какое решение предстоит принять и что получите в итоге.</p><div class="turn"><button type="button" aria-label="Предыдущий этап">←</button><button type="button" aria-label="Следующий этап">→</button></div></div><div role="tablist" aria-label="Этапы работы"><button type="button" role="tab" id="step1" aria-controls="panel1" aria-selected="true" tabindex="0"><span>01</span>Знакомство</button><button type="button" role="tab" id="step2" aria-controls="panel2" aria-selected="false" tabindex="-1"><span>02</span>Планировка</button><button type="button" role="tab" id="step3" aria-controls="panel3" aria-selected="false" tabindex="-1"><span>03</span>Дизайн-проект</button><button type="button" role="tab" id="step4" aria-controls="panel4" aria-selected="false" tabindex="-1"><span>04</span>Инженерия</button><button type="button" role="tab" id="step5" aria-controls="panel5" aria-selected="false" tabindex="-1"><span>05</span>Реализация</button><button type="button" role="tab" id="step6" aria-controls="panel6" aria-selected="false" tabindex="-1"><span>06</span>Мебель</button><button type="button" role="tab" id="step7" aria-controls="panel7" aria-selected="false" tabindex="-1"><span>07</span>Детали</button></div><div><div role="tabpanel" id="panel1" aria-labelledby="step1" aria-hidden="false"><figure><img loading="lazy" src="spa-media/13ed3aff53.jpeg" alt="Консультация и подбор решений для интерьера" width="960" height="1280"></figure><div><small>Этап 1 из 7</small><h3>С чего начнём</h3><p>Обсудим, как вы любите париться и сколько человек обычно собирается вместе. Посмотрим план дома и выберем место для парной.</p><div class="ed-result">План помещений и список пожеланий</div></div></div><div role="tabpanel" id="panel2" aria-labelledby="step2" hidden aria-hidden="true"><figure><img loading="lazy" src="spa-media/d3f94c3d0a.jpg" alt="Обмеры объекта и разработка планировочных решений" width="1602" height="1146"></figure><div><small>Этап 2 из 7</small><h3>Парная и зона отдыха</h3><p>Решим, где удобнее поставить печь, сколько места оставить для парения с веником и как пройти из душевой к бассейну.</p><div class="ed-result">План с размерами и расстановкой мебели</div></div></div><div role="tabpanel" id="panel3" aria-labelledby="step3" hidden aria-hidden="true"><figure><img loading="lazy" src="spa-media/55504cc862.jpeg" alt="Разработка дизайн-проекта и планировочного решения" width="1280" height="872"></figure><div><small>Этап 3 из 7</small><h3>Материалы и свет</h3><p>Сравним образцы дерева и камня. На визуализациях покажем, как меняется интерьер при дневном свете и с вечерней подсветкой.</p><div class="ed-result">Визуализации и чертежи для отделки</div></div></div><div role="tabpanel" id="panel4" aria-labelledby="step4" hidden aria-hidden="true"><figure><img loading="lazy" src="spa-media/7243626b8f.jpg" alt="Инженерные решения и технические схемы проекта" width="1280" height="762"></figure><div><small>Этап 4 из 7</small><h3>Вентиляция и оборудование</h3><p>Вместе с инженерами уточним, где пройдут коммуникации и как оставить доступ к оборудованию для обслуживания.</p><div class="ed-result">Согласованный план размещения оборудования</div></div></div><div role="tabpanel" id="panel5" aria-labelledby="step5" hidden aria-hidden="true"><figure><img loading="lazy" src="spa-media/efde82665c.jpeg" alt="Реализация и отделочные работы на объекте" width="1280" height="960"></figure><div><small>Этап 5 из 7</small><h3>Работы на объекте</h3><p>При авторском надзоре сверяем отделку с чертежами. До укладки камня проверяем рисунок плит и расположение швов.</p><div class="ed-result">Проверка ключевых деталей на месте</div></div></div><div role="tabpanel" id="panel6" aria-labelledby="step6" hidden aria-hidden="true"><figure><img loading="lazy" src="spa-media/60117ee12a.jpeg" alt="Проектирование и комплектация мебелью" width="1280" height="904"></figure><div><small>Этап 6 из 7</small><h3>Мебель для отдыха</h3><p>Подбираем шезлонги, кресла и столики. Проверяем, останется ли место для прохода, когда кресла разложены.</p><div class="ed-result">Подборка мебели с размерами</div></div></div><div role="tabpanel" id="panel7" aria-labelledby="step7" hidden aria-hidden="true"><figure><img loading="lazy" src="spa-media/781a17542c.jpeg" alt="Финальное декорирование готового интерьера" width="1024" height="1280"></figure><div><small>Этап 7 из 7</small><h3>Финальные штрихи</h3><p>Расставляем мебель, подбираем текстиль. Вместе проверяем, удобно ли дотянуться до полотенец и включить свет у выхода.</p><div class="ed-result">Готовая зона отдыха</div></div></div></div></div></section><section id="about" class="ed"><div class="sa-wrap"><h2>Студия в деталях</h2><div class="ed-about"><div class="founder"><figure><img loading="lazy" src="./alexey.webp" alt="Алексей Фирсов" width="840" height="1260"><img class="autograph" src="./footer-signature.svg" loading="lazy" alt=""></figure><h3>Алексей Фирсов</h3><p>Руководитель Firsov Studio</p></div><div><p>Как спрятать оборудование хаммама за каменной стеной и оставить к нему доступ?</p><p>Дизайнер вместе с инженером выбирает место для люка. Архитектор совмещает края дверцы со швами плит. В итоге рисунок камня остаётся цельным, а мастер может открыть люк в любой момент.</p><div class="ed-facts"><span><b>18</b>лет опыта</span><span><b>10+</b>проектов в Дубае</span></div><a class="ed-link" href="avtor-aleksey-firsov.html">Об Алексее Фирсове</a></div></div></div></section><section id="people" class="ed"><div class="sa-wrap"><div class="ed-head"><h2>Наша команда</h2><p>Дизайнеры, руководители проектов и специалисты по комплектации.</p><div class="turn"><button type="button" aria-label="Предыдущие сотрудники">←</button><button type="button" aria-label="Следующие сотрудники">→</button></div></div><div class="ed-people" tabindex="0" aria-label="Специалисты студии" role="group"><article><figure><img loading="lazy" src="spa-media/6f4479ff08.png" alt="Наталья Киржнер" width="260" height="370"></figure><h3>Наталья Киржнер</h3><p>Ведущий дизайнер</p></article><article><figure><img loading="lazy" src="spa-media/aa4bde5159.png" alt="Евгений Гейдебрехт" width="520" height="740"></figure><h3>Евгений Гейдебрехт</h3><p>Руководитель строительства в Москве</p></article><article><figure><img loading="lazy" src="spa-media/4c2009967c.png" alt="Жанна Сивицкая" width="520" height="740"></figure><h3>Жанна Сивицкая</h3><p>Дизайнер, руководитель проектов</p></article><article><figure><img loading="lazy" src="spa-media/bf1457be86.png" alt="Любовь Дьяченко" width="520" height="740"></figure><h3>Любовь Дьяченко</h3><p>Дизайнер-комплектатор</p></article><article><figure><img loading="lazy" src="spa-media/7b2e4b61e5.png" alt="Ксения Маслова" width="520" height="740"></figure><h3>Ксения Маслова</h3><p>Дизайнер</p></article><article><figure><img loading="lazy" src="spa-media/1dab6014a8.png" alt="Юлия Богданова" width="520" height="740"></figure><h3>Юлия Богданова</h3><p>Дизайнер</p></article></div></div></section><section id="editions" class="ed"><div class="sa-wrap"><div class="ed-head"><h2>В изданиях</h2><p>Проекты студии на страницах российских и международных журналов.</p></div><div class="ed-press"><a href="https://salon.ru/article/atmosfera-otdyha-statusnyj-i-komfortabelnyj-interer-dlya-semi-79622" target="_blank" rel="noopener"><figure><img loading="lazy" src="spa-media/71521b5309.webp" alt="SALON Interior №9/2026: обложка и опубликованный проект" width="1200" height="900"></figure><h3>SALON Interior</h3><span>№9 · 2026</span></a><a href="https://salon.ru/magazine/salon-interior-uae-04-2025-5162" target="_blank" rel="noopener"><figure><img loading="lazy" src="spa-media/71be760b26.webp" alt="SALON Interior UAE №4/2025: обложка и проект в Дубае" width="1448" height="1086"></figure><h3>SALON Interior UAE</h3><span>№4 · 2025</span></a><a href="https://salon.ru/magazine/salon-interior-uae-03-2026-5282" target="_blank" rel="noopener"><figure><img loading="lazy" src="spa-media/847c125540.webp" alt="SALON Interior UAE №3/2026: обложка и Atlantis the Royal" width="1448" height="1086"></figure><h3>SALON Interior UAE</h3><span>На обложке · №3 · 2026</span></a><a href="https://www.re-thinkingthefuture.com/residentail-interior-design/10807-oko-tower-moscow-city-by-firsov-interior-design-studio/" target="_blank" rel="noopener"><figure><img loading="lazy" src="spa-media/9587cf07eb.webp" alt="Rethinking The Future: публикация проекта Башня ОКО" width="1448" height="1086"></figure><h3>Rethinking The Future</h3><span>Онлайн-публикация</span></a></div><a class="ed-link" href="https://salon.ru/article/tihaya-roskosh-vidovaya-kvartira-v-dubae-76412">Читать «Тихая роскошь. Видовая квартира в Дубае»</a></div></section><section class="sa-wrap sa-faq" id="questions"><div><h2>Вопросы о проекте</h2><p>О сроках начала работ, составе проекта и расчёте стоимости.</p></div><div><details><summary>Когда лучше начать проектирование?</summary><p>Лучше всего, пока ещё можно менять планировку. Тогда мы можем повернуть вход к душевой, продумать проход к бассейну и заранее обсудить с инженерами место для оборудования.</p></details><details><summary>Можно ли устроить парную в готовом доме?</summary><p>Начнём с обмеров и фотографий помещения. Проверим, где проходят коммуникации и сколько места останется после отделки. Возможность подключения оборудования подтвердит профильный инженер.</p></details><details><summary>Что входит в дизайн-проект?</summary><p>Согласуем планировку, подберём дерево, камень и освещение. Покажем интерьер на визуализациях и подготовим чертежи для отделки. Перечень листов фиксируем до начала работы.</p></details><details><summary>Кто подбирает печь и парогенератор?</summary><p>Модель и мощность подбирает поставщик вместе с инженером. Мы учитываем размеры оборудования, расположение выводов и доступ для обслуживания в проекте интерьера.</p></details><details><summary>От чего зависит стоимость проекта?</summary><p>У отдельной сауны и спа с бассейном, душевыми и комнатой отдыха разный объём работы. Пришлите план и укажите, какие помещения хотите оформить. По ним мы определим состав проекта и подготовим расчёт.</p></details></div></section><section class="sa-end"><img src="spa-media/37ccb34e873940.webp" alt="" loading="lazy" width="2200" height="3000"><div class="sa-wrap"><div><h2>Обсудим ваш проект</h2><p>Если у вас есть план дома, начнём с него. Обсудим, где разместить парную, душевую и зону отдыха.</p><button type="button" class="sa-action fhp-discuss">Обсудить проект</button></div></div></section></div></main>
+<p>Рейки идут от потолка вниз по стене. На стыке со спинкой оставляем узкий зазор для подсветки.</p>
+<p>Рядом со скамьёй — зелёный камень с крупными прожилками. Раскладку плит подбираем так, чтобы рисунок продолжался от стыка к стыку.</p>
+</div>
+</div>
+<div class="material-story">
+<p>В парной один и тот же материал выглядит по-разному при дневном свете и вечером. Дерево становится теплее, а на полированном камне появляются отражения. Поэтому образцы дерева и камня мы смотрим вместе, при том освещении, которое планируем для интерьера.</p>
+<p>Для стены с выразительными прожилками заранее выбираем, как расположить каждую плиту и где пройдёт стык. Ритм деревянных реек продолжаем на потолке. За закруглённой спинкой прячем свет, чтобы подчеркнуть изгиб скамьи.</p>
+<p>На визуализациях показываем парную со стороны входа и с места отдыха. Так можно заранее увидеть, где свет отражается в стекле двери и как будет выглядеть комната, когда горит только вечерняя подсветка.</p>
+</div>
+</div></section><section id="works" class="ed"><div class="sa-wrap">
+<div class="ed-head">
+<h2>Наши проекты</h2>
+<p>Дом с бассейном на Рублёвке и квартиры в Москве</p>
+<a class="ed-link" href="https://firsov.design/projects/">Все проекты</a>
+</div>
+<div class="ed-works" aria-label="Интерьеры Firsov Studio" role="group">
+<a href="https://firsov.design/projects/design-dom-na-rublevke/" class="current"><figure><img loading="lazy" src="spa-media/237efd474bf67c4b.webp" alt="Бассейн у панорамных окон дома на Рублёвке" width="2560" height="1877"></figure><div>
+<span>2 400 м² · 2025</span><h3>Дом на Рублёвке</h3>
+<span class="view-project">Смотреть проект</span>
+</div></a><a href="https://firsov.design/projects/redside_penthouse/" class="" inert=""><figure><img loading="lazy" src="spa-media/a9f7265516.webp" alt="Дизайн-проект квартиры в Москве: Redside Penthouse" width="1600" height="1200"></figure><div>
+<span>Москва · 250 м² · 2022</span><h3>Redside Penthouse</h3>
+<span class="view-project">Смотреть проект</span>
+</div></a><a href="https://firsov.design/projects/victory-park-interer-kvartiry/" class="" inert=""><figure><img loading="lazy" src="spa-media/b297692b6a.webp" alt="Светлая встроенная кухня со стеклянной витриной и зелёной акцентной поверхностью" width="1152" height="1440"></figure><div>
+<span>Москва</span><h3>ЖК Victory Park</h3>
+<span class="view-project">Смотреть проект</span>
+</div></a><a href="https://firsov.design/projects/oko3/" class="" inert=""><figure><img loading="lazy" src="spa-media/451a1d6892.webp" alt="Дизайн квартиры в Москва-сити: Башня Око" width="1600" height="1087"></figure><div>
+<span>Москва-Сити · 185 м² · 2022</span><h3>Башня ОКО</h3>
+<span class="view-project">Смотреть проект</span>
+</div></a><a href="https://firsov.design/projects/design-interior-level-nagatinskaya/" class="" inert=""><figure><img loading="lazy" src="spa-media/f0b91be8bf.webp" alt="Интерьер квартиры 60 м² в ЖК Level Нагатинская" width="1600" height="1101"></figure><div>
+<span>Москва · 60 м² · 2025</span><h3>Level Нагатинская</h3>
+<span class="view-project">Смотреть проект</span>
+</div></a><div class="project-nav">
+<span aria-live="polite">01 из 05</span><button type="button" aria-label="Показать Дом на Рублёвке, 2 400 м² · 2025" aria-pressed="true"><img alt="" loading="lazy" src="spa-media/237efd474bf67c4b.webp" width="2560" height="1877"></button><button type="button" aria-label="Показать Redside Penthouse" aria-pressed="false"><img alt="" loading="lazy" src="spa-media/a9f7265516.webp" width="1600" height="1200"></button><button type="button" aria-label="Показать ЖК Victory Park" aria-pressed="false"><img alt="" loading="lazy" src="spa-media/b297692b6a.webp" width="1152" height="1440"></button><button type="button" aria-label="Показать Башня ОКО" aria-pressed="false"><img alt="" loading="lazy" src="spa-media/451a1d6892.webp" width="1600" height="1087"></button><button type="button" aria-label="Показать Level Нагатинская" aria-pressed="false"><img alt="" loading="lazy" src="spa-media/f0b91be8bf.webp" width="1600" height="1101"></button><div class="turn">
+<button type="button" aria-label="Предыдущий проект">←</button><button type="button" aria-label="Следующий проект">→</button>
+</div>
+</div>
+<button type="button" class="project-peek" aria-label="Следующий проект. Redside Penthouse">
+        <img src="spa-media/a9f7265516.webp" alt="" loading="lazy">
+        <span>Далее <b>Redside Penthouse</b></span></button>
+</div>
+</div></section><section id="path" class="ed"><div class="sa-wrap">
+<div class="ed-head">
+<h2>Ваш путь к готовому интерьеру</h2>
+<p>На каждом этапе понятно, что требуется от вас и за что отвечает команда</p>
+<div class="turn">
+<button type="button" aria-label="Предыдущий этап">←</button><button type="button" aria-label="Следующий этап">→</button>
+</div>
+</div>
+<div role="tablist" aria-label="Этапы работы">
+<button type="button" role="tab" id="step1" aria-controls="panel1" aria-selected="true" tabindex="0"><span>01</span>Знакомство</button><button type="button" role="tab" id="step2" aria-controls="panel2" aria-selected="false" tabindex="-1"><span>02</span>Планировка</button><button type="button" role="tab" id="step3" aria-controls="panel3" aria-selected="false" tabindex="-1"><span>03</span>Дизайн-проект</button><button type="button" role="tab" id="step4" aria-controls="panel4" aria-selected="false" tabindex="-1"><span>04</span>Инженерия</button><button type="button" role="tab" id="step5" aria-controls="panel5" aria-selected="false" tabindex="-1"><span>05</span>Реализация</button><button type="button" role="tab" id="step6" aria-controls="panel6" aria-selected="false" tabindex="-1"><span>06</span>Мебель</button><button type="button" role="tab" id="step7" aria-controls="panel7" aria-selected="false" tabindex="-1"><span>07</span>Финальные штрихи</button>
+</div>
+<div>
+<div role="tabpanel" id="panel1" aria-labelledby="step1">
+<figure><img loading="lazy" src="spa-media/19bc3f5f65ef061c.webp" alt="Интерьер бассейна в доме на Рублёвке" width="2560" height="1877"></figure><div>
+<small>Этап 1 из 7</small><h3>Знакомство с проектом</h3>
+<p>Разбираемся в ваших пожеланиях, образе жизни, задачах объекта и планируемом бюджете.</p>
+<ul>
+<li>Расчёт дизайна в 3 вариантах</li>
+<li>Примеры похожих проектов</li>
+<li>Пошаговый план дальнейшей работы</li>
+</ul>
+<div class="ed-result">
+<b>Результат этапа</b> Понимание стоимости, формата работы и дальнейшего маршрута проекта.</div>
+</div>
+</div>
+<div role="tabpanel" id="panel2" aria-labelledby="step2">
+<figure><img loading="lazy" src="spa-media/d3f94c3d0a.jpg" alt="Обмеры объекта и разработка планировочных решений" width="1602" height="1146"></figure><div>
+<small>Этап 2 из 7</small><h3>Планировка</h3>
+<p>Продумываем сценарии жизни, зонирование, расстановку мебели и несколько вариантов планировки.</p>
+<ul>
+<li>Обмеры и фото объекта</li>
+<li>3 варианта планировочных решений</li>
+<li>Эскизы основных помещений</li>
+<li>Предварительная смета</li>
+</ul>
+<div class="ed-result">
+<b>Результат этапа</b> Понятное направление проекта ещё до начала основной разработки.</div>
+</div>
+</div>
+<div role="tabpanel" id="panel3" aria-labelledby="step3">
+<figure><img loading="lazy" src="spa-media/55504cc862.jpeg" alt="Разработка дизайн-проекта и планировочного решения" width="1280" height="872"></figure><div>
+<small>Этап 3 из 7</small><h3>Дизайн-проект</h3>
+<p>Создаем визуальный образ интерьера и превращаем согласованные решения в рабочую документацию.</p>
+<ul>
+<li>Концепция интерьера</li>
+<li>3D-визуализация</li>
+<li>Проектная документация</li>
+<li>Согласование решений</li>
+</ul>
+<div class="ed-result">
+<b>Результат этапа</b> Полностью согласованный проект, готовый к реализации.</div>
+</div>
+</div>
+<div role="tabpanel" id="panel4" aria-labelledby="step4">
+<figure><img loading="lazy" src="spa-media/7243626b8f.jpg" alt="Инженерные решения и технические схемы проекта" width="1280" height="762"></figure><div>
+<small>Этап 4 из 7</small><h3>Инженерные решения</h3>
+<p>Связываем дизайн с электрикой, климатом, сантехникой и другими инженерными системами.</p>
+<ul>
+<li>Электрика и освещение</li>
+<li>Водоснабжение и отопление</li>
+<li>Вентиляция и кондиционирование</li>
+<li>Интеграция систем умного дома</li>
+</ul>
+<div class="ed-result">
+<b>Результат этапа</b> Инженерные системы согласованы с архитектурой и дизайном пространства.</div>
+</div>
+</div>
+<div role="tabpanel" id="panel5" aria-labelledby="step5">
+<figure><img loading="lazy" src="spa-media/efde82665c.jpeg" alt="Реализация и отделочные работы на объекте" width="1280" height="960"></figure><div>
+<small>Этап 5 из 7</small><h3>Реализация</h3>
+<p>Организуем работы на объекте и контролируем качество, сроки и соответствие утвержденному проекту.</p>
+<ul>
+<li>Организация ремонтных работ</li>
+<li>Контроль качества и сроков</li>
+<li>Реализация инженерных решений</li>
+<li>Авторский контроль проекта</li>
+</ul>
+<div class="ed-result">
+<b>Результат этапа</b> Интерьер реализован в соответствии с утверждённым проектом.</div>
+</div>
+</div>
+<div role="tabpanel" id="panel6" aria-labelledby="step6">
+<figure><img loading="lazy" src="spa-media/60117ee12a.jpeg" alt="Проектирование и комплектация мебелью" width="1280" height="904"></figure><div>
+<small>Этап 6 из 7</small><h3>Мебель и комплектация</h3>
+<p>Подбираем, заказываем, доставляем и принимаем мебель и предметы интерьера.</p>
+<ul>
+<li>Подбор и заказ мебели</li>
+<li>Партнёрские условия и скидки</li>
+<li>Контроль доставки</li>
+<li>Приёмка и проверка качества</li>
+</ul>
+<div class="ed-result">
+<b>Результат этапа</b> Пространство полностью укомплектовано и готово к финальному оформлению.</div>
+</div>
+</div>
+<div role="tabpanel" id="panel7" aria-labelledby="step7">
+<figure><img loading="lazy" src="spa-media/781a17542c.jpeg" alt="Финальное декорирование готового интерьера" width="1024" height="1280"></figure><div>
+<small>Этап 7 из 7</small><h3>Финальные штрихи</h3>
+<p>Добавляем текстиль, искусство и декор и подготавливаем пространство к жизни.</p>
+<ul>
+<li>Текстиль</li>
+<li>Предметы искусства и декор</li>
+<li>Озеленение</li>
+<li>Финальный стайлинг пространства</li>
+</ul>
+<div class="ed-result">
+<b>Результат этапа</b> Полностью готовый интерьер, в который можно заехать и жить.</div>
+</div>
+</div>
+</div>
+<a class="sub-link all-stages" href="https://firsov.design/steps-of-project/">Все этапы работы →</a>
+</div></section><section id="about" aria-labelledby="studio-title">
+      <h2 id="studio-title">
+<span>СТУДИЯ</span> <span>В ДЕТАЛЯХ</span>
+</h2>
+      <div class="studio-layout">
+        <figure class="studio-portrait">
+          <picture><source media="(max-width:760px)" srcset="./portrait-mobile.webp">
+            <img src="./manifest-portrait.webp" alt="Алексей Фирсов" loading="lazy" width="600" height="750">
+          </source></picture>
+          <img class="studio-signature" loading="lazy" src="./footer-signature.svg" alt="">
+          <figcaption>Алексей Фирсов,<br>руководитель Firsov Studio</figcaption>
+        </figure>
+        <div class="studio-copy">
+          <h3>Как мы работаем</h3>
+          <p>Создаем интерьер как единый проект — от планировки и дизайна до инженерии, реализации, мебели и декора.</p>
+          <p>Все этапы координирует одна команда, поэтому решения не теряются между подрядчиками, а проект остается целостным.</p>
+        </div>
+        <div class="studio-facts">
+<h3>Firsov Studio</h3>
+          <ul>
+<li>18 лет опыта</li>
+<li>10+ проектов в Дубае</li>
+<li>Дизайн, стройка, мебель и декор</li>
+</ul>
+        </div>
+        <a class="ed-link studio-link" href="avtor-aleksey-firsov.html">Об Алексее Фирсове</a>
+      </div>
+    </section><section id="people" class="ed"><div class="sa-wrap">
+<div class="portrait">
+<figure><img loading="lazy" src="spa-media/6f4479ff08.png" alt="Наталья Киржнер" width="260" height="370"></figure><figure><img loading="lazy" src="spa-media/aa4bde5159.png" alt="Евгений Гейдебрехт" width="520" height="740"></figure><figure class="current"><img loading="lazy" src="spa-media/4c2009967c.png" alt="Жанна Сивицкая" width="520" height="740"></figure><figure><img loading="lazy" src="spa-media/bf1457be86.png" alt="Любовь Дьяченко" width="520" height="740"></figure><figure><img loading="lazy" src="spa-media/7b2e4b61e5.png" alt="Ксения Маслова" width="520" height="740"></figure><figure><img loading="lazy" src="spa-media/1dab6014a8.png" alt="Юлия Богданова" width="520" height="740"></figure><div class="portrait-caption">
+<p aria-live="polite"></p>
+<div class="turn">
+<button type="button" aria-label="Предыдущий сотрудник">←</button><button type="button" aria-label="Следующий сотрудник">→</button>
+</div>
+</div>
+</div>
+<div class="roster-copy">
+<h2>Наша команда</h2>
+<p>Дизайнеры, руководители проектов и специалисты по комплектации.</p>
+<div class="roster" aria-label="Специалисты студии" role="group">
+<button type="button" aria-pressed="false"><img loading="lazy" src="spa-media/6f4479ff08.png" alt="" width="260" height="370"><span>Наталья Киржнер<small>Ведущий дизайнер</small></span></button><button type="button" aria-pressed="false"><img loading="lazy" src="spa-media/aa4bde5159.png" alt="" width="520" height="740"><span>Евгений Гейдебрехт<small>Руководитель строительства в Москве</small></span></button><button type="button" aria-pressed="true"><img loading="lazy" src="spa-media/4c2009967c.png" alt="" width="520" height="740"><span>Жанна Сивицкая<small>Дизайнер, руководитель проектов</small></span></button><button type="button" aria-pressed="false"><img loading="lazy" src="spa-media/bf1457be86.png" alt="" width="520" height="740"><span>Любовь Дьяченко<small>Дизайнер-комплектатор</small></span></button><button type="button" aria-pressed="false"><img loading="lazy" src="spa-media/7b2e4b61e5.png" alt="" width="520" height="740"><span>Ксения Маслова<small>Дизайнер</small></span></button><button type="button" aria-pressed="false"><img loading="lazy" src="spa-media/1dab6014a8.png" alt="" width="520" height="740"><span>Юлия Богданова<small>Дизайнер</small></span></button>
+</div>
+</div>
+</div></section><section id="editions" class="ed"><div class="sa-wrap">
+<div class="ed-head">
+<h2>В изданиях</h2>
+<p>Проекты студии на страницах российских и международных журналов.</p>
+</div>
+<div class="ed-press">
+<a href="https://salon.ru/article/atmosfera-otdyha-statusnyj-i-komfortabelnyj-interer-dlya-semi-79622" target="_blank" rel="noopener noreferrer"><figure><img loading="lazy" src="spa-media/71521b5309.webp" alt="SALON Interior №9/2026: обложка и опубликованный проект" width="1200" height="900"></figure><h3>SALON Interior</h3>
+<span>№9 · 2026</span></a><a href="https://salon.ru/magazine/salon-interior-uae-04-2025-5162" target="_blank" rel="noopener noreferrer"><figure><img loading="lazy" src="spa-media/71be760b26.webp" alt="SALON Interior UAE №4/2025: обложка и проект в Дубае" width="1448" height="1086"></figure><h3>SALON Interior UAE</h3>
+<span>№4 · 2025</span></a><a href="https://salon.ru/magazine/salon-interior-uae-03-2026-5282" target="_blank" rel="noopener noreferrer"><figure><img loading="lazy" src="spa-media/847c125540.webp" alt="SALON Interior UAE №3/2026: обложка и Atlantis the Royal" width="1448" height="1086"></figure><h3>SALON Interior UAE</h3>
+<span>На обложке · №3 · 2026</span></a><a href="https://www.re-thinkingthefuture.com/residentail-interior-design/10807-oko-tower-moscow-city-by-firsov-interior-design-studio/" target="_blank" rel="noopener noreferrer"><figure><img loading="lazy" src="spa-media/9587cf07eb.webp" alt="Rethinking The Future: публикация проекта Башня ОКО" width="1448" height="1086"></figure><h3>Rethinking The Future</h3>
+<span>Онлайн-публикация</span></a>
+</div>
+<a class="ed-link" href="https://salon.ru/article/tihaya-roskosh-vidovaya-kvartira-v-dubae-76412">Читать «Тихая роскошь. Видовая квартира в Дубае»</a>
+</div></section><section class="sa-wrap sa-faq" id="questions"><div>
+<svg class="doorway" aria-hidden="true" viewbox="0 0 142 84" fill="none" stroke="currentColor">
+    <path pathlength="1" d="M1 78H140 M21 78V13H90L115 3V78 M34 78V36a22 22 0 0 1 44 0V78 M41 78V36a18 18 0 0 1 36 0 M49 78V36a14 14 0 0 1 28 0 M57 78V36a10 10 0 0 1 20 0 M90 13V78L115 67 M96 11V75 M102 8V73 M108 6V70 M56 78L115 67H132"></path></svg><h2>Вопросы о проекте</h2>
+<p>О сроках начала работ, составе проекта и расчёте стоимости.</p>
+</div>
+<div>
+<details open=""><summary>Когда лучше начать проектирование?</summary><p>Лучше всего, пока ещё можно менять планировку. Тогда мы можем повернуть вход к душевой, продумать проход к бассейну и заранее обсудить с инженерами место для оборудования.</p></details><details><summary>Можно ли устроить парную в готовом доме?</summary><p>Начнём с обмеров и фотографий помещения. Проверим, где проходят коммуникации и сколько места останется после отделки. Возможность подключения оборудования подтвердит профильный инженер.</p></details><details><summary>Что входит в дизайн-проект?</summary><p>Согласуем планировку, подберём дерево, камень и освещение. Покажем интерьер на визуализациях и подготовим чертежи для отделки. Перечень листов фиксируем до начала работы.</p></details><details><summary>Кто подбирает печь и парогенератор?</summary><p>Модель и мощность подбирает поставщик вместе с инженером. Мы учитываем размеры оборудования, расположение выводов и доступ для обслуживания в проекте интерьера.</p></details><details><summary>От чего зависит стоимость проекта?</summary><p>У отдельной сауны и спа с бассейном, душевыми и комнатой отдыха разный объём работы. Пришлите план и укажите, какие помещения хотите оформить. По ним мы определим состав проекта и подготовим расчёт.</p></details><a href="https://firsov.design/dizajn-domov/zagorodnyj-dom/" class="text-link">Дизайн дома</a>
+</div></section><section class="sa-end" id="discuss"><img src="spa-media/37ccb34e873940.webp" alt="" loading="lazy" width="2200" height="3000"><div class="sa-wrap"><div>
+<h2>Обсудим ваш проект</h2>
+<p>Если у вас есть план дома, начнём с него. Обсудим, где разместить парную, душевую и зону отдыха.</p>
+<button type="button" class="sa-action fhp-discuss">Обсудить проект</button>
+</div></div></section>
+</div></main>
 <footer class="fc-wrap fc-footer" id="contacts">
-    <a class="fc-footer-fs" href="#fhp-home" aria-label="Firsov Studio, в начало"><img src="./monogram.svg" alt="" width="58" height="32"></a>
+    <a class="fc-footer-fs" href="#fhp-home" aria-label="Firsov Studio, в начало страницы"><img src="./monogram.svg" alt="" width="58" height="32"></a>
     <nav class="fc-footer-sections" aria-label="Разделы главной">
         <h2 class="fc-label">Разделы</h2>
         <a href="https://aleexgroomov.github.io/firsov-home-preview/">Главная</a>
@@ -457,7 +397,7 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
                 <a href="https://firsov.design/domashnij-kompyuternyj-klub/">Компьютерный клуб дома</a>
                 <a href="https://firsov.design/dizajn-domov/domashnij-sportzal/">Домашний спортзал</a>
                 <a href="https://firsov.design/dizajn-domov/bassejn-spa/">Бассейны и спа</a>
-                <a href="https://firsov.design/dizajn-ban-saun-i-hammamov/">Бани, сауны и хаммамы</a>
+                <a href="#fhp-home">Бани, сауны и хаммамы</a>
             </div>
             <div>
                 <h3>Для бизнеса</h3>
@@ -491,15 +431,17 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 </footer>
 <dialog id="fhp-navigation" class="fhp-navigation" aria-label="Меню Firsov Studio">
 <div class="fhp-navigation-head">
-<a class="fhp-monogram" href="#fhp-home" aria-label="На главную">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI0IDU5IDU4IDMyIj48cGF0aCBmaWxsPSIjMWMxYzFjIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02My43MzkgNjkuMTQyIEM2My41NzYgNjcuODk1IDYzLjA2MSA2Ni45MzMgNjIuMTkzIDY2LjI1NSBDNjEuMzUzIDY1LjU3NyA2MC4xODggNjUuMjM5IDU4LjY5NyA2NS4yMzkgQzU3LjQ1MCA2NS4yMzkgNTYuNDQ3IDY1LjUxMCA1NS42ODggNjYuMDUyIEM1NC45MjkgNjYuNTY3IDU0LjU0OSA2Ny4yMzEgNTQuNTQ5IDY4LjA0NCBDNTQuNTQ5IDY4Ljc0OSA1NC44MzQgNjkuMjkxIDU1LjQwMyA2OS42NzEgQzU1Ljk3MiA3MC4wNTAgNTYuODQwIDcwLjM3NSA1OC4wMDUgNzAuNjQ2IEw2Mi42MDAgNzEuNzg1IEM2NC42MzMgNzIuMzAwIDY2LjI3MyA3Mi44MjkgNjcuNTIwIDczLjM3MSBDNjguNzk0IDczLjkxMyA2OS44NjUgNzQuNzk0IDcwLjczMiA3Ni4wMTQgQzcxLjYyNyA3Ny4yMzQgNzIuMDc0IDc4LjkwMSA3Mi4wNzQgODEuMDE1IEM3Mi4wNzQgODQuMDI0IDcwLjg5NSA4Ni4yNzQgNjguNTM3IDg3Ljc2NSBDNjYuMTc4IDg5LjI1NiA2My4xNjkgOTAuMDAxIDU5LjUxMCA5MC4wMDEgQzU3LjA5NyA5MC4wMDEgNTQuOTE1IDg5LjYzNSA1Mi45NjMgODguOTAzIEM1MS4wMTIgODguMTQ0IDQ5LjQyNiA4Ny4wNDYgNDguMjA2IDg1LjYxMCBDNDcuMDEzIDg0LjE0NiA0Ni4zMDkgODIuMzg0IDQ2LjA5MiA4MC4zMjQgTDUzLjczNiA3OS41NTEgQzUzLjg3MiA4MS4xNTAgNTQuNDY4IDgyLjM0MyA1NS41MjUgODMuMTI5IEM1Ni41ODIgODMuOTE1IDU3LjkzOCA4NC4zMDggNTkuNTkxIDg0LjMwOCBDNjAuOTQ3IDg0LjMwOCA2Mi4wNTggODQuMDUxIDYyLjkyNSA4My41MzYgQzYzLjc5MyA4Mi45OTQgNjQuMjI2IDgyLjI0OCA2NC4yMjYgODEuMzAwIEM2NC4yMjYgODAuNDA1IDYzLjkwMSA3OS43NTQgNjMuMjUxIDc5LjM0OCBDNjIuNjAwIDc4LjkxNCA2MS40ODkgNzguNDk0IDU5LjkxNiA3OC4wODcgTDU1Ljc2OSA3Ni45OTAgQzUzLjkyNiA3Ni41MDIgNTIuNDA4IDc2LjAwMCA1MS4yMTUgNzUuNDg1IEM1MC4wMjIgNzQuOTQzIDQ5LjAwNiA3NC4xMTYgNDguMTY1IDczLjAwNSBDNDcuMzUyIDcxLjg5MyA0Ni45NDYgNzAuNDAzIDQ2Ljk0NiA2OC41MzIgQzQ2Ljk0NiA2NS42ODYgNDguMDU3IDYzLjUwNCA1MC4yODAgNjEuOTg2IEM1Mi41MzAgNjAuNDQxIDU1LjQ0NCA1OS42NjggNTkuMDIyIDU5LjY2OCBDNjIuMzI5IDU5LjY2OCA2NS4wNTMgNjAuNDU0IDY3LjE5NSA2Mi4wMjYgQzY5LjM2MyA2My41NzIgNzAuNjc4IDY1Ljc4MSA3MS4xMzkgNjguNjU0IEw2My43MzkgNjkuMTQyIFogTTMyLjcyNiA3Mi41MTkgTDQ2LjM4OCA3Mi41MTkgTDQ2LjM4OCA3OC4yMTIgTDMyLjcyNiA3OC4yMTIgTDMyLjcyNiA4OS4zNTMgTDI1LjAwMCA4OS4zNTMgTDI1LjAwMCA2MC4zMjEgTDQ3LjE2MCA2MC4zMjEgTDQ3LjE2MCA2Ni4yMTcgTDMyLjcyNiA2Ni4yMTcgTDMyLjcyNiA3Mi41MTkgWiBNNzYuNTA4IDY1LjI3NCBMNzUuOTI4IDY1LjI3NCBMNzUuOTI4IDY2LjUyMCBMNzQuOTM2IDY2LjUyMCBMNzQuOTM2IDYyLjgyOCBMNzYuODQ4IDYyLjgyOCBDNzcuMjk0IDYyLjgyOCA3Ny42NDAgNjIuOTM1IDc3Ljg4OCA2My4xNDkgQzc4LjEzNSA2My4zNjMgNzguMjU4IDYzLjY2MiA3OC4yNTggNjQuMDQ4IEM3OC4yNTggNjQuMzIxIDc4LjE5NiA2NC41NTIgNzguMDcwIDY0Ljc0MSBDNzcuOTQ1IDY0LjkzMSA3Ny43NjYgNjUuMDcwIDc3LjUzMiA2NS4xNjAgTDc4LjM2MyA2Ni41MjAgTDc3LjIxNCA2Ni41MjAgTDc2LjUwOCA2NS4yNzQgWiBNNzYuNjc1IDY0LjUyNCBDNzYuODYzIDY0LjUyNCA3Ny4wMDUgNjQuNDgzIDc3LjA5OSA2NC40MDAgQzc3LjE5NiA2NC4zMTcgNzcuMjQ1IDY0LjIwMCA3Ny4yNDUgNjQuMDQ4IEM3Ny4yNDUgNjMuOTAwIDc3LjE5NiA2My43ODUgNzcuMDk5IDYzLjcwMiBDNzcuMDA1IDYzLjYxOSA3Ni44NjMgNjMuNTc4IDc2LjY3NSA2My41NzggTDc1LjkyOCA2My41NzggTDc1LjkyOCA2NC41MjQgTDc2LjY3NSA2NC41MjQgWiBNNzkuODgwIDY0LjY3NyBDNzkuODgwIDYyLjgyMSA3OC4zNzUgNjEuMzE2IDc2LjUxOCA2MS4zMTYgQzc0LjY2MiA2MS4zMTYgNzMuMTU3IDYyLjgyMSA3My4xNTcgNjQuNjc3IEM3My4xNTcgNjYuNTM0IDc0LjY2MiA2OC4wMzkgNzYuNTE4IDY4LjAzOSBMNzYuNTE4IDY5LjE1OSBDNzQuMDQzIDY5LjE1OSA3Mi4wMzYgNjcuMTUzIDcyLjAzNiA2NC42NzcgQzcyLjAzNiA2Mi4yMDIgNzQuMDQzIDYwLjE5NSA3Ni41MTggNjAuMTk1IEM3OC45OTQgNjAuMTk1IDgxLjAwMCA2Mi4yMDIgODEuMDAwIDY0LjY3NyBDODEuMDAwIDY3LjE1MyA3OC45OTQgNjkuMTU5IDc2LjUxOCA2OS4xNTkgTDc2LjUxOCA2OC4wMzkgQzc4LjM3NSA2OC4wMzkgNzkuODgwIDY2LjUzNCA3OS44ODAgNjQuNjc3IFoiIC8+PC9zdmc+" alt="" width="58" height="32">
+<a class="fhp-monogram" href="#fhp-home" aria-label="Firsov Studio, в начало страницы">
+    <img src="spa-media/c114ebe6dcc5e3b4.svg" alt="" width="58" height="32">
 </a>
 <button class="fhp-close-menu fhp-pill" aria-label="Закрыть меню">Закрыть <span aria-hidden="true">×</span>
 </button>
 </div>
 <div class="fhp-navigation-content">
 <nav aria-label="Основная навигация">
-<ul id="menu-menu" class="fhp-menu"><li id="menu-item-1130" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1130"><a href="#works">Проекты</a>
+<ul id="menu-menu" class="fhp-menu">
+<li id="menu-item-1130" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1130">
+<a href="#works">Проекты</a>
 <ul class="sub-menu">
 	<li id="menu-item--251105" class="menu-item menu-item-type-custom fd2511-menu-added menu-item--251105"><a href="https://firsov.design/projects/">Все проекты</a></li>
 	<li id="menu-item--251106" class="menu-item menu-item-type-custom fd2511-menu-added menu-item--251106"><a href="https://firsov.design/projects/victory-park-interer-kvartiry/">Victory Park — интерьер квартиры</a></li>
@@ -508,9 +450,11 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 <li id="menu-item-1132" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1132"><a href="#path">Этапы проектов</a></li>
 <li id="menu-item-1131" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1131"><a href="#about">О нас</a></li>
 <li id="menu-item-1150" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1150"><a href="#editions">В изданиях</a></li>
-<li id="menu-item-1137" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1137"><a href="https://firsov.design/%d1%83%d1%81%d0%bb%d1%83%d0%b3%d0%b8/">Услуги</a>
+<li id="menu-item-1137" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1137">
+<a href="https://firsov.design/%d1%83%d1%81%d0%bb%d1%83%d0%b3%d0%b8/">Услуги</a>
 <ul class="sub-menu">
-	<li id="menu-item-1145" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1145"><a href="https://firsov.design/dizajn-kvartiry/">Дизайн квартиры</a>
+	<li id="menu-item-1145" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1145">
+<a href="https://firsov.design/dizajn-kvartiry/">Дизайн квартиры</a>
 	<ul class="sub-menu">
 		<li id="menu-item-1810" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1810"><a href="https://firsov.design/dizajn-kvartiry/">Дизайн квартиры</a></li>
 		<li id="menu-item-1229" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1229"><a href="https://firsov.design/dizajn-kvartiry/odnakomnatnye/">Дизайн однокомнатной квартиры</a></li>
@@ -524,7 +468,8 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 		<li id="menu-item-2028" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2028"><a href="https://firsov.design/dizajn-pomeshchenij/">Дизайн коммерческих помещений</a></li>
 	</ul>
 </li>
-	<li id="menu-item-1572" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1572"><span class="fhp-submenu-label">Дизайн комнат</span>
+	<li id="menu-item-1572" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1572">
+<span class="fhp-submenu-label">Дизайн комнат</span>
 	<ul class="sub-menu">
 		<li id="menu-item-1735" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1735"><a href="https://firsov.design/dizajn-komnat/vannaya-komnata/">Интерьер ванной</a></li>
 		<li id="menu-item-1584" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1584"><a href="https://firsov.design/dizajn-komnat/kuhnya/">Интерьер кухни</a></li>
@@ -532,7 +477,8 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 		<li id="menu-item--251104" class="menu-item menu-item-type-custom fd2511-menu-added menu-item--251104"><a href="https://firsov.design/domashnij-kompyuternyj-klub/">Домашняя игровая с компьютерами</a></li>
 	</ul>
 </li>
-	<li id="menu-item-1575" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1575"><span class="fhp-submenu-label">Дизайн дома</span>
+	<li id="menu-item-1575" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1575">
+<span class="fhp-submenu-label">Дизайн дома</span>
 	<ul class="sub-menu">
 		<li id="menu-item-1566" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1566"><a href="https://firsov.design/dizajn-domov/zagorodnyj-dom/">Загородного дома</a></li>
 		<li id="menu-item-1740" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1740"><a href="https://firsov.design/dizajn-domov/taunhausy/">Дизайн-проект таунхауса</a></li>
@@ -540,13 +486,15 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 		<li id="menu-item--251103" class="menu-item menu-item-type-custom fd2511-menu-added menu-item--251103"><a href="https://firsov.design/dizajn-vill-na-kipre/">Дизайн вилл на Кипре</a></li>
 	</ul>
 </li>
-	<li id="menu-item-1576" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1576"><span class="fhp-submenu-label">Дизайн в Дубае</span>
+	<li id="menu-item-1576" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1576">
+<span class="fhp-submenu-label">Дизайн в Дубае</span>
 	<ul class="sub-menu">
 		<li id="menu-item-1567" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1567"><a href="https://firsov.design/remont-kvartir-v-dubae/">Ремонт квартир</a></li>
 		<li id="menu-item-1737" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1737"><a href="https://firsov.design/interior-design-in-dubai/">Дизайн интерьера</a></li>
 	</ul>
 </li>
-	<li id="menu-item-1738" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1738"><span class="fhp-submenu-label">Дополнительные услуги</span>
+	<li id="menu-item-1738" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1738">
+<span class="fhp-submenu-label">Дополнительные услуги</span>
 	<ul class="sub-menu">
 		<li id="menu-item-1739" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1739"><a href="https://firsov.design/premium-otdelka/">Премиум отделка в Москве</a></li>
 		<li id="menu-item-1960" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1960"><a href="https://firsov.design/3d-vizualizaciya-interera/">3D-Визуализация</a></li>
@@ -561,7 +509,8 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 	<li id="menu-item--180000" class="menu-item menu-item-type-custom menu-item--180000"><a href="https://firsov.design/dizajn-domov/domashnij-kinoteatr/">Дизайн домашнего кинотеатра</a></li>
 	<li id="menu-item--180001" class="menu-item menu-item-type-custom menu-item--180001"><a href="https://firsov.design/dizajn-domov/domashnij-sportzal/">Дизайн домашнего спортзала</a></li>
 	<li id="menu-item--180002" class="menu-item menu-item-type-custom menu-item--180002"><a href="https://firsov.design/dizajn-domov/bassejn-spa/">Дизайн бассейна и SPA в частном доме</a></li>
-	<li class="menu-item menu-item-type-custom"><a href="#fhp-home">Бани, сауны и хаммамы</a></li><li id="menu-item--180003" class="menu-item menu-item-type-custom menu-item--180003"><a href="https://firsov.design/dizajn-domov/kabinet-uhoda/">Дизайн домашнего кабинета ухода</a></li>
+	<li class="menu-item menu-item-type-custom"><a href="#fhp-home">Бани, сауны и хаммамы</a></li>
+<li id="menu-item--180003" class="menu-item menu-item-type-custom menu-item--180003"><a href="https://firsov.design/dizajn-domov/kabinet-uhoda/">Дизайн домашнего кабинета ухода</a></li>
 	<li id="menu-item--251100" class="menu-item menu-item-type-custom fd2511-menu-added menu-item--251100"><a href="https://firsov.design/%d1%83%d1%81%d0%bb%d1%83%d0%b3%d0%b8/">Все услуги</a></li>
 	<li id="menu-item--251101" class="menu-item menu-item-type-custom fd2511-menu-added menu-item--251101"><a href="https://firsov.design/dizajn-sportivnyh-zalov/">Дизайн спортивных залов</a></li>
 </ul>
@@ -578,8 +527,8 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 </nav>
 <div class="fhp-navigation-contact">
 <a href="tel:+79256529800">+7 925 652 98 00</a>
-<a href="https://t.me/firsovalexey" target="_blank" rel="noopener">Telegram ↗</a>
-<a href="https://api.whatsapp.com/send/?phone=79686695661" target="_blank" rel="noopener">WhatsApp ↗</a>
+<a href="https://t.me/firsovalexey" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+<a href="https://api.whatsapp.com/send/?phone=79686695661" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
 <a href="https://dubai-firsov-design.com/en/">English · Dubai ↗</a>
 <button class="fhp-dark fhp-discuss">Обсудить проект <span aria-hidden="true">↗</span>
 </button>
@@ -602,8 +551,10 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
     <div class="fhp-native-form">
 
 <div class="wpcf7 no-js" id="wpcf7-f366-o1" lang="ru-RU" dir="ltr" data-wpcf7-id="366">
-<div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
-<form method="dialog" class="wpcf7-form init" aria-label="Обсудить проект">
+<div class="screen-reader-response">
+<p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul>
+</div>
+<form method="dialog" class="wpcf7-form init" aria-label="Обсудить проект" autocomplete="off">
 <div class="popup__container">
 	<header class="popup__header">
 		<p class="popup__title"><br>
@@ -611,10 +562,10 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 <span>Для получения консультации</span>
 		</p>
 	</header>
-<!--            Эту секцию вставлять и настраивать в плагине CF7-->
+
 	<section class="popup__content">
-		<p><span class="wpcf7-form-control-wrap" data-name="tex394"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required popup__input" aria-required="true" aria-invalid="false" placeholder="Ваше имя" value="" type="text" name="tex394"></span><br>
-<span class="wpcf7-form-control-wrap" data-name="tel"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel popup__input" autocomplete="tel" aria-required="true" aria-invalid="false" placeholder="Номер телефона" value="" type="tel" name="tel"></span><br>
+		<p><span class="wpcf7-form-control-wrap" data-name="tex394"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required popup__input" aria-required="true" aria-invalid="false" placeholder="Ваше имя" value="" type="text"></span><br>
+<span class="wpcf7-form-control-wrap" data-name="tel"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel popup__input" autocomplete="tel" aria-required="true" aria-invalid="false" placeholder="Номер телефона" value="" type="tel"></span><br>
 <input class="wpcf7-form-control wpcf7-submit has-spinner popup__button popup__button--submit" type="submit" disabled value="Проверить данные">
 		</p>
 	</section>
@@ -624,7 +575,8 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
 		<p><a class="popup__policy" href="https://firsov.design/wp-content/uploads/2026/03/%D0%9F%D0%9E%D0%9B%D0%98%D0%A2%D0%98%D0%9A%D0%90-%D0%9A%D0%9E%D0%9D%D0%A4%D0%98%D0%94%D0%95%D0%9D%D0%A6%D0%98%D0%90%D0%9B%D0%AC%D0%9D%D0%9E%D0%A1%D0%A2%D0%98-%D0%98-%D0%9E%D0%91%D0%A0%D0%90%D0%91%D0%9E%D0%A2%D0%9A%D0%98-%D0%9F%D0%95%D0%A0%D0%A1%D0%9E%D0%9D%D0%90%D0%9B%D0%AC%D0%9D%D0%AB%D0%A5-%D0%94%D0%90%D0%9D%D0%9D%D0%AB%D0%A5.pdf">*Нажимая на кнопку, Вы соглашаетесь на обработку персональных данных.</a>
 		</p>
 	</footer>
-</div><div class="wpcf7-response-output" aria-hidden="true"></div>
+</div>
+<div class="wpcf7-response-output" aria-hidden="true"></div>
 </form>
 </div>
     </div>
@@ -632,751 +584,12 @@ html:has(body.firsov-home-preview .sauna-studio){scroll-padding-top:0}
     <button type="button" class="fc-brief-back" hidden>← Назад</button>
     </div>
     </div>
-</dialog></div>
-<script>(() => {
-    'use strict';
+</dialog>
+</div>
+<script src="spa-media/58062f1cc477ed33.js" defer></script>
 
-    const root = document.querySelector('[data-firsov-home-preview]');
-    if (!root) return;
-
-    const menu = root.querySelector('#fhp-navigation');
-    const contact = root.querySelector('#fhp-contact');
-    const toggles = [...root.querySelectorAll('.fhp-menu-toggle')];
-    let returnFocus = null;
-    let menuOpener = null;
-
-    function updateMenuButtons(isOpen) {
-        toggles.forEach(button => button.setAttribute('aria-expanded', String(isOpen)));
-    }
-
-    function openDialog(dialog, button) {
-        if (dialog === menu) menuOpener = button;
-        returnFocus = button.closest('#fhp-navigation') ? menuOpener : button;
-        if (menu.open) menu.close();
-        if (contact.open) contact.close();
-        dialog.removeAttribute('data-leaving');
-        if (dialog === contact) contact.querySelector('#fhp-contact-title')?.setAttribute('autofocus','');
-        dialog.showModal();
-        updateMenuButtons(dialog === menu);
-        if (dialog === contact) {
-            contact.dispatchEvent(new CustomEvent('brief:open', {detail: Boolean(button.closest('#inquiry'))}));
-        }
-    }
-
-    async function closeDialog(dialog) {
-        if (!dialog.open || dialog.hasAttribute('data-leaving')) return;
-        if (dialog === contact) {
-            const opacity = getComputedStyle(dialog).opacity;
-            dialog.setAttribute('data-leaving','');
-            dialog.dispatchEvent(new Event('brief:close'));
-            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && dialog.animate) {
-                const effect = dialog.animate([{opacity}, {opacity:'0'}], {duration:190,easing:'ease-out',fill:'both'});
-                await effect.finished.catch(() => {});
-                effect.cancel();
-            }
-            if (!dialog.open || !dialog.hasAttribute('data-leaving')) return;
-            dialog.removeAttribute('data-leaving');
-        }
-        dialog.close();
-        updateMenuButtons(false);
-        returnFocus?.focus({preventScroll: true});
-    }
-
-    function setupDialogs() {
-        toggles.forEach(button => button.addEventListener('click', () => openDialog(menu, button)));
-        root.querySelectorAll('.fhp-discuss').forEach(button => {
-            button.addEventListener('click', () => openDialog(contact, button));
-        });
-        root.querySelector('.fhp-close-menu').addEventListener('click', () => closeDialog(menu));
-        root.querySelector('.fhp-close-contact').addEventListener('click', () => closeDialog(contact));
-
-        [menu, contact].forEach(dialog => {
-            dialog.addEventListener('cancel', event => {
-                event.preventDefault();
-                closeDialog(dialog);
-            });
-            dialog.addEventListener('close', () => updateMenuButtons(false));
-            dialog.addEventListener('click', event => {
-                if (event.target !== dialog) return;
-                const box = dialog.getBoundingClientRect();
-                if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
-                    closeDialog(dialog);
-                }
-            });
-        });
-
-        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeDialog(menu)));
-        if (document.body.classList.contains('firsov-studio-live')) {
-            const referer = contact.querySelector('input[name="referer"]');
-            const campaign = contact.querySelector('input[name="utm_source"]');
-            if (referer) referer.value = document.referrer || 'прямой заход';
-            if (campaign) campaign.value = new URLSearchParams(location.search).get('utm_source') || 'не указан';
-            return;
-        }
-    }
-
-    function setupSubmenus() {
-        menu.querySelectorAll('.menu-item-has-children').forEach((item, index) => {
-            const submenu = item.querySelector(':scope > .sub-menu');
-            const link = item.querySelector(':scope > a, :scope > .fhp-submenu-label');
-            if (!submenu || !link) return;
-            submenu.id = `fhp-submenu-${index}`;
-            submenu.hidden = true;
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'fhp-submenu-toggle';
-            button.setAttribute('aria-controls', submenu.id);
-            button.setAttribute('aria-expanded', 'false');
-            button.setAttribute('aria-label', `Подразделы: ${link.textContent.trim()}`);
-            const group = link.matches('.fhp-submenu-label, [href="#"]');
-            if (group) {
-                button.className = 'fhp-submenu-group';
-                link.replaceWith(button);
-            } else {
-                link.after(button);
-            }
-            const label = group ? link.textContent.trim() + ' ' : '';
-            button.textContent = label + '+';
-            button.addEventListener('click', () => {
-                submenu.hidden = !submenu.hidden;
-                button.setAttribute('aria-expanded', String(!submenu.hidden));
-                button.textContent = label + (submenu.hidden ? '+' : '−');
-            });
-        });
-    }
-
-    function setupStickyHeader() {
-        const sticky = root.querySelector('#fhp-sticky');
-        const controls = root.querySelector('.fhp-hero-controls');
-        if (!sticky) return;
-        if (!controls) {
-            sticky.classList.add('fhp-visible');
-            sticky.inert = false;
-            sticky.setAttribute('aria-hidden', 'false');
-            return;
-        }
-        const observer = new IntersectionObserver(([entry]) => {
-            const visible = !entry.isIntersecting;
-            sticky.classList.toggle('fhp-visible', visible);
-            sticky.inert = !visible;
-            sticky.setAttribute('aria-hidden', String(!visible));
-        }, {rootMargin: '-30px 0px 0px', threshold: 0});
-        observer.observe(controls);
-    }
-
-    if (menu && contact) setupDialogs();
-    if (menu) setupSubmenus();
-    setupStickyHeader();
-
-})();
-</script>
-<script>(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    function startRotation(section, controls, advance, liveRegion) {
-        if (!controls) return;
-        let visible = false, pointerDown = false, first = true, timer;
-        const schedule = () => {
-            clearTimeout(timer);
-            // A parked mouse must not block an entire section. Pause while reading
-            // from the keyboard, dragging a slide or using a dialog.
-            const paused = !visible || document.hidden || pointerDown ||
-                section.matches(':focus-within') || document.querySelector('dialog[open]');
-            if (liveRegion) liveRegion.setAttribute('aria-live', paused ? 'polite' : 'off');
-            if (paused) return;
-            timer = setTimeout(() => {
-                first = false;
-                advance();
-                schedule();
-            }, first ? 1550 : 5900);
-        };
-        section.addEventListener('pointerdown', () => {
-            pointerDown = true;
-            first = false;
-            schedule();
-        });
-        const release = () => {
-            if (!pointerDown) return;
-            pointerDown = false;
-            schedule();
-        };
-        window.addEventListener('pointerup', release);
-        window.addEventListener('pointercancel', release);
-        section.addEventListener('focusin', schedule);
-        section.addEventListener('focusout', () => queueMicrotask(schedule));
-        document.addEventListener('visibilitychange', schedule);
-        document.querySelectorAll('dialog').forEach(dialog => {
-            new MutationObserver(schedule).observe(dialog, {attributes: true, attributeFilter: ['open']});
-        });
-        new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting && entry.intersectionRatio >= .16;
-            schedule();
-        }, {threshold: [0, .16]}).observe(section);
-    }
-
-    function reveal(node, photo = false) {
-        if (!node || !node.animate || reducedMotion.matches) return;
-        node.animate(photo
-            ? [{opacity: .38, scale: '1.025'}, {opacity: 1, scale: '1'}]
-            : [{opacity: .15, transform: 'translateY(10px)'}, {opacity: 1, transform: 'translateY(0)'}],
-            {duration: photo ? 850 : 540, easing: 'cubic-bezier(.22,.7,.2,1)'});
-    }
-
-    // Bind short Russian words to the following word, including carousel updates.
-    const bindWords = value => value.replace(/(^|[\s«(])((?:в|во|к|ко|а|но|о|об|и|у|с|со|из|за|на|не|ни|по|от|до|для|без|под|над|при|или|мы|вы|как|то|что|это|же|ли|я)) +(?=\S)/giu,'$1$2\u00a0');
-    const typeset = value => bindWords(bindWords(value))
-        .replace(/(\d\+?) +(?=(?:м²|минут|вопрос|лет|₽|000))/g,'$1\u00a0');
-    // Show the original editorial placeholders only when comparing the artboard.
-    if (new URLSearchParams(location.search).get('figma') === '1') {
-        const headings = [
-            ['Что мы проверяем','на объекте до передачи','ключей владельцу'],
-            ['Какие вопросы мы','задаём владельцу','до первого эскиза'],
-            ['Дом на Рублёвке 2400 м²:','как устроена работа','над крупным объектом']
-        ];
-        document.querySelectorAll('.fc-media-card').forEach((card,index) => {
-            const title = card.querySelector('h3');
-            const source = card.querySelector('.fc-media-location');
-            card.classList.add('is-sample');
-            const realTitle = title.textContent;
-            const target = card.href;
-            card.href = '#media-title';
-            card.setAttribute('aria-haspopup','dialog');
-            card.querySelector('.fc-reading').textContent = '10 минут';
-            title.replaceChildren();
-            headings[index].forEach((line,i) => {
-                if (i) {
-                    const br = document.createElement('br');
-                    br.className='fc-desk-break';
-                    title.append(br, ' ');
-                }
-                title.append(line);
-            });
-            const logo = new Image();
-            logo.src='./figma-salon.png';
-            logo.alt='SALON';
-            source.replaceChildren(logo);
-            card.addEventListener('click',event=>{
-                event.preventDefault();
-                const dialog=document.createElement('dialog');
-                dialog.className='media-sample';
-                dialog.setAttribute('aria-label','Образец оформления публикации');
-                const info=document.createElement('p');
-                info.textContent='В макете показан пример публикации. В блоге студии можно прочитать статью «'+realTitle+'».';
-                const read=document.createElement('a');
-                read.href=target;
-                read.textContent='Открыть статью студии';
-                const close=document.createElement('button');
-                close.textContent='Закрыть';
-                close.onclick=()=>dialog.close();
-                dialog.append(info,read,close);
-                document.body.append(dialog);
-                dialog.addEventListener('close',()=>{dialog.remove();card.focus({preventScroll:true})},{once:true});
-                dialog.showModal();
-            });
-        });
-    }
-    const main = document.getElementById('fhp-main');
-    if (main) {
-        const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) {
-            const node = walker.currentNode;
-            if (!node.parentElement.closest('script,style,svg,textarea')) node.nodeValue = typeset(node.nodeValue);
-        }
-    }
-
-    function setupPrinciples() {
-        const section = document.querySelector('.fhp-principles');
-        if (!section) return;
-        const slides = JSON.parse(document.querySelector('#fhp-principle-data').textContent);
-        for (const slide of slides) { slide.text=typeset(slide.text); slide.title=typeset(slide.title); }
-        const title = document.querySelector('#fhp-principle-title');
-        const copy = document.querySelector('#fhp-principle-text');
-        const images = [...section.querySelectorAll('.fhp-image-track img')];
-        const buttons = [...section.querySelectorAll('[data-slide]')];
-        let index = 0;
-        let start = null;
-
-        // Reserve the tallest title and description so the rest of the page
-        // does not jump while the reader scrolls past the carousel.
-        function measureCopy() {
-            [title, copy].forEach(element => {
-                const probe = element.cloneNode(false);
-                probe.removeAttribute('id');
-                probe.setAttribute('aria-hidden', 'true');
-                probe.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + element.offsetWidth + 'px';
-                element.parentNode.append(probe);
-                const tallest = Math.max(...slides.map((slide, index) => {
-                    probe.textContent = element === title ? slide.title : slide.text;
-                    probe.classList.toggle('fhp-indent', element === copy && index === 0);
-                    return probe.offsetHeight;
-                }));
-                probe.remove();
-                element.style.minHeight = tallest + 'px';
-            });
-        }
-        let lastWidth = 0;
-        new ResizeObserver(([entry]) => {
-            if (entry.contentRect.width === lastWidth) return;
-            lastWidth = entry.contentRect.width;
-            measureCopy();
-        }).observe(title.parentElement);
-        document.fonts.ready.then(measureCopy);
-
-        function showSlide(nextIndex) {
-            index = (nextIndex + slides.length) % slides.length;
-            const current = slides[index];
-            const next = slides[(index + 1) % slides.length];
-            title.textContent = current.title;
-            copy.textContent = current.text;
-            copy.classList.toggle('fhp-indent', index === 0);
-            [current, next].forEach((slide, position) => {
-                images[position].src = slide.image;
-                images[position].alt = slide.alt;
-            });
-            buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
-            document.querySelector('#fhp-slide-index').textContent = `${index + 1} из ${slides.length}`;
-            if (section.dataset.index !== undefined) {
-                reveal(title);
-                reveal(copy);
-                images.forEach(img => reveal(img, true));
-            }
-            section.dataset.index = String(index);
-        }
-
-        buttons.forEach((button, position) => button.addEventListener('click', () => showSlide(position)));
-        startRotation(section, section.querySelector('.fhp-indicators'),
-            () => showSlide(index + 1), section.querySelector('.fhp-principle-copy'));
-        section.addEventListener('keydown', event => {
-            const changes = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1};
-            if (!(event.key in changes)) return;
-            event.preventDefault();
-            showSlide(changes[event.key]);
-        });
-        section.addEventListener('pointerdown', event => {
-            if (event.isPrimary && event.pointerType !== 'mouse') {
-                start = {x: event.clientX, y: event.clientY, id: event.pointerId};
-            }
-        });
-        section.addEventListener('pointerup', event => {
-            if (!start || start.id !== event.pointerId) return;
-            const x = event.clientX - start.x;
-            const y = event.clientY - start.y;
-            if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.3) showSlide(index + (x < 0 ? 1 : -1));
-            start = null;
-        });
-        section.addEventListener('pointercancel', () => { start = null; });
-        showSlide(0);
-    }
-
-    function setupProjects() {
-        const feature = document.querySelector('.fc-feature');
-        if (!feature) return;
-        const slides = Array.from(feature.querySelectorAll('.fc-slide'));
-        const counter = feature.querySelector('.fc-count');
-        let current = 0;
-        function move(direction) {
-            const focusedLink = slides[current].contains(document.activeElement);
-            slides[current].hidden = true;
-            current = (current + direction + slides.length) % slides.length;
-            slides[current].hidden = false;
-            reveal(slides[current].querySelector('.fc-project-image img'), true);
-            reveal(slides[current].querySelector('.fc-slide-foot'));
-            const upcoming = slides[(current + 1) % slides.length].querySelector('.fc-project-image img');
-            if (upcoming) upcoming.loading = 'eager';
-            if (focusedLink) slides[current].querySelector('a').focus({preventScroll: true});
-            counter.textContent = String(current + 1).padStart(2, '0') + '/' + String(slides.length).padStart(2, '0');
-        }
-        feature.querySelectorAll('[data-move]').forEach(button => {
-            button.addEventListener('click', () => move(Number(button.dataset.move)));
-        });
-        feature.addEventListener('keydown', event => {
-            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-            event.preventDefault();
-            move(event.key === 'ArrowRight' ? 1 : -1);
-        });
-        let start;
-        feature.addEventListener('touchstart', event => {
-            const touch = event.touches[0];
-            start = event.touches.length === 1 ? [touch.clientX, touch.clientY] : null;
-        }, {passive:true});
-        feature.addEventListener('touchcancel', () => { start = null; });
-        feature.addEventListener('touchend', event => {
-            if (!start) return;
-            const touch = event.changedTouches[0];
-            const dx = touch.clientX - start[0];
-            const dy = touch.clientY - start[1];
-            start = null;
-            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
-        }, {passive:true});
-
-        new IntersectionObserver(([entry], observer) => {
-            if (!entry.isIntersecting) return;
-            const img = slides[1]?.querySelector('.fc-project-image img');
-            if (img) img.loading = 'eager';
-            observer.disconnect();
-        }, {rootMargin: '500px 0px'}).observe(feature);
-        startRotation(feature, feature.querySelector('.fc-arrows'), () => move(1), counter);
-    }
-
-    setupPrinciples();
-    setupProjects();
-
-    function setupBrief(dialog) {
-        const form = dialog?.querySelector('form');
-        if (!form || !dialog.querySelector('.fc-brief')) return;
-        const live = document.body.classList.contains('firsov-studio-live');
-        const title = dialog.querySelector('#fhp-contact-title');
-        const eyebrow = dialog.querySelector('.fc-brief-label');
-        const intro = dialog.querySelector('.fc-brief-intro');
-        const answers = dialog.querySelector('.fc-brief-answers');
-        const progress = dialog.querySelector('.fc-brief-progress');
-        const prev = dialog.querySelector('.fc-brief-back');
-        const fields = dialog.querySelector('.fhp-native-form');
-        const status = dialog.querySelector('.fhp-form-status');
-        const name = form.querySelector('input[type=text]');
-        const phone = form.querySelector('input[type=tel]');
-        const action = form.querySelector('input[type=submit]');
-        const quiz = [
-            ['Какой у вас объект?', ['Квартира или апартаменты', 'Загородный дом или вилла', 'Коммерческое помещение', 'Отдельная комната или зона']],
-            ['Какова площадь?', ['До 80 м²', 'От 80 до 150 м²', 'От 150 до 300 м²', 'Более 300 м²', 'Пока не знаю']],
-            ['Где находится объект?', ['Москва и область', 'Дубай', 'Другой город России', 'Другая страна']],
-            ['На каком вы этапе?', ['Выбираю объект', 'Есть план помещения', 'Уже идёт ремонт', 'Отделка готова']],
-            ['Что хотите поручить студии?', ['Разработать дизайн-проект', 'Вести проект до завершения ремонта', 'Подобрать мебель и материалы', 'Пока хочу обсудить варианты']]
-        ];
-        let step = -1;
-        const chosen = [];
-        function advise() {
-            const [kind, area, city, stage, goal] = chosen;
-            const space = ['квартиры', 'дома', 'коммерческого пространства', 'отдельной зоны'][kind];
-            const region = ['в Москве и области', 'в Дубае', 'в вашем городе', 'за рубежом'][city];
-            const start = [
-                'На первой встрече сравним планировки объектов и отметим, какие из ваших пожеланий можно реализовать в каждом из них.',
-                'Возьмите на встречу план с размерами. По нему обсудим зонирование, расстановку мебели и освещение.',
-                'Подготовьте свежие фотографии и строительные чертежи. Сверим уже принятые решения с тем, что ещё можно изменить.',
-                'Начнём с фотографий отделки и замеров. Обсудим, какие материалы и предметы в интерьере стоит сохранить.'
-            ][stage];
-            const title = goal === 2 ? 'Комплектация интерьера' :
-                stage === 0 || goal === 3 ? 'Консультация с дизайнером' :
-                goal === 1 ? 'Проект с сопровождением' : 'Дизайн-проект интерьера';
-            const areaText = area === 4 ? '' : ' площадью ' + quiz[1][1][area].toLowerCase().replace(' м²', '\u00a0м²');
-            const task = goal === 2 ? 'обсудим мебель, свет и отделочные материалы' :
-                goal === 1 ? 'определим состав проекта и график выездов на объект' :
-                kind === 2 ? 'разберём пути гостей и работу команды' :
-                'определим состав чертежей и визуализаций';
-            return [title, 'Для ' + space + areaText + ' ' + region + ' ' + task + '. ' + start];
-        }
-        const pane = dialog.querySelector('.fc-brief-body');
-        let swapping = false;
-        let run = 0;
-        const pending = new Set();
-        const ease = 'cubic-bezier(.22,.65,.28,1)';
-        const animate = (node, frames, duration, easing = ease) => {
-            const animation = node.animate(frames, {duration, easing});
-            pending.add(animation);
-            return animation.finished.catch(() => {}).finally(() => pending.delete(animation));
-        };
-        function reset() {
-            run++;
-            pending.forEach(effect => effect.cancel());
-            pending.clear();
-            swapping = false;
-            dialog.removeAttribute('aria-busy');
-        }
-        function change(next, selection) {
-            if (swapping || !dialog.open || dialog.hasAttribute('data-leaving')) return;
-            if (selection !== undefined) chosen[step] = selection;
-            if (reducedMotion.matches || !pane.animate) {
-                paint(next);
-                return;
-            }
-            // Keep the previous content intact while fading it out. Only the
-            // active run may update the screen if Escape closes the dialog.
-            const id = ++run;
-            swapping = true;
-            dialog.setAttribute('aria-busy','true');
-            const height = dialog.getBoundingClientRect().height;
-            animate(pane, [{opacity:1},{opacity:0}], 125, 'ease-in').then(() => {
-                if (id !== run || !dialog.open || dialog.hasAttribute('data-leaving')) return;
-                paint(next);
-                const target = dialog.getBoundingClientRect().height;
-                const entering = [animate(pane, [{opacity:0},{opacity:1}], 290)];
-                if (Math.abs(height - target) > .5) {
-                    entering.push(animate(dialog, [{height:height+'px'}, {height:target+'px'}], 290));
-                }
-                return Promise.all(entering);
-            }).finally(() => {
-                if (id === run) reset();
-            });
-        }
-        // An accidental second click must not choose the item appearing
-        // beneath the pointer. Keyboard navigation remains independent.
-        let lastPointer;
-        const isRepeat = event => lastPointer && event.timeStamp - lastPointer.time < 200 &&
-            Math.hypot(event.clientX - lastPointer.x, event.clientY - lastPointer.y) < 6;
-        pane.addEventListener('mousedown', event => {
-            if (isRepeat(event)) event.preventDefault();
-        }, true);
-        pane.addEventListener('click', event => {
-            if (!event.target.closest('.fc-brief-answers button,.fc-brief-back')) return;
-            if (swapping || (event.detail && isRepeat(event)) || dialog.hasAttribute('data-leaving')) {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-                if (!swapping) title.focus({preventScroll:true});
-            } else if (event.detail) {
-                lastPointer = {time:event.timeStamp, x:event.clientX, y:event.clientY};
-            }
-        }, true);
-        reducedMotion.addEventListener('change', () => {
-            if (reducedMotion.matches) pending.forEach(effect => effect.finish());
-        });
-        dialog.addEventListener('brief:close', reset);
-        dialog.addEventListener('close', () => { if (!dialog.open) reset(); });
-        function paint(next) {
-            step = next;
-            dialog.scrollTop = 0;
-            const question = step >= 0 && step < quiz.length;
-            const result = step === quiz.length;
-            fields.hidden = question || result;
-            prev.hidden = step < 1;
-            progress.hidden = !question;
-            answers.replaceChildren();
-            answers.hidden = !question && !result;
-            intro.hidden = question;
-            status.textContent = '';
-            if (question) {
-                eyebrow.textContent = 'Вопрос ' + (step+1) + ' из ' + quiz.length;
-                progress.style.setProperty('--done', (step + 1) * 100 / quiz.length + '%');
-                title.textContent = quiz[step][0];
-                quiz[step][1].forEach((choice, index) => {
-                    const option = document.createElement('button');
-                    option.type = 'button';
-                    option.textContent = choice;
-                    option.setAttribute('aria-pressed', String(chosen[step] === index));
-                    option.addEventListener('click', () => {
-                        change(step+1, index);
-                    });
-                    answers.append(option);
-                });
-            } else if (result) {
-                eyebrow.textContent = 'Рекомендуемый формат';
-                [title.textContent, intro.textContent] = advise();
-                const discuss = document.createElement('button');
-                discuss.className = 'fc-action';
-                discuss.type = 'button';
-                discuss.textContent = 'Обсудить проект';
-                discuss.addEventListener('click', () => change(quiz.length + 1));
-                answers.append(discuss);
-            } else {
-                eyebrow.textContent = step < 0 ? 'Firsov Studio' : advise()[0];
-                title.textContent = 'Обсудить проект';
-                intro.textContent = 'Оставьте контакты, чтобы обсудить задачи, сроки и первые шаги.';
-            }
-            if (dialog.open) {
-                title.focus({preventScroll:true});
-            }
-        }
-        prev.addEventListener('click', () => change(step - 1));
-        dialog.addEventListener('brief:open', event => {
-            chosen.length = 0;
-            reset();
-            lastPointer = null;
-            paint(event.detail ? 0 : -1);
-        });
-        if (!name || !phone || !action) return;
-        form.noValidate = true;
-        const rules = [
-            [name, 'Имя', 'Как вас зовут?', 'Укажите имя', value => /\p{L}/u.test(value)],
-            [phone, 'Телефон', '+7 или код вашей страны', 'Проверьте номер и код страны', value =>
-                /^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ''))]
-        ];
-        const validate = rules.map(([field, label, placeholder, message, test],i) => {
-            field.id ||= 'fc-contact-' + i;
-            field.required = true;
-            field.placeholder = placeholder;
-            field.autocomplete = i === 0 ? 'name' : 'tel';
-            const head = document.createElement('label');
-            head.htmlFor = field.id;
-            head.textContent = label;
-            const error = document.createElement('span');
-            error.className = 'fc-error';
-            error.id = field.id + '-error';
-            field.setAttribute('aria-describedby', error.id);
-            field.before(head);
-            field.after(error);
-            const reset = () => {
-                field.removeAttribute('aria-invalid');
-                field.setCustomValidity('');
-                status.textContent = '';
-                error.textContent = '';
-            };
-            field.addEventListener('input', reset);
-            dialog.addEventListener('brief:open', reset);
-            return () => {
-                const valid = test(field.value.trim());
-                field.setCustomValidity(valid ? '' : message);
-                field.setAttribute('aria-invalid', String(!valid));
-                error.textContent = valid ? '' : message;
-                return valid;
-            };
-        });
-        if (!live) {
-            action.type = 'button';
-            action.value = 'Проверить данные';
-            action.disabled = false;
-            const policy = form.querySelector('.popup__policy');
-            if (policy) policy.textContent = 'Политика конфиденциальности';
-        }
-        function check(event) {
-            const valid = validate.map(test => test()).every(Boolean);
-            if (live && valid) return;
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            if (!valid) {
-                status.textContent = '';
-                form.querySelector('input[aria-invalid=true]')?.focus();
-            } else {
-                status.textContent = 'Имя и телефон указаны верно. Заявка не отправлена.';
-            }
-        }
-        form.addEventListener('submit', check, true);
-        if (!live) {
-            action.addEventListener('click', check, true);
-            form.addEventListener('keydown', event => {
-                if (event.key === 'Enter' && event.target.matches('input')) check(event);
-            });
-        }
-    }
-    setupBrief(document.querySelector('#fhp-contact'));
-
-
-    // Keep the same choice on resize. Native details[name] also works without JS.
-    const services = [...document.querySelectorAll('.fc-service')];
-    let chosen;
-    services.forEach(current => current.querySelector('summary').addEventListener('click', () => { chosen = current; }));
-    services.forEach(current => current.addEventListener('toggle', () => {
-        if (!current.open) return;
-        services.forEach(other => { if (other !== current) other.open = false; });
-        const top = current.getBoundingClientRect().top;
-        if (chosen === current && (top < 65 || top > innerHeight * .55)) current.scrollIntoView({block:'start',behavior:'instant'});
-    }));
-
-    const cards = document.querySelector('.fc-cards');
-    const indicator = document.querySelector('.fc-progress i');
-    if (cards && indicator) cards.addEventListener('scroll', () => {
-        const extent = cards.scrollWidth - cards.clientWidth;
-        indicator.style.transform = 'translateX(' + (extent ? 200 * cards.scrollLeft / extent : 0) + '%)';
-    }, {passive:true});
-})();</script>
-<script>(()=>{
- const reduce=matchMedia('(prefers-reduced-motion: reduce)'),root=document.querySelector('.sa-content');
- function show(el,photo=false,delay=0){
- if(!el||reduce.matches||!el.animate)return;
- const easing='cubic-bezier(.17,.72,.24,1)';
- el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:760,easing,delay,fill:'backwards'});
- const im=photo&&el.querySelector('img');
- if(im)im.animate([{transform:'scale(1.055)'},{transform:'scale(1)'}],{duration:1350,delay,easing});
- }
- const tabs=[...root.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
- function select(i,focus){
- i=(i+7)%7;
- if(!panels[i].hidden)return;
- tabs.forEach((t,j)=>{t.tabIndex=i===j?0:-1;t.setAttribute('aria-selected',String(i===j));panels[j].hidden=i!==j;panels[j].setAttribute("aria-hidden",String(i!==j))});
- const t=tabs[i],bar=t.parentElement;
- if(focus)t.focus({preventScroll:true});
- bar.scrollTo({left:t.offsetLeft-tabs[0].offsetLeft-Math.floor((bar.clientWidth/t.clientWidth-1)*.5)*(tabs[1].offsetLeft-tabs[0].offsetLeft),behavior:reduce.matches?'instant':'smooth'});
- show(panels[i].firstElementChild,true);show(panels[i].lastElementChild,false,55);
- }
- tabs.forEach((t,i)=>{
- t.onclick=()=>select(i,false);
- t.onkeydown=e=>{let v=({ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:6})[e.key];if(v!==undefined){e.preventDefault();select(v,true)}};
- let point;
- panels[i].addEventListener('touchstart',e=>point=e.touches[0],{passive:true});
- panels[i].addEventListener('touchend',e=>{if(!point)return;let dx=e.changedTouches[0].clientX-point.clientX,dy=e.changedTouches[0].clientY-point.clientY;if(Math.abs(dx)>Math.max(52,1.6*Math.abs(dy)))select(i-Math.sign(dx),false);point=null},{passive:true})
- });
- root.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)show(el.querySelector('p'))}));
-root.querySelectorAll('#path .turn button').forEach((el,i)=>el.onclick=()=>select(tabs.findIndex(v=>v.tabIndex===0)+(i?1:-1),false));
-const samples=[...root.querySelectorAll('.samples button')],notes=[...root.querySelectorAll('.notes p')];
- samples.forEach((s,i)=>s.onclick=()=>{
-  if(!notes[i].hidden)return;
-  samples.forEach((item,j)=>{item.setAttribute('aria-pressed',String(i===j));notes[j].hidden=i!==j});
-  root.querySelector('#materials').dataset.look=i;
-  show(notes[i]);
- });
- function swipe(el,move){
-  let start;
-  el.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
-  el.addEventListener('touchend',e=>{
-   if(!start)return;
-   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
-   if(Math.abs(dx)>Math.max(52,1.6*Math.abs(dy)))move(-Math.sign(dx));
-   start=null;
-  },{passive:true});
- }
- function keys(surface,cb){
-  surface.addEventListener('keydown',e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-   e.preventDefault();cb(e.key==='ArrowRight'?1:-1,true);
-  });
- }
- const deck=root.querySelector('.ed-works'),slides=[...deck.querySelectorAll('a')],pick=[...deck.querySelectorAll('.project-nav>button')],counter=deck.querySelector('.project-nav>span');
- let current=0;
- function choose(i,focus){
-  current=(i+slides.length)%slides.length;
-  slides.forEach((v,j)=>{
-   const active=current===j;
-   v.classList.toggle('current',active);v.inert=!active;
-   pick[j].setAttribute('aria-pressed',String(active));
-  });
-  if(focus)pick[current].focus({preventScroll:true});
-  counter.textContent='0'+(current+1)+' из 0'+slides.length;
-  counter.setAttribute('aria-label',counter.textContent+' — '+slides[current].querySelector('h3').textContent);
-  show(slides[current].querySelector('h3'));
- }
- const step=(delta,focus)=>choose(current+delta,focus);
- pick.forEach((el,i)=>el.onclick=()=>choose(i));
- deck.querySelectorAll('.turn button').forEach((el,i)=>el.onclick=()=>step(i?1:-1));
- swipe(deck,step);keys(deck,step);
- const people=root.querySelector('.ed-people');
- function shift(delta){
-  const increment=people.children[1].offsetLeft-people.children[0].offsetLeft;
-  const max=people.scrollWidth-people.clientWidth;
-  let left=people.scrollLeft+delta*increment;
-  if(delta===1&&people.scrollLeft>=max-2)left=0;
-  if(delta===-1&&people.scrollLeft<2)left=max;
-  people.scrollTo({left,behavior:reduce.matches?'instant':'smooth'});
- }
- root.querySelectorAll('#people .turn button').forEach((el,i)=>el.onclick=()=>shift(i?1:-1));
- keys(people,shift);
- if(reduce.matches||!window.IntersectionObserver)return;
- const io=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting,boundingClientRect:r})=>{
-  if(!isIntersecting)return;
-  io.unobserve(t);
-  if(r.top<0||reduce.matches||!t.animate)return;
-  const ease='cubic-bezier(.17,.72,.24,1)';
-  if(t.matches('h2')){
-   t.animate([{opacity:0,clipPath:'inset(0 0 96% 0)',transform:'translateY(25px)'},{opacity:1,clipPath:'inset(0 0 -12% 0)',transform:'none'}],{duration:900,easing:ease});
-  }else if(t.matches('.sa-pair figure,.ed-works,.founder figure')){
-   t.animate([{clipPath:'inset(0 5% 7% 0)',opacity:.35},{clipPath:'inset(0 -50% -35% 0)',opacity:1}],{duration:1250,easing:ease});
-  }else{
-   const group=t.parentElement.matches('.sa-cards,.ed-press,.ed-people');
-   show(t,false,group&&innerWidth>760?[...t.parentElement.children].indexOf(t)%4*85:0);
-  }
- }),{rootMargin:'0px 0px -3% 0px'});
- root.querySelectorAll('h2,.sa-cards article,.sa-pair figure,.sa-pair .samples,.ed-works,.founder figure,.ed-facts,.ed-people article,.ed-press a,.sa-faq>div+div,#path [role=tablist],.sa-end p').forEach(e=>io.observe(e));
- show(document.querySelector('.sauna-bottom'),false,80);
-})();
-</script><dialog id="detail" style="border:0;padding:0;background:#191919;margin:auto;max-width:96vw;max-height:92vh">
+<dialog id="detail" style="border:0;padding:0;background:#191919;margin:auto;max-width:96vw;max-height:92vh">
 <button aria-label="Закрыть" style="position:absolute;top:10px;right:10px;border-radius:50%;font-size:30px;width:44px;height:44px;background:white;color:black">×</button>
 <img alt="" style="display:block;max-height:90vh;max-width:94vw"></dialog>
-<script>
-const detail=document.querySelector('#detail');
-document.querySelectorAll('[data-zoom]').forEach(link=>link.addEventListener('click',event=>{
-    event.preventDefault();
-    const image=link.querySelector('img');
-    detail.querySelector('img').src=image.src;
-    detail.querySelector('img').alt=image.alt;
-    detail.showModal();
-}));
-detail.addEventListener('click',()=>detail.close());
-</script></body>
+</body>
 </html>
